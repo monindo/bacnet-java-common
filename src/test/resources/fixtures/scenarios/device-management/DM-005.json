@@ -1,0 +1,33 @@
+{
+ "id": "DM-005",
+ "area": "device-management",
+ "title": "ReinitializeDevice with an undefined state value",
+ "purpose": "ReinitializeDevice with an undefined state value",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology running",
+  "server exposes lab/profiles/standard-device.json"
+ ],
+ "steps": [
+  {
+   "op": "reinit",
+   "state": 99
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": false,
+   "req": "REQ-RD-002",
+   "in": [
+    "reject",
+    "error"
+   ]
+  }
+ ],
+ "cleanup": [],
+ "capture": false,
+ "expected_error_behavior": null,
+ "config": {},
+ "isolation": "fresh-server"
+}

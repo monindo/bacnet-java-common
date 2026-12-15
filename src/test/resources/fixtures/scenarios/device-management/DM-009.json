@@ -1,0 +1,52 @@
+{
+ "id": "DM-009",
+ "area": "device-management",
+ "title": "ReinitializeDevice warmstart with the server's configured password",
+ "purpose": "ReinitializeDevice warmstart with the server's configured password",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology running",
+  "server exposes lab/profiles/standard-device.json",
+  "target sets dcc_password where the server needs one (bacnet-stack 1.8.0: hard-coded 'filister' for DCC and ReinitializeDevice, h_dcc.c / device.c); omitted otherwise"
+ ],
+ "steps": [
+  {
+   "op": "reinit",
+   "state": 1,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 2
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "object-name",
+   "timeout": 3
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": false,
+   "req": "REQ-RD-001",
+   "in": [
+    "simple-ack",
+    "error",
+    "reject"
+   ]
+  },
+  {
+   "path": "steps[2].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-RD-001"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {},
+ "isolation": "fresh-server"
+}

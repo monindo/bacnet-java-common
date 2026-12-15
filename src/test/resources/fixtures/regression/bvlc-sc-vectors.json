@@ -1,0 +1,919 @@
+{
+ "vectors": [
+  {
+   "id": "SCV-V-001",
+   "kind": "valid",
+   "hex": "0600000102b400000bbb8f3c5d1e7a2b4c6d9e0f1a2b3c4d5e6f064005d9",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "vmac": "02b400000bbb",
+     "uuid": "8f3c5d1e7a2b4c6d9e0f1a2b3c4d5e6f",
+     "max_bvlc": 1600,
+     "max_npdu": 1497
+    },
+    "function": "connect-request",
+    "message_id": 1
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-002",
+   "kind": "valid",
+   "hex": "0600000102b400000bbb8f3c5d1e7a2b4c6d9e0f1a2b3c4d5e6f05dc05d9",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "vmac": "02b400000bbb",
+     "uuid": "8f3c5d1e7a2b4c6d9e0f1a2b3c4d5e6f",
+     "max_bvlc": 1500,
+     "max_npdu": 1497
+    },
+    "function": "connect-request",
+    "message_id": 1
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-003",
+   "kind": "valid",
+   "hex": "0700000102a1000000011d9c6b04a5e84f3b8a7c2e6f90b1d3a405dc05d9",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "vmac": "02a100000001",
+     "uuid": "1d9c6b04a5e84f3b8a7c2e6f90b1d3a4",
+     "max_bvlc": 1500,
+     "max_npdu": 1497
+    },
+    "function": "connect-accept",
+    "message_id": 1
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-004",
+   "kind": "valid",
+   "hex": "0a000002",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {},
+    "function": "heartbeat-request",
+    "message_id": 2
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-005",
+   "kind": "valid",
+   "hex": "0b000002",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {},
+    "function": "heartbeat-ack",
+    "message_id": 2
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-006",
+   "kind": "valid",
+   "hex": "08000003",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {},
+    "function": "disconnect-request",
+    "message_id": 3
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-007",
+   "kind": "valid",
+   "hex": "09000003",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {},
+    "function": "disconnect-ack",
+    "message_id": 3
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-008",
+   "kind": "valid",
+   "hex": "04000005010105dc05d9",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "hub_connection_status": 1,
+     "accept_direct_connections": 1,
+     "max_bvlc": 1500,
+     "max_npdu": 1497
+    },
+    "function": "advertisement",
+    "message_id": 5
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-009",
+   "kind": "valid",
+   "hex": "04000005000005dc05d9",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "hub_connection_status": 0,
+     "accept_direct_connections": 0,
+     "max_bvlc": 1500,
+     "max_npdu": 1497
+    },
+    "function": "advertisement",
+    "message_id": 5
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-010",
+   "kind": "valid",
+   "hex": "040000050200106005d9",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "hub_connection_status": 2,
+     "accept_direct_connections": 0,
+     "max_bvlc": 4192,
+     "max_npdu": 1497
+    },
+    "function": "advertisement",
+    "message_id": 5
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-011",
+   "kind": "valid",
+   "hex": "0504000602b400000bbb",
+   "message": {
+    "originating": null,
+    "destination": "02b400000bbb",
+    "destination_options": [],
+    "data_options": [],
+    "payload": {},
+    "function": "advertisement-solicitation",
+    "message_id": 6
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-012",
+   "kind": "valid",
+   "hex": "05000006",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {},
+    "function": "advertisement-solicitation",
+    "message_id": 6
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-013",
+   "kind": "valid",
+   "hex": "0204000702b400000bbb",
+   "message": {
+    "originating": null,
+    "destination": "02b400000bbb",
+    "destination_options": [],
+    "data_options": [],
+    "payload": {},
+    "function": "address-resolution",
+    "message_id": 7
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-014",
+   "kind": "valid",
+   "hex": "0308000702b400000bbb7773733a2f2f31302e302e302e373a3530303630",
+   "message": {
+    "originating": "02b400000bbb",
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "uris": [
+      "wss://10.0.0.7:50060"
+     ]
+    },
+    "function": "address-resolution-ack",
+    "message_id": 7
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-015",
+   "kind": "valid",
+   "hex": "0308000702b400000bbb",
+   "message": {
+    "originating": "02b400000bbb",
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "uris": []
+    },
+    "function": "address-resolution-ack",
+    "message_id": 7
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-016",
+   "kind": "valid",
+   "hex": "0308000702b400000bbb7773733a2f2f31302e302e302e373a3530303630207773733a2f2f6e6f6465372e6578616d706c653a3434332f6463",
+   "message": {
+    "originating": "02b400000bbb",
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "uris": [
+      "wss://10.0.0.7:50060",
+      "wss://node7.example:443/dc"
+     ]
+    },
+    "function": "address-resolution-ack",
+    "message_id": 7
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-017",
+   "kind": "valid",
+   "hex": "0c000008022b01beef",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "vendor_id": 555,
+     "function": 1,
+     "data": "beef"
+    },
+    "function": "proprietary-message",
+    "message_id": 8
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-018",
+   "kind": "valid",
+   "hex": "0c040008ffffffffffff022b02",
+   "message": {
+    "originating": null,
+    "destination": "ffffffffffff",
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "vendor_id": 555,
+     "function": 2,
+     "data": ""
+    },
+    "function": "proprietary-message",
+    "message_id": 8
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-020",
+   "kind": "valid",
+   "hex": "000000090100",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "result_for": 1,
+     "result": 0
+    },
+    "function": "bvlc-result",
+    "message_id": 9
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-021",
+   "kind": "valid",
+   "hex": "0000000106010000070097",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "result_for": 6,
+     "result": 1,
+     "error_header_marker": 0,
+     "error_class": 7,
+     "error_code": 151,
+     "details": ""
+    },
+    "function": "bvlc-result",
+    "message_id": 1
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-022",
+   "kind": "valid",
+   "hex": "00000001060100000700976475706c696361746520564d4143",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "result_for": 6,
+     "result": 1,
+     "error_header_marker": 0,
+     "error_class": 7,
+     "error_code": 151,
+     "details": "duplicate VMAC"
+    },
+    "function": "bvlc-result",
+    "message_id": 1
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-023",
+   "kind": "valid",
+   "hex": "000845a1927bf71a96a20101bf00070092556e6dc3b6676c696368657220436f646521",
+   "message": {
+    "originating": "927bf71a96a2",
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "result_for": 1,
+     "result": 1,
+     "error_header_marker": 191,
+     "error_class": 7,
+     "error_code": 146,
+     "details": "Unmöglicher Code!"
+    },
+    "function": "bvlc-result",
+    "message_id": 17825
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-024",
+   "kind": "valid",
+   "hex": "000845a2927bf71a96a201013f00070092",
+   "message": {
+    "originating": "927bf71a96a2",
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "result_for": 1,
+     "result": 1,
+     "error_header_marker": 63,
+     "error_class": 7,
+     "error_code": 146,
+     "details": ""
+    },
+    "function": "bvlc-result",
+    "message_id": 17826
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-025",
+   "kind": "valid",
+   "hex": "000000770d01000007008f",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "result_for": 13,
+     "result": 1,
+     "error_header_marker": 0,
+     "error_class": 7,
+     "error_code": 143,
+     "details": ""
+    },
+    "function": "bvlc-result",
+    "message_id": 119
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-030",
+   "kind": "valid",
+   "hex": "01051a2bffffffffffff410120ffff00ff1008",
+   "message": {
+    "originating": null,
+    "destination": "ffffffffffff",
+    "destination_options": [],
+    "data_options": [
+     {
+      "type": 1,
+      "must_understand": true,
+      "data": null,
+      "more": false
+     }
+    ],
+    "payload": {
+     "npdu": "0120ffff00ff1008"
+    },
+    "function": "encapsulated-npdu",
+    "message_id": 6699
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-031",
+   "kind": "valid",
+   "hex": "010d1a2b02b400000bbbffffffffffff410120ffff00ff1008",
+   "message": {
+    "originating": "02b400000bbb",
+    "destination": "ffffffffffff",
+    "destination_options": [],
+    "data_options": [
+     {
+      "type": 1,
+      "must_understand": true,
+      "data": null,
+      "more": false
+     }
+    ],
+    "payload": {
+     "npdu": "0120ffff00ff1008"
+    },
+    "function": "encapsulated-npdu",
+    "message_id": 6699
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-032",
+   "kind": "valid",
+   "hex": "0105445502a1000000014101040005010c0c000000011955",
+   "message": {
+    "originating": null,
+    "destination": "02a100000001",
+    "destination_options": [],
+    "data_options": [
+     {
+      "type": 1,
+      "must_understand": true,
+      "data": null,
+      "more": false
+     }
+    ],
+    "payload": {
+     "npdu": "01040005010c0c000000011955"
+    },
+    "function": "encapsulated-npdu",
+    "message_id": 17493
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-033",
+   "kind": "valid",
+   "hex": "0109445502b400000bbb4101040005010c0c000000011955",
+   "message": {
+    "originating": "02b400000bbb",
+    "destination": null,
+    "destination_options": [],
+    "data_options": [
+     {
+      "type": 1,
+      "must_understand": true,
+      "data": null,
+      "more": false
+     }
+    ],
+    "payload": {
+     "npdu": "01040005010c0c000000011955"
+    },
+    "function": "encapsulated-npdu",
+    "message_id": 17493
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-034",
+   "kind": "valid",
+   "hex": "0100445501040005010c0c000000011955",
+   "message": {
+    "originating": null,
+    "destination": null,
+    "destination_options": [],
+    "data_options": [],
+    "payload": {
+     "npdu": "01040005010c0c000000011955"
+    },
+    "function": "encapsulated-npdu",
+    "message_id": 17493
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-035",
+   "kind": "valid",
+   "hex": "0107445502a100000001bf0004022b01aa3f00030309ff4101040005010c0c000000011955",
+   "message": {
+    "originating": null,
+    "destination": "02a100000001",
+    "destination_options": [
+     {
+      "type": 31,
+      "must_understand": false,
+      "data": "022b01aa",
+      "more": true
+     },
+     {
+      "type": 31,
+      "must_understand": false,
+      "data": "0309ff",
+      "more": false
+     }
+    ],
+    "data_options": [
+     {
+      "type": 1,
+      "must_understand": true,
+      "data": null,
+      "more": false
+     }
+    ],
+    "payload": {
+     "npdu": "01040005010c0c000000011955"
+    },
+    "function": "encapsulated-npdu",
+    "message_id": 17493
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-036",
+   "kind": "valid",
+   "hex": "0106445502a1000000017f000300001201040005010c0c000000011955",
+   "message": {
+    "originating": null,
+    "destination": "02a100000001",
+    "destination_options": [
+     {
+      "type": 31,
+      "must_understand": true,
+      "data": "000012",
+      "more": false
+     }
+    ],
+    "data_options": [],
+    "payload": {
+     "npdu": "01040005010c0c000000011955"
+    },
+    "function": "encapsulated-npdu",
+    "message_id": 17493
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-037",
+   "kind": "valid",
+   "hex": "0105445502a1000000010101040005010c0c000000011955",
+   "message": {
+    "originating": null,
+    "destination": "02a100000001",
+    "destination_options": [],
+    "data_options": [
+     {
+      "type": 1,
+      "must_understand": false,
+      "data": null,
+      "more": false
+     }
+    ],
+    "payload": {
+     "npdu": "01040005010c0c000000011955"
+    },
+    "function": "encapsulated-npdu",
+    "message_id": 17493
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-V-038",
+   "kind": "valid",
+   "hex": "0105445502a100000001bf00030001ff4101040005010c0c000000011955",
+   "message": {
+    "originating": null,
+    "destination": "02a100000001",
+    "destination_options": [],
+    "data_options": [
+     {
+      "type": 31,
+      "must_understand": false,
+      "data": "0001ff",
+      "more": true
+     },
+     {
+      "type": 1,
+      "must_understand": true,
+      "data": null,
+      "more": false
+     }
+    ],
+    "payload": {
+     "npdu": "01040005010c0c000000011955"
+    },
+    "function": "encapsulated-npdu",
+    "message_id": 17493
+   },
+   "direction": "both"
+  },
+  {
+   "id": "SCV-I-001",
+   "kind": "invalid",
+   "hex": "",
+   "error": "message-incomplete"
+  },
+  {
+   "id": "SCV-I-002",
+   "kind": "invalid",
+   "hex": "060000",
+   "error": "message-incomplete"
+  },
+  {
+   "id": "SCV-I-003",
+   "kind": "invalid",
+   "hex": "0d000001",
+   "error": "bvlc-function-unknown"
+  },
+  {
+   "id": "SCV-I-004",
+   "kind": "invalid",
+   "hex": "ff000001",
+   "error": "bvlc-function-unknown"
+  },
+  {
+   "id": "SCV-I-005",
+   "kind": "invalid",
+   "hex": "0a100002",
+   "error": "parameter-out-of-range"
+  },
+  {
+   "id": "SCV-I-006",
+   "kind": "invalid",
+   "hex": "0af00002",
+   "error": "parameter-out-of-range"
+  },
+  {
+   "id": "SCV-I-007",
+   "kind": "invalid",
+   "hex": "01081a2b02b400",
+   "error": "message-incomplete"
+  },
+  {
+   "id": "SCV-I-008",
+   "kind": "invalid",
+   "hex": "01041a2bffffffff",
+   "error": "message-incomplete"
+  },
+  {
+   "id": "SCV-I-009",
+   "kind": "invalid",
+   "hex": "01021a2b3f",
+   "error": "header-encoding-error"
+  },
+  {
+   "id": "SCV-I-010",
+   "kind": "invalid",
+   "hex": "01021a2b00",
+   "error": "header-encoding-error"
+  },
+  {
+   "id": "SCV-I-011",
+   "kind": "invalid",
+   "hex": "01021a2b9f0003022b013f0003",
+   "error": "header-encoding-error"
+  },
+  {
+   "id": "SCV-I-012",
+   "kind": "invalid",
+   "hex": "01011a2be10120ffff00ff1008",
+   "error": "header-encoding-error"
+  },
+  {
+   "id": "SCV-I-013",
+   "kind": "invalid",
+   "hex": "01011a2b6100000120ffff00ff1008",
+   "error": "header-encoding-error"
+  },
+  {
+   "id": "SCV-I-014",
+   "kind": "invalid",
+   "hex": "01021a2b1f0120ffff00ff1008",
+   "error": "header-encoding-error"
+  },
+  {
+   "id": "SCV-I-015",
+   "kind": "invalid",
+   "hex": "01021a2b3f0002022b0120ffff00ff1008",
+   "error": "header-encoding-error"
+  },
+  {
+   "id": "SCV-I-016",
+   "kind": "invalid",
+   "hex": "0600000102b400000bbb",
+   "error": "message-incomplete"
+  },
+  {
+   "id": "SCV-I-017",
+   "kind": "invalid",
+   "hex": "06000001",
+   "error": "payload-expected"
+  },
+  {
+   "id": "SCV-I-018",
+   "kind": "invalid",
+   "hex": "0600000102b400000bbb8f3c5d1e7a2b4c6d9e0f1a2b3c4d5e6f05dc05d900",
+   "error": "unexpected-data"
+  },
+  {
+   "id": "SCV-I-019",
+   "kind": "invalid",
+   "hex": "0a00000200",
+   "error": "unexpected-data"
+  },
+  {
+   "id": "SCV-I-020",
+   "kind": "invalid",
+   "hex": "08000003c1bf00030000123f0003000034",
+   "error": "unexpected-data"
+  },
+  {
+   "id": "SCV-I-021",
+   "kind": "invalid",
+   "hex": "0801000301",
+   "error": "inconsistent-parameters"
+  },
+  {
+   "id": "SCV-I-022",
+   "kind": "invalid",
+   "hex": "0808000302b400000bbb",
+   "error": "inconsistent-parameters"
+  },
+  {
+   "id": "SCV-I-023",
+   "kind": "invalid",
+   "hex": "0804000302b400000bbb",
+   "error": "inconsistent-parameters"
+  },
+  {
+   "id": "SCV-I-024",
+   "kind": "invalid",
+   "hex": "0608000102b400000bbb02b400000bbb8f3c5d1e7a2b4c6d9e0f1a2b3c4d5e6f05dc05d9",
+   "error": "inconsistent-parameters"
+  },
+  {
+   "id": "SCV-I-025",
+   "kind": "invalid",
+   "hex": "04000005030105dc05d9",
+   "error": "parameter-out-of-range"
+  },
+  {
+   "id": "SCV-I-026",
+   "kind": "invalid",
+   "hex": "04000005010205dc05d9",
+   "error": "parameter-out-of-range"
+  },
+  {
+   "id": "SCV-I-027",
+   "kind": "invalid",
+   "hex": "04000005010105dc",
+   "error": "message-incomplete"
+  },
+  {
+   "id": "SCV-I-028",
+   "kind": "invalid",
+   "hex": "0000000106",
+   "error": "message-incomplete"
+  },
+  {
+   "id": "SCV-I-029",
+   "kind": "invalid",
+   "hex": "000000010602",
+   "error": "parameter-out-of-range"
+  },
+  {
+   "id": "SCV-I-030",
+   "kind": "invalid",
+   "hex": "00000001010000",
+   "error": "unexpected-data"
+  },
+  {
+   "id": "SCV-I-031",
+   "kind": "invalid",
+   "hex": "000000010601000007",
+   "error": "message-incomplete"
+  },
+  {
+   "id": "SCV-I-032",
+   "kind": "invalid",
+   "hex": "0000000106010000070097c328",
+   "error": "parameter-out-of-range"
+  },
+  {
+   "id": "SCV-I-033",
+   "kind": "invalid",
+   "hex": "01001a2b",
+   "error": "payload-expected"
+  },
+  {
+   "id": "SCV-I-034",
+   "kind": "invalid",
+   "hex": "01041a2bffffffffffff",
+   "error": "payload-expected"
+  },
+  {
+   "id": "SCV-I-035",
+   "kind": "invalid",
+   "hex": "03000007fffe",
+   "error": "parameter-out-of-range"
+  },
+  {
+   "id": "SCV-I-036",
+   "kind": "invalid",
+   "hex": "0c000008022b",
+   "error": "message-incomplete"
+  },
+  {
+   "id": "SCV-I-037",
+   "kind": "invalid",
+   "hex": "0201000701",
+   "error": "inconsistent-parameters"
+  },
+  {
+   "id": "SCV-I-038",
+   "kind": "invalid",
+   "hex": "0200000700",
+   "error": "unexpected-data"
+  },
+  {
+   "id": "SCV-I-039",
+   "kind": "invalid",
+   "hex": "01021a2b",
+   "error": "header-encoding-error"
+  },
+  {
+   "id": "SCV-I-040",
+   "kind": "invalid",
+   "hex": "01031a2b3f0003022b013f",
+   "error": "header-encoding-error"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "DM-004",
+ "area": "device-management",
+ "title": "ReinitializeDevice warmstart without password",
+ "purpose": "ReinitializeDevice warmstart without password",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology running",
+  "server exposes lab/profiles/standard-device.json"
+ ],
+ "steps": [
+  {
+   "op": "reinit",
+   "state": 1
+  },
+  {
+   "op": "sleep",
+   "seconds": 2
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "object-name",
+   "timeout": 3
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": false,
+   "req": "REQ-RD-001",
+   "in": [
+    "simple-ack",
+    "error",
+    "reject"
+   ]
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {},
+ "isolation": "fresh-server"
+}

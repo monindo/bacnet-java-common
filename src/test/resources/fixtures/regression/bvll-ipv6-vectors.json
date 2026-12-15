@@ -1,0 +1,174 @@
+{
+ "vectors": [
+  {
+   "id": "B6-RES-01",
+   "kind": "valid",
+   "hex": "820000090003e90090",
+   "message": {
+    "function": 0,
+    "source": "0003e9",
+    "result": 144
+   }
+  },
+  {
+   "id": "B6-UNI-01",
+   "kind": "valid",
+   "hex": "8201000e0003e94a1b2c01001008",
+   "message": {
+    "function": 1,
+    "source": "0003e9",
+    "destination": "4a1b2c",
+    "npdu": "01001008"
+   }
+  },
+  {
+   "id": "B6-BCAST-01",
+   "kind": "valid",
+   "hex": "8202000b0003e901001008",
+   "message": {
+    "function": 2,
+    "source": "0003e9",
+    "npdu": "01001008"
+   }
+  },
+  {
+   "id": "B6-AR-01",
+   "kind": "valid",
+   "hex": "8203000a0003e94a1b2c",
+   "message": {
+    "function": 3,
+    "source": "0003e9",
+    "target": "4a1b2c"
+   }
+  },
+  {
+   "id": "B6-FAR-01",
+   "kind": "valid",
+   "hex": "8204001c0003e94a1b2cfd000000000000000000000000000010bac0",
+   "message": {
+    "function": 4,
+    "source": "0003e9",
+    "target": "4a1b2c",
+    "address": "fd000000000000000000000000000010",
+    "port": 47808
+   }
+  },
+  {
+   "id": "B6-ARA-01",
+   "kind": "valid",
+   "hex": "8205000a4a1b2c0003e9",
+   "message": {
+    "function": 5,
+    "source": "4a1b2c",
+    "destination": "0003e9"
+   }
+  },
+  {
+   "id": "B6-VAR-01",
+   "kind": "valid",
+   "hex": "820600070003e9",
+   "message": {
+    "function": 6,
+    "source": "0003e9"
+   }
+  },
+  {
+   "id": "B6-VARA-01",
+   "kind": "valid",
+   "hex": "8207000a4a1b2c0003e9",
+   "message": {
+    "function": 7,
+    "source": "4a1b2c",
+    "destination": "0003e9"
+   }
+  },
+  {
+   "id": "B6-FWD-01",
+   "kind": "valid",
+   "hex": "8208001d0003e9fd000000000000000000000000000010bac001001008",
+   "message": {
+    "function": 8,
+    "source": "0003e9",
+    "address": "fd000000000000000000000000000010",
+    "port": 47808,
+    "npdu": "01001008"
+   }
+  },
+  {
+   "id": "B6-REG-01",
+   "kind": "valid",
+   "hex": "820900090003e9012c",
+   "message": {
+    "function": 9,
+    "source": "0003e9",
+    "ttl": 300
+   }
+  },
+  {
+   "id": "B6-DEL-01",
+   "kind": "valid",
+   "hex": "820a00190003e9fd000000000000000000000000000010bac0",
+   "message": {
+    "function": 10,
+    "source": "0003e9",
+    "address": "fd000000000000000000000000000010",
+    "port": 47808
+   }
+  },
+  {
+   "id": "B6-DIST-01",
+   "kind": "valid",
+   "hex": "820c000b0003e901001008",
+   "message": {
+    "function": 12,
+    "source": "0003e9",
+    "npdu": "01001008"
+   }
+  },
+  {
+   "id": "B6-BAD-01",
+   "kind": "invalid",
+   "hex": "8102000b0003e901001008"
+  },
+  {
+   "id": "B6-BAD-02",
+   "kind": "invalid",
+   "hex": "8202000c0003e901001008"
+  },
+  {
+   "id": "B6-BAD-03",
+   "kind": "invalid",
+   "hex": "8202000a0003e901001008"
+  },
+  {
+   "id": "B6-BAD-04",
+   "kind": "invalid",
+   "hex": "820300090003e94a1b"
+  },
+  {
+   "id": "B6-BAD-05",
+   "kind": "invalid",
+   "hex": "8203000b0003e94a1b2c00"
+  },
+  {
+   "id": "B6-BAD-06",
+   "kind": "invalid",
+   "hex": "820d00070003e9"
+  },
+  {
+   "id": "B6-BAD-07",
+   "kind": "invalid",
+   "hex": "820800180003e9fd000000000000000000000000000010ba"
+  },
+  {
+   "id": "B6-BAD-08",
+   "kind": "invalid",
+   "hex": "820200"
+  },
+  {
+   "id": "B6-BAD-09",
+   "kind": "invalid",
+   "hex": "820800190003e9fd0000000000000000000000000000100000"
+  }
+ ]
+}

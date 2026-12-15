@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SpotBugs + FindSecBugs exclusions. Every entry names its classes and bug pattern and says why it is safe.
+  Listed and reviewed in internal/security/SECURITY_TEST_RESULTS.md.
+  Exclusion ids are shared by bacnet-common, bacnet-client and bacnet-server; each repository keeps the
+  entries that concern its own classes. Adding, widening or removing an entry
+  is an approval gate (see AGENTS.md): add nothing without a justification here.
+-->
+<FindBugsFilter>
+
+    <!--
+      E-02. Zero-copy byte arrays on the receive and send paths. These internal records and readers hand octet
+      arrays from the decoder to the next stage without copying: each array is created by the library for one
+      datagram and never shared with application code. Their packages (apdu, codec, network, tsm) are not exported
+      to applications: module-info exports them only to the project's own client and server modules (qualified
+      exports, checked by ModuleDescriptorTest); everything the public API returns is copied (BACnetValue,
+      BACnetAddress).
+    -->
+    <Match>
+        <Or>
+            <Class name="com.monindo.protocol.bacnet.apdu.Apdu$ConfirmedRequest"/>
+            <Class name="com.monindo.protocol.bacnet.apdu.Apdu$UnconfirmedRequest"/>
+            <Class name="com.monindo.protocol.bacnet.apdu.Apdu$ComplexAck"/>
+            <Class name="com.monindo.protocol.bacnet.apdu.Apdu$Error"/>
+            <Class name="com.monindo.protocol.bacnet.codec.ByteReader"/>
+            <Class name="com.monindo.protocol.bacnet.network.Npdu"/>
+            <Class name="com.monindo.protocol.bacnet.tsm.TransactionManager$Ack"/>
+        </Or>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+    </Match>
+
+    <!--
+      E-03. WebSocket handshake digest. RFC 6455 section 4.2.2 defines Sec-WebSocket-Accept as the base64 of the SHA-1
+      of the client key and a fixed GUID. It proves that the server understood the upgrade request; it protects
+      nothing, authenticates nothing and is not collision-sensitive. Authentication and integrity are TLS 1.3 with
+      mutual certificate checks (ScTls). No other class hashes with SHA-1.
+    -->
+    <Match>
+        <Class name="com.monindo.protocol.bacnet.transport.sc.WsHandshake"/>
+        <Bug pattern="WEAK_MESSAGE_DIGEST_SHA1"/>
+    </Match>
+
+    <!--
+      E-04. WsConnection keeps the two streams of its own connection (the SSL socket's input and output). They are
+      handed in by HubConnector, or by the hub's accept loop in bacnet-server, for the sole use of this one
+      connection and are closed with it. The package transport.sc is exported only to the client and server modules
+      (qualified export, checked by ModuleDescriptorTest).
+    -->
+    <Match>
+        <Class name="com.monindo.protocol.bacnet.transport.sc.WsConnection"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+
+</FindBugsFilter>

@@ -1,0 +1,25 @@
+bacnet-common (com.monindo.protocol:bacnet-common)
+Copyright (C) 2026 Arnaud Rolly
+Licensed under the GNU Affero General Public License, version 3 only (see LICENSE).
+
+This product contains no third-party code. The TEST SUITE uses the following test data. It is in the source
+repository and in the test-jar, not in the library jar:
+
+1. Apache PLC4X test frames
+   src/test/resources/fixtures/regression/plc4x-frames.json (85 BACnet/IP frames as hex strings), taken from
+   protocols/bacnetip/src/test/resources/protocols/bacnet/ParserSerializerTestsuite.xml at commit
+   8bac91beb42688002e6fc1251e58ba66b837a427.
+   Apache PLC4X, Copyright The Apache Software Foundation. Licensed under the Apache License, Version 2.0.
+   The frames originate from public BACnet captures used by the PLC4X test suite.
+   The licence, the upstream NOTICE and the changes made by this project are in
+   src/test/resources/third-party/plc4x/ (LICENSE.txt, NOTICE.txt, README.md), also in the test-jar.
+
+2. Project test data
+   The other files under src/test/resources/fixtures and src/test/fixtures: encoding vectors, fuzz regression
+   cases, test scenarios, registries, and packet captures of BACnet traffic recorded by the project in its test
+   laboratory. They are produced by this project and are under the licence of this product.
+   The enumeration classes in src/main/java/com/monindo/protocol/bacnet/{ObjectType,PropertyIdentifier,ErrorClass,
+   ErrorCode,RejectReason,AbortReason}.java are generated from the registries of the BACnet standard.
+
+BACnet is a registered trademark of ASHRAE. This project is not affiliated with or endorsed by ASHRAE.
+No text of ANSI/ASHRAE Standard 135 is reproduced in this repository.

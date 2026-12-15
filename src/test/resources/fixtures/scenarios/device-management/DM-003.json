@@ -1,0 +1,45 @@
+{
+ "id": "DM-003",
+ "area": "device-management",
+ "title": "DCC with a wrong password",
+ "purpose": "DCC with a wrong password",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology running",
+  "server exposes lab/profiles/standard-device.json"
+ ],
+ "steps": [
+  {
+   "op": "dcc",
+   "enable_disable": 2,
+   "duration": 1,
+   "password": "definitely-wrong"
+  },
+  {
+   "op": "dcc",
+   "enable_disable": 0
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": false,
+   "req": "REQ-DCC-005",
+   "in": [
+    "error",
+    "simple-ack"
+   ]
+  },
+  {
+   "path": "steps[0].result.error_code",
+   "normative": false,
+   "eq": "password-failure",
+   "req": "REQ-DCC-005"
+  }
+ ],
+ "cleanup": [],
+ "capture": false,
+ "expected_error_behavior": null,
+ "config": {},
+ "isolation": "fresh-server"
+}

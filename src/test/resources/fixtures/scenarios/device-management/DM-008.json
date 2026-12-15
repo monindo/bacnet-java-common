@@ -1,0 +1,79 @@
+{
+ "id": "DM-008",
+ "area": "device-management",
+ "title": "DeviceCommunicationControl disable with the server's configured password, then enable",
+ "purpose": "DeviceCommunicationControl disable with the server's configured password, then enable",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology running",
+  "server exposes lab/profiles/standard-device.json",
+  "target sets dcc_password where the server needs one (bacnet-stack 1.8.0: hard-coded 'filister' for DCC and ReinitializeDevice, h_dcc.c / device.c); omitted otherwise"
+ ],
+ "steps": [
+  {
+   "op": "dcc",
+   "enable_disable": 1,
+   "duration": 1,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "object-name",
+   "timeout": 1.5
+  },
+  {
+   "op": "dcc",
+   "enable_disable": 0,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "object-name"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": false,
+   "req": "REQ-DCC-001",
+   "in": [
+    "simple-ack",
+    "error"
+   ]
+  },
+  {
+   "path": "steps[1].result.kind",
+   "normative": false,
+   "req": "REQ-DCC-003",
+   "in": [
+    "timeout",
+    "complex-ack"
+   ]
+  },
+  {
+   "path": "steps[2].result.kind",
+   "normative": false,
+   "eq": "simple-ack",
+   "req": "REQ-DCC-004"
+  },
+  {
+   "path": "steps[3].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-DCC-003"
+  }
+ ],
+ "cleanup": [
+  {
+   "op": "dcc",
+   "enable_disable": 0,
+   "password": "${dcc_password}"
+  }
+ ],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {},
+ "isolation": "fresh-server"
+}

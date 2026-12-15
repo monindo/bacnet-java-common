@@ -1,0 +1,1571 @@
+{
+ "services": [
+  {
+   "id": 0,
+   "name": "acknowledge-alarm",
+   "kind": "confirmed",
+   "category": "alarm-event",
+   "bibb": [
+    "AE-ACK"
+   ],
+   "request": [
+    {
+     "name": "acknowledging-process-identifier",
+     "tag": 0,
+     "type": "Unsigned32",
+     "optional": false
+    },
+    {
+     "name": "event-object-identifier",
+     "tag": 1,
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "event-state-acknowledged",
+     "tag": 2,
+     "type": "BACnetEventState",
+     "optional": false
+    },
+    {
+     "name": "time-stamp",
+     "tag": 3,
+     "type": "BACnetTimeStamp (open)",
+     "optional": false
+    },
+    {
+     "name": "acknowledgment-source",
+     "tag": 4,
+     "type": "CharacterString",
+     "optional": false
+    },
+    {
+     "name": "time-of-acknowledgment",
+     "tag": 5,
+     "type": "BACnetTimeStamp (open)",
+     "optional": false
+    }
+   ],
+   "response": "simple-ack",
+   "status": "current"
+  },
+  {
+   "id": 1,
+   "name": "confirmed-cov-notification",
+   "kind": "confirmed",
+   "category": "cov",
+   "bibb": [
+    "DS-COV-A",
+    "DS-COV-B"
+   ],
+   "request": [
+    {
+     "name": "subscriber-process-identifier",
+     "tag": 0,
+     "type": "Unsigned32",
+     "optional": false
+    },
+    {
+     "name": "initiating-device-identifier",
+     "tag": 1,
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "monitored-object-identifier",
+     "tag": 2,
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "time-remaining",
+     "tag": 3,
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "list-of-values",
+     "tag": 4,
+     "type": "SEQUENCE OF BACnetPropertyValue (open)",
+     "optional": false
+    }
+   ],
+   "response": "simple-ack",
+   "status": "current"
+  },
+  {
+   "id": 2,
+   "name": "confirmed-event-notification",
+   "kind": "confirmed",
+   "category": "alarm-event",
+   "bibb": [
+    "AE-N-A"
+   ],
+   "request": [
+    {
+     "name": "process-identifier",
+     "tag": 0,
+     "type": "Unsigned32",
+     "optional": false
+    },
+    {
+     "name": "initiating-device-identifier",
+     "tag": 1,
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "event-object-identifier",
+     "tag": 2,
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "time-stamp",
+     "tag": 3,
+     "type": "BACnetTimeStamp (open)",
+     "optional": false
+    },
+    {
+     "name": "notification-class",
+     "tag": 4,
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "priority",
+     "tag": 5,
+     "type": "Unsigned8",
+     "optional": false
+    },
+    {
+     "name": "event-type",
+     "tag": 6,
+     "type": "BACnetEventType",
+     "optional": false
+    },
+    {
+     "name": "message-text",
+     "tag": 7,
+     "type": "CharacterString",
+     "optional": true
+    },
+    {
+     "name": "notify-type",
+     "tag": 8,
+     "type": "BACnetNotifyType",
+     "optional": false
+    },
+    {
+     "name": "ack-required",
+     "tag": 9,
+     "type": "BOOLEAN",
+     "optional": true
+    },
+    {
+     "name": "from-state",
+     "tag": 10,
+     "type": "BACnetEventState",
+     "optional": true
+    },
+    {
+     "name": "to-state",
+     "tag": 11,
+     "type": "BACnetEventState",
+     "optional": false
+    },
+    {
+     "name": "event-values",
+     "tag": 12,
+     "type": "BACnetNotificationParameters (open)",
+     "optional": true
+    }
+   ],
+   "response": "simple-ack",
+   "status": "current"
+  },
+  {
+   "id": 3,
+   "name": "get-alarm-summary",
+   "kind": "confirmed",
+   "category": "alarm-event",
+   "bibb": [
+    "AE-ASUM"
+   ],
+   "request": [],
+   "response": "complex-ack: SEQUENCE OF {app objectIdentifier, app BACnetEventState alarm-state, app BACnetEventTransitionBits acknowledged-transitions}",
+   "status": "current"
+  },
+  {
+   "id": 4,
+   "name": "get-enrollment-summary",
+   "kind": "confirmed",
+   "category": "alarm-event",
+   "bibb": [
+    "AE-ESUM"
+   ],
+   "request": [
+    {
+     "name": "acknowledgment-filter",
+     "tag": 0,
+     "type": "ENUMERATED {all, acked, not-acked}",
+     "optional": false
+    },
+    {
+     "name": "enrollment-filter",
+     "tag": 1,
+     "type": "BACnetRecipientProcess (open)",
+     "optional": true
+    },
+    {
+     "name": "event-state-filter",
+     "tag": 2,
+     "type": "ENUMERATED {offnormal, fault, normal, all, active}",
+     "optional": true
+    },
+    {
+     "name": "event-type-filter",
+     "tag": 3,
+     "type": "BACnetEventType",
+     "optional": true
+    },
+    {
+     "name": "priority-filter",
+     "tag": 4,
+     "type": "SEQUENCE {[0] min Unsigned8, [1] max Unsigned8} (open)",
+     "optional": true
+    },
+    {
+     "name": "notification-class-filter",
+     "tag": 5,
+     "type": "Unsigned",
+     "optional": true
+    }
+   ],
+   "response": "complex-ack: SEQUENCE OF {app objectIdentifier, app eventType, app eventState, app Unsigned8 priority, app Unsigned notificationClass OPTIONAL}",
+   "status": "current"
+  },
+  {
+   "id": 5,
+   "name": "subscribe-cov",
+   "kind": "confirmed",
+   "category": "cov",
+   "bibb": [
+    "DS-COV-A",
+    "DS-COV-B"
+   ],
+   "request": [
+    {
+     "name": "subscriber-process-identifier",
+     "tag": 0,
+     "type": "Unsigned32",
+     "optional": false
+    },
+    {
+     "name": "monitored-object-identifier",
+     "tag": 1,
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "issue-confirmed-notifications",
+     "tag": 2,
+     "type": "BOOLEAN",
+     "optional": true
+    },
+    {
+     "name": "lifetime",
+     "tag": 3,
+     "type": "Unsigned",
+     "optional": true
+    }
+   ],
+   "response": "simple-ack",
+   "status": "current"
+  },
+  {
+   "id": 6,
+   "name": "atomic-read-file",
+   "kind": "confirmed",
+   "category": "file",
+   "bibb": [
+    "DS-ARF-A"
+   ],
+   "request": [
+    {
+     "name": "file-identifier",
+     "tag": "app",
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "access-method",
+     "tag": "choice",
+     "type": "[0] stream-access (open) {app INTEGER file-start-position, app Unsigned requested-octet-count} | [1] record-access (open) {app INTEGER file-start-record, app Unsigned requested-record-count}",
+     "optional": false
+    }
+   ],
+   "response": "complex-ack: app BOOLEAN end-of-file; choice [0] stream (open) {INTEGER start-position, OCTET STRING data} | [1] record (open) {INTEGER start-record, Unsigned returned-record-count, SEQUENCE OF OCTET STRING}",
+   "status": "current"
+  },
+  {
+   "id": 7,
+   "name": "atomic-write-file",
+   "kind": "confirmed",
+   "category": "file",
+   "bibb": [
+    "DS-AWF-A"
+   ],
+   "request": [
+    {
+     "name": "file-identifier",
+     "tag": "app",
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "access-method",
+     "tag": "choice",
+     "type": "[0] stream (open) {INTEGER file-start-position, OCTET STRING file-data} | [1] record (open) {INTEGER file-start-record, Unsigned record-count, SEQUENCE OF OCTET STRING}",
+     "optional": false
+    }
+   ],
+   "response": "complex-ack: choice [0] file-start-position INTEGER | [1] file-start-record INTEGER",
+   "status": "current"
+  },
+  {
+   "id": 8,
+   "name": "add-list-element",
+   "kind": "confirmed",
+   "category": "object-access",
+   "bibb": [
+    "DM-LM-A",
+    "DM-LM-B"
+   ],
+   "request": [
+    {
+     "name": "object-identifier",
+     "tag": 0,
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "property-identifier",
+     "tag": 1,
+     "type": "BACnetPropertyIdentifier",
+     "optional": false
+    },
+    {
+     "name": "property-array-index",
+     "tag": 2,
+     "type": "Unsigned",
+     "optional": true
+    },
+    {
+     "name": "list-of-elements",
+     "tag": 3,
+     "type": "ABSTRACT-SYNTAX (open)",
+     "optional": false
+    }
+   ],
+   "response": "simple-ack; error type ChangeList-Error {[0] error-type (open), [1] first-failed-element-number}",
+   "status": "current"
+  },
+  {
+   "id": 9,
+   "name": "remove-list-element",
+   "kind": "confirmed",
+   "category": "object-access",
+   "bibb": [
+    "DM-LM-A",
+    "DM-LM-B"
+   ],
+   "request": "same parameters as add-list-element",
+   "response": "simple-ack; ChangeList-Error",
+   "status": "current"
+  },
+  {
+   "id": 10,
+   "name": "create-object",
+   "kind": "confirmed",
+   "category": "object-access",
+   "bibb": [
+    "DM-OCD-A",
+    "DM-OCD-B"
+   ],
+   "request": [
+    {
+     "name": "object-specifier",
+     "tag": 0,
+     "type": "choice (open): [0] object-type BACnetObjectType | [1] object-identifier BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "list-of-initial-values",
+     "tag": 1,
+     "type": "SEQUENCE OF BACnetPropertyValue (open)",
+     "optional": true
+    }
+   ],
+   "response": "complex-ack: app BACnetObjectIdentifier; error type CreateObject-Error {[0] error-type (open), [1] first-failed-element-number Unsigned}",
+   "status": "current"
+  },
+  {
+   "id": 11,
+   "name": "delete-object",
+   "kind": "confirmed",
+   "category": "object-access",
+   "bibb": [
+    "DM-OCD-A",
+    "DM-OCD-B"
+   ],
+   "request": [
+    {
+     "name": "object-identifier",
+     "tag": "app",
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    }
+   ],
+   "response": "simple-ack",
+   "status": "current"
+  },
+  {
+   "id": 12,
+   "name": "read-property",
+   "kind": "confirmed",
+   "category": "object-access",
+   "bibb": [
+    "DS-RP-A",
+    "DS-RP-B"
+   ],
+   "request": [
+    {
+     "name": "object-identifier",
+     "tag": 0,
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "property-identifier",
+     "tag": 1,
+     "type": "BACnetPropertyIdentifier",
+     "optional": false
+    },
+    {
+     "name": "property-array-index",
+     "tag": 2,
+     "type": "Unsigned",
+     "optional": true
+    }
+   ],
+   "response": "complex-ack: [0] object-identifier, [1] property-identifier, [2] property-array-index OPT, [3] property-value (open) ABSTRACT-SYNTAX",
+   "status": "current"
+  },
+  {
+   "id": 13,
+   "name": "read-property-conditional",
+   "kind": "confirmed",
+   "category": "object-access",
+   "bibb": [],
+   "request": "removed from the standard",
+   "response": "n/a",
+   "status": "removed"
+  },
+  {
+   "id": 14,
+   "name": "read-property-multiple",
+   "kind": "confirmed",
+   "category": "object-access",
+   "bibb": [
+    "DS-RPM-A",
+    "DS-RPM-B"
+   ],
+   "request": [
+    {
+     "name": "list-of-read-access-specifications",
+     "tag": "seq",
+     "type": "SEQUENCE OF {[0] object-identifier, [1] list-of-property-references (open) of {[0] property-identifier, [1] property-array-index OPT}}",
+     "optional": false
+    }
+   ],
+   "response": "complex-ack: SEQUENCE OF {[0] object-identifier, [1] list-of-results (open) of {[2] property-identifier, [3] property-array-index OPT, choice [4] property-value (open) | [5] property-access-error (open) {app ENUMERATED error-class, app ENUMERATED error-code}}}",
+   "status": "current"
+  },
+  {
+   "id": 15,
+   "name": "write-property",
+   "kind": "confirmed",
+   "category": "object-access",
+   "bibb": [
+    "DS-WP-A",
+    "DS-WP-B"
+   ],
+   "request": [
+    {
+     "name": "object-identifier",
+     "tag": 0,
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "property-identifier",
+     "tag": 1,
+     "type": "BACnetPropertyIdentifier",
+     "optional": false
+    },
+    {
+     "name": "property-array-index",
+     "tag": 2,
+     "type": "Unsigned",
+     "optional": true
+    },
+    {
+     "name": "property-value",
+     "tag": 3,
+     "type": "ABSTRACT-SYNTAX (open)",
+     "optional": false
+    },
+    {
+     "name": "priority",
+     "tag": 4,
+     "type": "Unsigned (1..16)",
+     "optional": true
+    }
+   ],
+   "response": "simple-ack",
+   "status": "current"
+  },
+  {
+   "id": 16,
+   "name": "write-property-multiple",
+   "kind": "confirmed",
+   "category": "object-access",
+   "bibb": [
+    "DS-WPM-A",
+    "DS-WPM-B"
+   ],
+   "request": [
+    {
+     "name": "list-of-write-access-specifications",
+     "tag": "seq",
+     "type": "SEQUENCE OF {[0] object-identifier, [1] list-of-properties (open) of BACnetPropertyValue {[0] property-identifier, [1] array-index OPT, [2] value (open), [3] priority OPT}}",
+     "optional": false
+    }
+   ],
+   "response": "simple-ack; error type WritePropertyMultiple-Error {[0] error-type (open), [1] first-failed-write-attempt (open) BACnetObjectPropertyReference}",
+   "status": "current"
+  },
+  {
+   "id": 17,
+   "name": "device-communication-control",
+   "kind": "confirmed",
+   "category": "device-management",
+   "bibb": [
+    "DM-DCC-A",
+    "DM-DCC-B"
+   ],
+   "request": [
+    {
+     "name": "time-duration",
+     "tag": 0,
+     "type": "Unsigned16",
+     "optional": true
+    },
+    {
+     "name": "enable-disable",
+     "tag": 1,
+     "type": "ENUMERATED {enable(0), disable(1), disable-initiation(2)}",
+     "optional": false
+    },
+    {
+     "name": "password",
+     "tag": 2,
+     "type": "CharacterString (1..20 chars)",
+     "optional": true
+    }
+   ],
+   "response": "simple-ack",
+   "status": "current"
+  },
+  {
+   "id": 18,
+   "name": "confirmed-private-transfer",
+   "kind": "confirmed",
+   "category": "device-management",
+   "bibb": [
+    "DM-PT-A",
+    "DM-PT-B"
+   ],
+   "request": [
+    {
+     "name": "vendor-id",
+     "tag": 0,
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "service-number",
+     "tag": 1,
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "parameters",
+     "tag": 2,
+     "type": "Any",
+     "optional": true
+    }
+   ],
+   "response": "complex-ack: [0] vendor-id, [1] service-number, [2] result-block (open) OPT; error type ConfirmedPrivateTransfer-Error",
+   "status": "current"
+  },
+  {
+   "id": 19,
+   "name": "confirmed-text-message",
+   "kind": "confirmed",
+   "category": "device-management",
+   "bibb": [
+    "DM-TM-A",
+    "DM-TM-B"
+   ],
+   "request": [
+    {
+     "name": "text-message-source-device",
+     "tag": 0,
+     "type": "ObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "message-class",
+     "tag": 1,
+     "type": "TextMessageClass",
+     "optional": true
+    },
+    {
+     "name": "message-priority",
+     "tag": 2,
+     "type": "enum:MessagePriority",
+     "optional": false
+    },
+    {
+     "name": "message",
+     "tag": 3,
+     "type": "CharacterString",
+     "optional": false
+    }
+   ],
+   "response": "simple-ack",
+   "status": "current"
+  },
+  {
+   "id": 20,
+   "name": "reinitialize-device",
+   "kind": "confirmed",
+   "category": "device-management",
+   "bibb": [
+    "DM-RD-A",
+    "DM-RD-B"
+   ],
+   "request": [
+    {
+     "name": "reinitialized-state-of-device",
+     "tag": 0,
+     "type": "ENUMERATED {coldstart(0), warmstart(1), start-backup(2), end-backup(3), start-restore(4), end-restore(5), abort-restore(6), activate-changes(7)}",
+     "optional": false
+    },
+    {
+     "name": "password",
+     "tag": 1,
+     "type": "CharacterString (1..20 chars)",
+     "optional": true
+    }
+   ],
+   "response": "simple-ack",
+   "status": "current"
+  },
+  {
+   "id": 21,
+   "name": "vt-open",
+   "kind": "confirmed",
+   "category": "virtual-terminal",
+   "bibb": [
+    "VT-A",
+    "VT-B"
+   ],
+   "request": "legacy",
+   "response": "complex-ack",
+   "status": "legacy"
+  },
+  {
+   "id": 22,
+   "name": "vt-close",
+   "kind": "confirmed",
+   "category": "virtual-terminal",
+   "bibb": [
+    "VT-A",
+    "VT-B"
+   ],
+   "request": "legacy",
+   "response": "simple-ack; VTClose-Error",
+   "status": "legacy"
+  },
+  {
+   "id": 23,
+   "name": "vt-data",
+   "kind": "confirmed",
+   "category": "virtual-terminal",
+   "bibb": [
+    "VT-A",
+    "VT-B"
+   ],
+   "request": "legacy",
+   "response": "complex-ack",
+   "status": "legacy"
+  },
+  {
+   "id": 24,
+   "name": "authenticate",
+   "kind": "confirmed",
+   "category": "security",
+   "bibb": [],
+   "request": "removed",
+   "response": "n/a",
+   "status": "removed"
+  },
+  {
+   "id": 25,
+   "name": "request-key",
+   "kind": "confirmed",
+   "category": "security",
+   "bibb": [],
+   "request": "removed",
+   "response": "n/a",
+   "status": "removed"
+  },
+  {
+   "id": 26,
+   "name": "read-range",
+   "kind": "confirmed",
+   "category": "object-access",
+   "bibb": [
+    "T-VMT-A",
+    "T-VMT-I-B"
+   ],
+   "request": [
+    {
+     "name": "object-identifier",
+     "tag": 0,
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "property-identifier",
+     "tag": 1,
+     "type": "BACnetPropertyIdentifier",
+     "optional": false
+    },
+    {
+     "name": "property-array-index",
+     "tag": 2,
+     "type": "Unsigned",
+     "optional": true
+    },
+    {
+     "name": "range",
+     "tag": "choice",
+     "type": "[3] by-position (open) {app Unsigned reference-index, app INTEGER count} | [6] by-sequence-number (open) {app Unsigned reference-seq, app INTEGER count} | [7] by-time (open) {app Date, app Time, app INTEGER count}",
+     "optional": true
+    }
+   ],
+   "response": "complex-ack: [0] object-identifier, [1] property-identifier, [2] array-index OPT, [3] result-flags BIT STRING {first-item, last-item, more-items}, [4] item-count Unsigned, [5] item-data (open), [6] first-sequence-number Unsigned OPT",
+   "status": "current"
+  },
+  {
+   "id": 27,
+   "name": "life-safety-operation",
+   "kind": "confirmed",
+   "category": "alarm-event",
+   "bibb": [
+    "AE-LS"
+   ],
+   "request": [
+    {
+     "name": "requesting-process-identifier",
+     "tag": 0,
+     "type": "Unsigned32",
+     "optional": false
+    },
+    {
+     "name": "requesting-source",
+     "tag": 1,
+     "type": "CharacterString",
+     "optional": false
+    },
+    {
+     "name": "request",
+     "tag": 2,
+     "type": "BACnetLifeSafetyOperation",
+     "optional": false
+    },
+    {
+     "name": "object-identifier",
+     "tag": 3,
+     "type": "BACnetObjectIdentifier",
+     "optional": true
+    }
+   ],
+   "response": "simple-ack",
+   "status": "current"
+  },
+  {
+   "id": 28,
+   "name": "subscribe-cov-property",
+   "kind": "confirmed",
+   "category": "cov",
+   "bibb": [
+    "DS-COVP-A",
+    "DS-COVP-B"
+   ],
+   "request": [
+    {
+     "name": "subscriber-process-identifier",
+     "tag": 0,
+     "type": "Unsigned32",
+     "optional": false
+    },
+    {
+     "name": "monitored-object-identifier",
+     "tag": 1,
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "issue-confirmed-notifications",
+     "tag": 2,
+     "type": "BOOLEAN",
+     "optional": true
+    },
+    {
+     "name": "lifetime",
+     "tag": 3,
+     "type": "Unsigned",
+     "optional": true
+    },
+    {
+     "name": "monitored-property-identifier",
+     "tag": 4,
+     "type": "BACnetPropertyReference (open)",
+     "optional": false
+    },
+    {
+     "name": "cov-increment",
+     "tag": 5,
+     "type": "REAL",
+     "optional": true
+    }
+   ],
+   "response": "simple-ack",
+   "status": "current"
+  },
+  {
+   "id": 29,
+   "name": "get-event-information",
+   "kind": "confirmed",
+   "category": "alarm-event",
+   "bibb": [
+    "AE-INFO"
+   ],
+   "request": [
+    {
+     "name": "last-received-object-identifier",
+     "tag": 0,
+     "type": "BACnetObjectIdentifier",
+     "optional": true
+    }
+   ],
+   "response": "complex-ack: [0] list-of-event-summaries (open) of {[0] objectIdentifier, [1] eventState, [2] acknowledgedTransitions, [3] eventTimeStamps (open, 3 x BACnetTimeStamp), [4] notifyType, [5] eventEnable, [6] eventPriorities (open, 3 x Unsigned)}; [1] more-events BOOLEAN",
+   "status": "current"
+  },
+  {
+   "id": 30,
+   "name": "subscribe-cov-property-multiple",
+   "kind": "confirmed",
+   "category": "cov",
+   "bibb": [
+    "DS-COVM-A",
+    "DS-COVM-B"
+   ],
+   "request": [
+    {
+     "name": "subscriber-process-identifier",
+     "tag": 0,
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "issue-confirmed-notifications",
+     "tag": 1,
+     "type": "Boolean",
+     "optional": true
+    },
+    {
+     "name": "lifetime",
+     "tag": 2,
+     "type": "Unsigned",
+     "optional": true
+    },
+    {
+     "name": "max-notification-delay",
+     "tag": 3,
+     "type": "Unsigned",
+     "optional": true
+    },
+    {
+     "name": "list-of-cov-subscription-specifications",
+     "tag": 4,
+     "type": "SEQUENCE OF COVSubscriptionSpecification",
+     "optional": false
+    }
+   ],
+   "response": "simple-ack; error type SubscribeCOVPropertyMultiple-Error",
+   "status": "current"
+  },
+  {
+   "id": 31,
+   "name": "confirmed-cov-notification-multiple",
+   "kind": "confirmed",
+   "category": "cov",
+   "bibb": [
+    "DS-COVM-A"
+   ],
+   "request": [
+    {
+     "name": "subscriber-process-identifier",
+     "tag": 0,
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "initiating-device-identifier",
+     "tag": 1,
+     "type": "ObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "time-remaining",
+     "tag": 2,
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "timestamp",
+     "tag": 3,
+     "type": "DateTime",
+     "optional": true
+    },
+    {
+     "name": "list-of-cov-notifications",
+     "tag": 4,
+     "type": "SEQUENCE OF COVNotification",
+     "optional": false
+    }
+   ],
+   "response": "simple-ack",
+   "status": "current"
+  },
+  {
+   "id": 32,
+   "name": "confirmed-audit-notification",
+   "kind": "confirmed",
+   "category": "audit",
+   "bibb": [],
+   "request": [
+    {
+     "name": "notifications",
+     "tag": 0,
+     "type": "SEQUENCE OF AuditNotification",
+     "optional": false
+    }
+   ],
+   "response": "simple-ack",
+   "status": "current",
+   "services_supported_bit": 44
+  },
+  {
+   "id": 33,
+   "name": "audit-log-query",
+   "kind": "confirmed",
+   "category": "audit",
+   "bibb": [],
+   "request": [
+    {
+     "name": "audit-log",
+     "tag": 0,
+     "type": "ObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "query-parameters",
+     "tag": 1,
+     "type": "AuditLogQueryParameters",
+     "optional": false
+    },
+    {
+     "name": "start-at-sequence-number",
+     "tag": 2,
+     "type": "Unsigned",
+     "optional": true
+    },
+    {
+     "name": "requested-count",
+     "tag": 3,
+     "type": "Unsigned",
+     "optional": false
+    }
+   ],
+   "response": "complex-ack",
+   "status": "current",
+   "services_supported_bit": 45
+  },
+  {
+   "id": 34,
+   "name": "auth-request",
+   "kind": "confirmed",
+   "category": "security",
+   "bibb": [],
+   "request": [
+    {
+     "name": "token-request",
+     "tag": 0,
+     "type": "AuthTokenRequest",
+     "optional": false
+    }
+   ],
+   "response": "unknown",
+   "status": "current",
+   "services_supported_bit": 49
+  },
+  {
+   "id": 0,
+   "name": "i-am",
+   "kind": "unconfirmed",
+   "category": "discovery",
+   "bibb": [
+    "DM-DDB-A",
+    "DM-DDB-B"
+   ],
+   "request": [
+    {
+     "name": "i-am-device-identifier",
+     "tag": "app",
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "max-apdu-length-accepted",
+     "tag": "app",
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "segmentation-supported",
+     "tag": "app",
+     "type": "BACnetSegmentation {both, transmit, receive, no-segmentation}",
+     "optional": false
+    },
+    {
+     "name": "vendor-id",
+     "tag": "app",
+     "type": "Unsigned16",
+     "optional": false
+    }
+   ],
+   "response": null,
+   "status": "current"
+  },
+  {
+   "id": 1,
+   "name": "i-have",
+   "kind": "unconfirmed",
+   "category": "discovery",
+   "bibb": [
+    "DM-DOB-B"
+   ],
+   "request": [
+    {
+     "name": "device-identifier",
+     "tag": "app",
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "object-identifier",
+     "tag": "app",
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "object-name",
+     "tag": "app",
+     "type": "CharacterString",
+     "optional": false
+    }
+   ],
+   "response": null,
+   "status": "current"
+  },
+  {
+   "id": 2,
+   "name": "unconfirmed-cov-notification",
+   "kind": "unconfirmed",
+   "category": "cov",
+   "bibb": [
+    "DS-COVU-A",
+    "DS-COVU-B"
+   ],
+   "request": "same parameters as confirmed-cov-notification",
+   "response": null,
+   "status": "current"
+  },
+  {
+   "id": 3,
+   "name": "unconfirmed-event-notification",
+   "kind": "unconfirmed",
+   "category": "alarm-event",
+   "bibb": [
+    "AE-N-A"
+   ],
+   "request": [
+    {
+     "name": "process-identifier",
+     "tag": 0,
+     "type": "Unsigned32",
+     "optional": false
+    },
+    {
+     "name": "initiating-device-identifier",
+     "tag": 1,
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "event-object-identifier",
+     "tag": 2,
+     "type": "BACnetObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "time-stamp",
+     "tag": 3,
+     "type": "BACnetTimeStamp (open)",
+     "optional": false
+    },
+    {
+     "name": "notification-class",
+     "tag": 4,
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "priority",
+     "tag": 5,
+     "type": "Unsigned8",
+     "optional": false
+    },
+    {
+     "name": "event-type",
+     "tag": 6,
+     "type": "BACnetEventType",
+     "optional": false
+    },
+    {
+     "name": "message-text",
+     "tag": 7,
+     "type": "CharacterString",
+     "optional": true
+    },
+    {
+     "name": "notify-type",
+     "tag": 8,
+     "type": "BACnetNotifyType",
+     "optional": false
+    },
+    {
+     "name": "ack-required",
+     "tag": 9,
+     "type": "BOOLEAN",
+     "optional": true
+    },
+    {
+     "name": "from-state",
+     "tag": 10,
+     "type": "BACnetEventState",
+     "optional": true
+    },
+    {
+     "name": "to-state",
+     "tag": 11,
+     "type": "BACnetEventState",
+     "optional": false
+    },
+    {
+     "name": "event-values",
+     "tag": 12,
+     "type": "BACnetNotificationParameters (open)",
+     "optional": true
+    }
+   ],
+   "response": null,
+   "status": "current"
+  },
+  {
+   "id": 4,
+   "name": "unconfirmed-private-transfer",
+   "kind": "unconfirmed",
+   "category": "device-management",
+   "bibb": [
+    "DM-PT-A",
+    "DM-PT-B"
+   ],
+   "request": [
+    {
+     "name": "vendor-id",
+     "tag": 0,
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "service-number",
+     "tag": 1,
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "parameters",
+     "tag": 2,
+     "type": "Any",
+     "optional": true
+    }
+   ],
+   "response": null,
+   "status": "current"
+  },
+  {
+   "id": 5,
+   "name": "unconfirmed-text-message",
+   "kind": "unconfirmed",
+   "category": "device-management",
+   "bibb": [
+    "DM-TM-A"
+   ],
+   "request": [
+    {
+     "name": "text-message-source-device",
+     "tag": 0,
+     "type": "ObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "message-class",
+     "tag": 1,
+     "type": "TextMessageClass",
+     "optional": true
+    },
+    {
+     "name": "message-priority",
+     "tag": 2,
+     "type": "enum:MessagePriority",
+     "optional": false
+    },
+    {
+     "name": "message",
+     "tag": 3,
+     "type": "CharacterString",
+     "optional": false
+    }
+   ],
+   "response": null,
+   "status": "current"
+  },
+  {
+   "id": 6,
+   "name": "time-synchronization",
+   "kind": "unconfirmed",
+   "category": "device-management",
+   "bibb": [
+    "DM-TS-A",
+    "DM-TS-B"
+   ],
+   "request": [
+    {
+     "name": "date",
+     "tag": "app",
+     "type": "Date",
+     "optional": false
+    },
+    {
+     "name": "time",
+     "tag": "app",
+     "type": "Time",
+     "optional": false
+    }
+   ],
+   "response": null,
+   "status": "current"
+  },
+  {
+   "id": 7,
+   "name": "who-has",
+   "kind": "unconfirmed",
+   "category": "discovery",
+   "bibb": [
+    "DM-DOB-A",
+    "DM-DOB-B"
+   ],
+   "request": [
+    {
+     "name": "device-instance-range-low-limit",
+     "tag": 0,
+     "type": "Unsigned (0..4194303)",
+     "optional": true
+    },
+    {
+     "name": "device-instance-range-high-limit",
+     "tag": 1,
+     "type": "Unsigned (0..4194303)",
+     "optional": true
+    },
+    {
+     "name": "object",
+     "tag": "choice",
+     "type": "[2] object-identifier | [3] object-name CharacterString",
+     "optional": false
+    }
+   ],
+   "response": null,
+   "status": "current"
+  },
+  {
+   "id": 8,
+   "name": "who-is",
+   "kind": "unconfirmed",
+   "category": "discovery",
+   "bibb": [
+    "DM-DDB-A",
+    "DM-DDB-B"
+   ],
+   "request": [
+    {
+     "name": "device-instance-range-low-limit",
+     "tag": 0,
+     "type": "Unsigned (0..4194303)",
+     "optional": true
+    },
+    {
+     "name": "device-instance-range-high-limit",
+     "tag": 1,
+     "type": "Unsigned (0..4194303)",
+     "optional": true
+    }
+   ],
+   "response": null,
+   "status": "current"
+  },
+  {
+   "id": 9,
+   "name": "utc-time-synchronization",
+   "kind": "unconfirmed",
+   "category": "device-management",
+   "bibb": [
+    "DM-UTC-A",
+    "DM-UTC-B"
+   ],
+   "request": [
+    {
+     "name": "date",
+     "tag": "app",
+     "type": "Date",
+     "optional": false
+    },
+    {
+     "name": "time",
+     "tag": "app",
+     "type": "Time",
+     "optional": false
+    }
+   ],
+   "response": null,
+   "status": "current"
+  },
+  {
+   "id": 10,
+   "name": "write-group",
+   "kind": "unconfirmed",
+   "category": "object-access",
+   "bibb": [
+    "DS-WG-A",
+    "DS-WG-I-B"
+   ],
+   "request": [
+    {
+     "name": "group-number",
+     "tag": 0,
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "write-priority",
+     "tag": 1,
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "change-list",
+     "tag": 2,
+     "type": "SEQUENCE OF GroupChannelValue",
+     "optional": false
+    },
+    {
+     "name": "inhibit-delay",
+     "tag": 3,
+     "type": "Boolean",
+     "optional": true
+    }
+   ],
+   "response": null,
+   "status": "current"
+  },
+  {
+   "id": 11,
+   "name": "unconfirmed-cov-notification-multiple",
+   "kind": "unconfirmed",
+   "category": "cov",
+   "bibb": [],
+   "request": [
+    {
+     "name": "subscriber-process-identifier",
+     "tag": 0,
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "initiating-device-identifier",
+     "tag": 1,
+     "type": "ObjectIdentifier",
+     "optional": false
+    },
+    {
+     "name": "time-remaining",
+     "tag": 2,
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "timestamp",
+     "tag": 3,
+     "type": "DateTime",
+     "optional": true
+    },
+    {
+     "name": "list-of-cov-notifications",
+     "tag": 4,
+     "type": "SEQUENCE OF COVNotification",
+     "optional": false
+    }
+   ],
+   "response": null,
+   "status": "current"
+  },
+  {
+   "id": 12,
+   "name": "unconfirmed-audit-notification",
+   "kind": "unconfirmed",
+   "category": "audit",
+   "bibb": [],
+   "request": [
+    {
+     "name": "notifications",
+     "tag": 0,
+     "type": "SEQUENCE OF AuditNotification",
+     "optional": false
+    }
+   ],
+   "response": null,
+   "status": "current",
+   "services_supported_bit": 46
+  },
+  {
+   "id": 13,
+   "name": "who-am-i",
+   "kind": "unconfirmed",
+   "category": "discovery",
+   "bibb": [],
+   "request": [
+    {
+     "name": "vendor-id",
+     "tag": "app",
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "model-name",
+     "tag": "app",
+     "type": "CharacterString",
+     "optional": false
+    },
+    {
+     "name": "serial-number",
+     "tag": "app",
+     "type": "CharacterString",
+     "optional": false
+    }
+   ],
+   "response": null,
+   "status": "current",
+   "services_supported_bit": 47
+  },
+  {
+   "id": 14,
+   "name": "you-are",
+   "kind": "unconfirmed",
+   "category": "discovery",
+   "bibb": [],
+   "request": [
+    {
+     "name": "vendor-id",
+     "tag": "app",
+     "type": "Unsigned",
+     "optional": false
+    },
+    {
+     "name": "model-name",
+     "tag": "app",
+     "type": "CharacterString",
+     "optional": false
+    },
+    {
+     "name": "serial-number",
+     "tag": "app",
+     "type": "CharacterString",
+     "optional": false
+    },
+    {
+     "name": "device-identifier",
+     "tag": "app",
+     "type": "ObjectIdentifier",
+     "optional": true
+    },
+    {
+     "name": "device-mac-address",
+     "tag": "app",
+     "type": "OctetString",
+     "optional": true
+    }
+   ],
+   "response": null,
+   "status": "current",
+   "services_supported_bit": 48
+  }
+ ]
+}

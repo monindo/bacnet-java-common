@@ -1,0 +1,46 @@
+{
+ "id": "DM-006",
+ "area": "device-management",
+ "title": "TimeSynchronization is unconfirmed and silent",
+ "purpose": "TimeSynchronization is unconfirmed and silent",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology running",
+  "server exposes lab/profiles/standard-device.json"
+ ],
+ "steps": [
+  {
+   "op": "time-sync"
+  },
+  {
+   "op": "listen",
+   "seconds": 1.0
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "local-time"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[1].result.received[?src==${server}:47808&&apdu.service!=who-is]",
+   "normative": true,
+   "absent": true,
+   "req": "REQ-TS-001"
+  },
+  {
+   "path": "steps[2].result.kind",
+   "normative": false,
+   "in": [
+    "complex-ack",
+    "error"
+   ]
+  }
+ ],
+ "cleanup": [],
+ "capture": false,
+ "expected_error_behavior": null,
+ "config": {},
+ "isolation": "fresh-server"
+}

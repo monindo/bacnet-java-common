@@ -1,0 +1,33 @@
+{
+ "id": "DM-007",
+ "area": "device-management",
+ "title": "UTCTimeSynchronization",
+ "purpose": "UTCTimeSynchronization",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology running",
+  "server exposes lab/profiles/standard-device.json"
+ ],
+ "steps": [
+  {
+   "op": "utc-time-sync"
+  },
+  {
+   "op": "listen",
+   "seconds": 1.0
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[1].result.received[?src==${server}:47808&&apdu.service!=who-is]",
+   "normative": true,
+   "absent": true,
+   "req": "REQ-TS-001"
+  }
+ ],
+ "cleanup": [],
+ "capture": false,
+ "expected_error_behavior": null,
+ "config": {},
+ "isolation": "fresh-server"
+}

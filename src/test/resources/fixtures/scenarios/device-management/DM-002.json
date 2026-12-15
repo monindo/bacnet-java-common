@@ -1,0 +1,63 @@
+{
+ "id": "DM-002",
+ "area": "device-management",
+ "title": "DeviceCommunicationControl disable stops responses except DCC/RD",
+ "purpose": "DeviceCommunicationControl disable stops responses except DCC/RD",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology running",
+  "server exposes lab/profiles/standard-device.json"
+ ],
+ "steps": [
+  {
+   "op": "dcc",
+   "enable_disable": 1,
+   "duration": 1
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "object-name",
+   "timeout": 1.5
+  },
+  {
+   "op": "dcc",
+   "enable_disable": 0
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "object-name"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[1].result.kind",
+   "normative": false,
+   "eq": "timeout",
+   "req": "REQ-DCC-003"
+  },
+  {
+   "path": "steps[2].result.kind",
+   "normative": false,
+   "eq": "simple-ack",
+   "req": "REQ-DCC-004"
+  },
+  {
+   "path": "steps[3].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-DCC-003"
+  }
+ ],
+ "cleanup": [
+  {
+   "op": "dcc",
+   "enable_disable": 0
+  }
+ ],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {},
+ "isolation": "fresh-server"
+}

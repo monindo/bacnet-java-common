@@ -1,0 +1,1266 @@
+{
+ "vectors": [
+  {
+   "id": "ENC-NULL-01",
+   "kind": "application-value",
+   "value": {
+    "type": "null",
+    "value": null
+   },
+   "hex": "00",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-BOOL-01",
+   "kind": "application-value",
+   "value": {
+    "type": "boolean",
+    "value": true
+   },
+   "hex": "11",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-BOOL-02",
+   "kind": "application-value",
+   "value": {
+    "type": "boolean",
+    "value": false
+   },
+   "hex": "10",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-UINT-01",
+   "kind": "application-value",
+   "value": {
+    "type": "unsigned",
+    "value": 0
+   },
+   "hex": "2100",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-UINT-02",
+   "kind": "application-value",
+   "value": {
+    "type": "unsigned",
+    "value": 1
+   },
+   "hex": "2101",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-UINT-03",
+   "kind": "application-value",
+   "value": {
+    "type": "unsigned",
+    "value": 255
+   },
+   "hex": "21ff",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-UINT-04",
+   "kind": "application-value",
+   "value": {
+    "type": "unsigned",
+    "value": 256
+   },
+   "hex": "220100",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-UINT-05",
+   "kind": "application-value",
+   "value": {
+    "type": "unsigned",
+    "value": 300
+   },
+   "hex": "22012c",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-UINT-06",
+   "kind": "application-value",
+   "value": {
+    "type": "unsigned",
+    "value": 1476
+   },
+   "hex": "2205c4",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-UINT-07",
+   "kind": "application-value",
+   "value": {
+    "type": "unsigned",
+    "value": 65535
+   },
+   "hex": "22ffff",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-UINT-08",
+   "kind": "application-value",
+   "value": {
+    "type": "unsigned",
+    "value": 65536
+   },
+   "hex": "23010000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-UINT-09",
+   "kind": "application-value",
+   "value": {
+    "type": "unsigned",
+    "value": 16777216
+   },
+   "hex": "2401000000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-UINT-10",
+   "kind": "application-value",
+   "value": {
+    "type": "unsigned",
+    "value": 4294967295
+   },
+   "hex": "24ffffffff",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-UINT-11",
+   "kind": "application-value",
+   "value": {
+    "type": "unsigned",
+    "value": 4294967296
+   },
+   "hex": "25050100000000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-UINT-NM-01",
+   "kind": "application-value",
+   "value": {
+    "type": "unsigned",
+    "value": 85
+   },
+   "hex": "220055",
+   "direction": "decode-only"
+  },
+  {
+   "id": "ENC-SINT-01",
+   "kind": "application-value",
+   "value": {
+    "type": "signed",
+    "value": 0
+   },
+   "hex": "3100",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-SINT-02",
+   "kind": "application-value",
+   "value": {
+    "type": "signed",
+    "value": -1
+   },
+   "hex": "31ff",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-SINT-03",
+   "kind": "application-value",
+   "value": {
+    "type": "signed",
+    "value": 127
+   },
+   "hex": "317f",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-SINT-04",
+   "kind": "application-value",
+   "value": {
+    "type": "signed",
+    "value": 128
+   },
+   "hex": "320080",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-SINT-05",
+   "kind": "application-value",
+   "value": {
+    "type": "signed",
+    "value": -128
+   },
+   "hex": "3180",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-SINT-06",
+   "kind": "application-value",
+   "value": {
+    "type": "signed",
+    "value": -129
+   },
+   "hex": "32ff7f",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-SINT-07",
+   "kind": "application-value",
+   "value": {
+    "type": "signed",
+    "value": 32767
+   },
+   "hex": "327fff",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-SINT-08",
+   "kind": "application-value",
+   "value": {
+    "type": "signed",
+    "value": -32768
+   },
+   "hex": "328000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-SINT-09",
+   "kind": "application-value",
+   "value": {
+    "type": "signed",
+    "value": 8388607
+   },
+   "hex": "337fffff",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-SINT-10",
+   "kind": "application-value",
+   "value": {
+    "type": "signed",
+    "value": -2147483648
+   },
+   "hex": "3480000000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-SINT-11",
+   "kind": "application-value",
+   "value": {
+    "type": "signed",
+    "value": 2147483647
+   },
+   "hex": "347fffffff",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-REAL-01",
+   "kind": "application-value",
+   "value": {
+    "type": "real",
+    "value": 0.0
+   },
+   "hex": "4400000000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-REAL-02",
+   "kind": "application-value",
+   "value": {
+    "type": "real",
+    "value": 1.0
+   },
+   "hex": "443f800000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-REAL-03",
+   "kind": "application-value",
+   "value": {
+    "type": "real",
+    "value": -2.5
+   },
+   "hex": "44c0200000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-REAL-04",
+   "kind": "application-value",
+   "value": {
+    "type": "real",
+    "value": 42.5
+   },
+   "hex": "44422a0000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-REAL-05",
+   "kind": "application-value",
+   "value": {
+    "type": "real",
+    "value": "NaN"
+   },
+   "hex": "447fc00000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-REAL-06",
+   "kind": "application-value",
+   "value": {
+    "type": "real",
+    "value": "Infinity"
+   },
+   "hex": "447f800000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-REAL-07",
+   "kind": "application-value",
+   "value": {
+    "type": "real",
+    "value": "-Infinity"
+   },
+   "hex": "44ff800000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-REAL-08",
+   "kind": "application-value",
+   "value": {
+    "type": "real",
+    "value": 3.4028234663852886e+38
+   },
+   "hex": "447f7fffff",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-REAL-NEGZERO",
+   "kind": "application-value",
+   "value": {
+    "type": "real",
+    "value": -0.0
+   },
+   "hex": "4480000000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-DOUBLE-01",
+   "kind": "application-value",
+   "value": {
+    "type": "double",
+    "value": 1.0
+   },
+   "hex": "55083ff0000000000000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-DOUBLE-02",
+   "kind": "application-value",
+   "value": {
+    "type": "double",
+    "value": -1234.5
+   },
+   "hex": "5508c0934a0000000000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-OCT-01",
+   "kind": "application-value",
+   "value": {
+    "type": "octet-string",
+    "value": ""
+   },
+   "hex": "60",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-OCT-02",
+   "kind": "application-value",
+   "value": {
+    "type": "octet-string",
+    "value": "0102"
+   },
+   "hex": "620102",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-OCT-03",
+   "kind": "application-value",
+   "value": {
+    "type": "octet-string",
+    "value": "0000000000"
+   },
+   "hex": "65050000000000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-OCT-04",
+   "kind": "application-value",
+   "value": {
+    "type": "octet-string",
+    "value": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+   },
+   "hex": "65fe00feabababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-CSTR-01",
+   "kind": "application-value",
+   "value": {
+    "type": "character-string",
+    "value": {
+     "charset": 0,
+     "charset_name": "utf-8",
+     "value": "AI-1"
+    }
+   },
+   "hex": "75050041492d31",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-CSTR-02",
+   "kind": "application-value",
+   "value": {
+    "type": "character-string",
+    "value": {
+     "charset": 0,
+     "charset_name": "utf-8",
+     "value": ""
+    }
+   },
+   "hex": "7100",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-CSTR-03",
+   "kind": "application-value",
+   "value": {
+    "type": "character-string",
+    "value": {
+     "charset": 0,
+     "charset_name": "utf-8",
+     "value": "Zone é"
+    }
+   },
+   "hex": "7508005a6f6e6520c3a9",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-CSTR-04",
+   "kind": "application-value",
+   "value": {
+    "type": "character-string",
+    "value": {
+     "charset": 4,
+     "charset_name": "ucs-2",
+     "value": "AB"
+    }
+   },
+   "hex": "75050400410042",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-CSTR-05",
+   "kind": "application-value",
+   "value": {
+    "type": "character-string",
+    "value": {
+     "charset": 5,
+     "charset_name": "iso-8859-1",
+     "value": "é"
+    }
+   },
+   "hex": "7205e9",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-BITS-01",
+   "kind": "application-value",
+   "value": {
+    "type": "bit-string",
+    "value": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "hex": "820400",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-BITS-02",
+   "kind": "application-value",
+   "value": {
+    "type": "bit-string",
+    "value": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "hex": "820410",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-BITS-03",
+   "kind": "application-value",
+   "value": {
+    "type": "bit-string",
+    "value": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ]
+   },
+   "hex": "8307aa80",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-BITS-04",
+   "kind": "application-value",
+   "value": {
+    "type": "bit-string",
+    "value": []
+   },
+   "hex": "8100",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-ENUM-01",
+   "kind": "application-value",
+   "value": {
+    "type": "enumerated",
+    "value": 62
+   },
+   "hex": "913e",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-ENUM-02",
+   "kind": "application-value",
+   "value": {
+    "type": "enumerated",
+    "value": 4194304
+   },
+   "hex": "93400000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-DATE-01",
+   "kind": "application-value",
+   "value": {
+    "type": "date",
+    "value": {
+     "year": 2026,
+     "month": 12,
+     "day": 3,
+     "dow": 4
+    }
+   },
+   "hex": "a47e0c0304",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-DATE-02",
+   "kind": "application-value",
+   "value": {
+    "type": "date",
+    "value": {
+     "year": null,
+     "month": null,
+     "day": null,
+     "dow": null
+    }
+   },
+   "hex": "a4ffffffff",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-DATE-03",
+   "kind": "application-value",
+   "value": {
+    "type": "date",
+    "value": {
+     "year": 2026,
+     "month": 13,
+     "day": 32,
+     "dow": null
+    }
+   },
+   "hex": "a47e0d20ff",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-TIME-01",
+   "kind": "application-value",
+   "value": {
+    "type": "time",
+    "value": {
+     "hour": 20,
+     "minute": 45,
+     "second": 30,
+     "hundredths": 0
+    }
+   },
+   "hex": "b4142d1e00",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-TIME-02",
+   "kind": "application-value",
+   "value": {
+    "type": "time",
+    "value": {
+     "hour": null,
+     "minute": null,
+     "second": null,
+     "hundredths": null
+    }
+   },
+   "hex": "b4ffffffff",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-OID-01",
+   "kind": "application-value",
+   "value": {
+    "type": "object-identifier",
+    "value": {
+     "type": "device",
+     "instance": 1001
+    }
+   },
+   "hex": "c4020003e9",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-OID-02",
+   "kind": "application-value",
+   "value": {
+    "type": "object-identifier",
+    "value": {
+     "type": "analog-input",
+     "instance": 0
+    }
+   },
+   "hex": "c400000000",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-OID-03",
+   "kind": "application-value",
+   "value": {
+    "type": "object-identifier",
+    "value": {
+     "type": "device",
+     "instance": 4194303
+    }
+   },
+   "hex": "c4023fffff",
+   "direction": "both"
+  },
+  {
+   "id": "ENC-OID-04",
+   "kind": "application-value",
+   "value": {
+    "type": "object-identifier",
+    "value": {
+     "type": "proprietary-200",
+     "instance": 5
+    }
+   },
+   "hex": "c432000005",
+   "direction": "both"
+  },
+  {
+   "id": "BAD-TRUNC-01",
+   "kind": "invalid",
+   "hex": "c40200",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-TRUNC-02",
+   "kind": "invalid",
+   "hex": "65fe0100",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-TRUNC-03",
+   "kind": "invalid",
+   "hex": "75",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-LEN-01",
+   "kind": "invalid",
+   "hex": "43000000",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-LEN-02",
+   "kind": "invalid",
+   "hex": "c3000001",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-LEN-03",
+   "kind": "invalid",
+   "hex": "a3000000",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-LEN-04",
+   "kind": "invalid",
+   "hex": "7000",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-LEN-05",
+   "kind": "invalid",
+   "hex": "2000",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-BITS-01",
+   "kind": "invalid",
+   "hex": "8108",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-BITS-02",
+   "kind": "invalid",
+   "hex": "8203",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-TAG-01",
+   "kind": "invalid",
+   "hex": "1f",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-TAG-02",
+   "kind": "invalid",
+   "hex": "26",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-TAG-03",
+   "kind": "invalid",
+   "hex": "fe",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-NEST-01",
+   "kind": "invalid",
+   "hex": "3e44000000",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-NEST-02",
+   "kind": "invalid",
+   "hex": "3f",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-NEST-03",
+   "kind": "invalid",
+   "hex": "3e4f",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-LEN-06",
+   "kind": "invalid",
+   "hex": "65ffffffffff",
+   "expect": "decode-error"
+  },
+  {
+   "id": "BAD-NEST-04",
+   "kind": "invalid",
+   "hex": "0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+   "expect": "decode-error"
+  },
+  {
+   "id": "NP-HNP-01",
+   "kind": "constructed-value",
+   "value": {
+    "type": "BACnetHostNPort",
+    "fields": {
+     "host": {
+      "choice": "ip-address",
+      "value": "c0a80a05"
+     },
+     "port": 47808
+    }
+   },
+   "hex": "0e1cc0a80a050f1abac0",
+   "direction": "both"
+  },
+  {
+   "id": "NP-HNP-02",
+   "kind": "constructed-value",
+   "value": {
+    "type": "BACnetHostNPort",
+    "fields": {
+     "host": {
+      "choice": "name",
+      "value": "hub.example"
+     },
+     "port": 443
+    }
+   },
+   "hex": "0e2d0c006875622e6578616d706c650f1a01bb",
+   "direction": "both"
+  },
+  {
+   "id": "NP-HNP-03",
+   "kind": "constructed-value",
+   "value": {
+    "type": "BACnetHostNPort",
+    "fields": {
+     "host": {
+      "choice": "none",
+      "value": null
+     },
+     "port": 0
+    }
+   },
+   "hex": "0e080f1900",
+   "direction": "both"
+  },
+  {
+   "id": "NP-HUB-01",
+   "kind": "constructed-value",
+   "value": {
+    "type": "BACnetSCHubConnection",
+    "fields": {
+     "connection-state": 1,
+     "connect-timestamp": {
+      "date": {
+       "year": 2026,
+       "month": 12,
+       "day": 9,
+       "dow": 3
+      },
+      "time": {
+       "hour": 10,
+       "minute": 30,
+       "second": 15,
+       "hundredths": 0
+      }
+     },
+     "disconnect-timestamp": {
+      "date": {
+       "year": null,
+       "month": null,
+       "day": null,
+       "dow": null
+      },
+      "time": {
+       "hour": null,
+       "minute": null,
+       "second": null,
+       "hundredths": null
+      }
+     }
+    }
+   },
+   "hex": "09011ea47e0c0903b40a1e0f001f2ea4ffffffffb4ffffffff2f",
+   "direction": "both"
+  },
+  {
+   "id": "NP-HUB-02",
+   "kind": "constructed-value",
+   "value": {
+    "type": "BACnetSCHubConnection",
+    "fields": {
+     "connection-state": 3,
+     "connect-timestamp": {
+      "date": {
+       "year": null,
+       "month": null,
+       "day": null,
+       "dow": null
+      },
+      "time": {
+       "hour": null,
+       "minute": null,
+       "second": null,
+       "hundredths": null
+      }
+     },
+     "disconnect-timestamp": {
+      "date": {
+       "year": 2026,
+       "month": 12,
+       "day": 9,
+       "dow": 3
+      },
+      "time": {
+       "hour": 10,
+       "minute": 45,
+       "second": 0,
+       "hundredths": 0
+      }
+     },
+     "error": {
+      "class": 7,
+      "code": 194
+     },
+     "error-details": "no response"
+    }
+   },
+   "hex": "09031ea4ffffffffb4ffffffff1f2ea47e0c0903b40a2d00002f3e910791c23f4d0c006e6f20726573706f6e7365",
+   "direction": "both"
+  },
+  {
+   "id": "NP-HFC-01",
+   "kind": "constructed-value",
+   "value": {
+    "type": "BACnetSCHubFunctionConnection",
+    "fields": {
+     "connection-state": 1,
+     "connect-timestamp": {
+      "date": {
+       "year": 2026,
+       "month": 12,
+       "day": 9,
+       "dow": 3
+      },
+      "time": {
+       "hour": 10,
+       "minute": 30,
+       "second": 15,
+       "hundredths": 0
+      }
+     },
+     "disconnect-timestamp": {
+      "date": {
+       "year": null,
+       "month": null,
+       "day": null,
+       "dow": null
+      },
+      "time": {
+       "hour": null,
+       "minute": null,
+       "second": null,
+       "hundredths": null
+      }
+     },
+     "peer-address": {
+      "host": {
+       "choice": "ip-address",
+       "value": "7f000001"
+      },
+      "port": 50051
+     },
+     "peer-vmac": "020000000001",
+     "peer-uuid": "00112233445566778899aabbccddeeff"
+    }
+   },
+   "hex": "09011ea47e0c0903b40a1e0f001f2ea4ffffffffb4ffffffff2f3e0e1c7f0000010f1ac3833f4d060200000000015d1000112233445566778899aabbccddeeff",
+   "direction": "both"
+  },
+  {
+   "id": "NP-HFC-02",
+   "kind": "constructed-value",
+   "value": {
+    "type": "BACnetSCHubFunctionConnection",
+    "fields": {
+     "connection-state": 2,
+     "connect-timestamp": {
+      "date": {
+       "year": 2026,
+       "month": 12,
+       "day": 9,
+       "dow": 3
+      },
+      "time": {
+       "hour": 10,
+       "minute": 30,
+       "second": 15,
+       "hundredths": 0
+      }
+     },
+     "disconnect-timestamp": {
+      "date": {
+       "year": 2026,
+       "month": 12,
+       "day": 9,
+       "dow": 3
+      },
+      "time": {
+       "hour": 10,
+       "minute": 45,
+       "second": 0,
+       "hundredths": 0
+      }
+     },
+     "peer-address": {
+      "host": {
+       "choice": "ip-address",
+       "value": "c0a80114"
+      },
+      "port": 40000
+     },
+     "peer-vmac": "020000000002",
+     "peer-uuid": "102132435465768798a9bacbdcedfe0f",
+     "error": {
+      "class": 7,
+      "code": 185
+     },
+     "error-details": "peer closed"
+    }
+   },
+   "hex": "09021ea47e0c0903b40a1e0f001f2ea47e0c0903b40a2d00002f3e0e1cc0a801140f1a9c403f4d060200000000025d10102132435465768798a9bacbdcedfe0f6e910791b96f7d0c007065657220636c6f736564",
+   "direction": "both"
+  },
+  {
+   "id": "NP-SDC-01",
+   "kind": "constructed-value",
+   "value": {
+    "type": "BACnetSCDirectConnection",
+    "fields": {
+     "connection-state": 1,
+     "connect-timestamp": {
+      "date": {
+       "year": 2026,
+       "month": 12,
+       "day": 9,
+       "dow": 3
+      },
+      "time": {
+       "hour": 10,
+       "minute": 30,
+       "second": 15,
+       "hundredths": 0
+      }
+     },
+     "disconnect-timestamp": {
+      "date": {
+       "year": null,
+       "month": null,
+       "day": null,
+       "dow": null
+      },
+      "time": {
+       "hour": null,
+       "minute": null,
+       "second": null,
+       "hundredths": null
+      }
+     },
+     "uri": "wss://hub.example:50050",
+     "peer-address": {
+      "host": {
+       "choice": "ip-address",
+       "value": "7f000001"
+      },
+      "port": 50052
+     },
+     "peer-vmac": "020000000003",
+     "peer-uuid": "00112233445566778899aabbccddeeff"
+    }
+   },
+   "hex": "0d18007773733a2f2f6875622e6578616d706c653a353030353019012ea47e0c0903b40a1e0f002f3ea4ffffffffb4ffffffff3f4e0e1c7f0000010f1ac3844f5d060200000000036d1000112233445566778899aabbccddeeff",
+   "direction": "both"
+  },
+  {
+   "id": "NP-SDC-02",
+   "kind": "constructed-value",
+   "value": {
+    "type": "BACnetSCDirectConnection",
+    "fields": {
+     "uri": "wss://10.0.0.9:50050",
+     "connection-state": 3,
+     "connect-timestamp": {
+      "date": {
+       "year": null,
+       "month": null,
+       "day": null,
+       "dow": null
+      },
+      "time": {
+       "hour": null,
+       "minute": null,
+       "second": null,
+       "hundredths": null
+      }
+     },
+     "disconnect-timestamp": {
+      "date": {
+       "year": 2026,
+       "month": 12,
+       "day": 9,
+       "dow": 3
+      },
+      "time": {
+       "hour": 10,
+       "minute": 45,
+       "second": 0,
+       "hundredths": 0
+      }
+     },
+     "error": {
+      "class": 7,
+      "code": 194
+     },
+     "error-details": "connect timeout"
+    }
+   },
+   "hex": "0d15007773733a2f2f31302e302e302e393a353030353019032ea4ffffffffb4ffffffff2f3ea47e0c0903b40a2d00003f7e910791c27f8d1000636f6e6e6563742074696d656f7574",
+   "direction": "both"
+  },
+  {
+   "id": "NP-SFR-01",
+   "kind": "constructed-value",
+   "value": {
+    "type": "BACnetSCFailedConnectionRequest",
+    "fields": {
+     "timestamp": {
+      "date": {
+       "year": 2026,
+       "month": 12,
+       "day": 9,
+       "dow": 3
+      },
+      "time": {
+       "hour": 10,
+       "minute": 30,
+       "second": 15,
+       "hundredths": 0
+      }
+     },
+     "peer-address": {
+      "host": {
+       "choice": "ip-address",
+       "value": "c0a80114"
+      },
+      "port": 40001
+     },
+     "error": {
+      "class": 7,
+      "code": 184
+     }
+    }
+   },
+   "hex": "0ea47e0c0903b40a1e0f000f1e0e1cc0a801140f1a9c411f4e910791b84f",
+   "direction": "both"
+  },
+  {
+   "id": "NP-SFR-02",
+   "kind": "constructed-value",
+   "value": {
+    "type": "BACnetSCFailedConnectionRequest",
+    "fields": {
+     "timestamp": {
+      "date": {
+       "year": 2026,
+       "month": 12,
+       "day": 9,
+       "dow": 3
+      },
+      "time": {
+       "hour": 10,
+       "minute": 30,
+       "second": 15,
+       "hundredths": 0
+      }
+     },
+     "peer-address": {
+      "host": {
+       "choice": "ip-address",
+       "value": "c0a80114"
+      },
+      "port": 40001
+     },
+     "peer-vmac": "020000000009",
+     "peer-uuid": "00112233445566778899aabbccddeeff",
+     "error": {
+      "class": 7,
+      "code": 184
+     },
+     "error-details": "bad certificate"
+    }
+   },
+   "hex": "0ea47e0c0903b40a1e0f000f1e0e1cc0a801140f1a9c411f2d060200000000093d1000112233445566778899aabbccddeeff4e910791b84f5d1000626164206365727469666963617465",
+   "direction": "both"
+  },
+  {
+   "id": "NP-HEALTH-01",
+   "kind": "constructed-value",
+   "value": {
+    "type": "BACnetHealth",
+    "fields": {
+     "timestamp": {
+      "date": {
+       "year": 2026,
+       "month": 12,
+       "day": 9,
+       "dow": 3
+      },
+      "time": {
+       "hour": 10,
+       "minute": 30,
+       "second": 15,
+       "hundredths": 0
+      }
+     },
+     "result": {
+      "class": 1,
+      "code": 0
+     }
+    }
+   },
+   "hex": "0ea47e0c0903b40a1e0f000f1e910191001f",
+   "direction": "both"
+  },
+  {
+   "id": "NP-HEALTH-02",
+   "kind": "constructed-value",
+   "value": {
+    "type": "BACnetHealth",
+    "fields": {
+     "timestamp": {
+      "date": {
+       "year": 2026,
+       "month": 12,
+       "day": 9,
+       "dow": 3
+      },
+      "time": {
+       "hour": 10,
+       "minute": 30,
+       "second": 15,
+       "hundredths": 0
+      }
+     },
+     "result": {
+      "class": 4,
+      "code": 200
+     },
+     "property": 4194306,
+     "details": "certificate expired"
+    }
+   },
+   "hex": "0ea47e0c0903b40a1e0f000f1e910491c81f2b4000023d140063657274696669636174652065787069726564",
+   "direction": "both"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+package com.monindo.protocol.bacnet.node.internal;
+
+import com.monindo.protocol.bacnet.BACnetAddress;
+import com.monindo.protocol.bacnet.apdu.Apdu;
+import java.net.InetSocketAddress;
+
+/** The server attached to a node: it also sends segmented answers and filters its peers. */
+public interface ServerRole extends NodeRole {
+
+    /** Whether the server serves this UDP peer. */
+    boolean peerAllowed(InetSocketAddress source);
+
+    /** A Segment-ACK of a requester, for a segmented answer being sent. */
+    void segmentAck(BACnetAddress source, Apdu.SegmentAck ack);
+
+    /** A requester's Abort. */
+    void requesterAbort(BACnetAddress source, int invokeId);
+}
