@@ -1,8 +1,8 @@
 # API
 
-bacnet-common exports the types that the client and the server share. Applications use them through bacnet-client
-(`bacnet-java-client/docs/bacnet/api.md`) or bacnet-server (`bacnet-java-server/docs/bacnet/api.md`); both modules require this
-one transitively.
+bacnet-java-common exports the types that the client and the server share. Applications use them through
+bacnet-java-client (`bacnet-java-client/docs/bacnet/api.md`) or bacnet-java-server
+(`bacnet-java-server/docs/bacnet/api.md`); both modules require this one transitively.
 
 ## `com.monindo.protocol.bacnet`
 

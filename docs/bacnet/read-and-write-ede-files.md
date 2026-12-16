@@ -66,4 +66,4 @@ the file again.
 ## Related
 
 - [EDE file layout](ede-format.md)
-- To collect the points of a device, use `EdeCollector` of bacnet-client.
+- To collect the points of a device, use `EdeCollector` of bacnet-java-client.

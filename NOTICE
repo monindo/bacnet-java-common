@@ -1,4 +1,4 @@
-bacnet-common (com.monindo.protocol:bacnet-common)
+bacnet-java-common (com.monindo.protocol:bacnet-common)
 Copyright (C) 2026 Arnaud Rolly
 Licensed under the GNU Affero General Public License, version 3 only (see LICENSE).
 

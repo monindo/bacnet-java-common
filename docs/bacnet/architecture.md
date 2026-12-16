@@ -1,8 +1,8 @@
 # Architecture
 
-bacnet-common holds what the BACnet/IP client (bacnet-client) and server (bacnet-server) share: the value and
-identifier types, the exceptions and generated enumerations, the codecs, the BACnet/IP transport, the transaction
-state machine and the diagnostics emitter.
+bacnet-java-common holds what the BACnet/IP client (bacnet-java-client) and server (bacnet-java-server) share: the
+value and identifier types, the exceptions and generated enumerations, the codecs, the BACnet/IP transport, the
+transaction state machine and the diagnostics emitter.
 
 ## Repositories and modules
 
@@ -19,7 +19,7 @@ modules. Each repository's `ModuleDescriptorTest` checks its descriptor.
 ## Layers
 
 ```
-bacnet-client / bacnet-server        roles on a node
+bacnet-java-client / bacnet-java-server   roles on a node
                    │
                    ▼
                BACnetNode (receive path, dispatch, Device object, responder)               .node       exported

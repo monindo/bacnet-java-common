@@ -1,4 +1,4 @@
-# Build bacnet-common and report issues
+# Build bacnet-java-common and report issues
 
 ## Build from source
 
@@ -17,8 +17,8 @@ Run `mvn -B verify` in the repository.
 
 - The tests do not need a network. They use the loopback interface only.
 - The test data is in `src/test/resources/fixtures` and `src/test/fixtures`. Do not edit these files: they are
-  copies of the project's reference data, and the next release replaces them. bacnet-client and bacnet-server
-  read the same data from the bacnet-common test-jar.
+  copies of the project's reference data, and the next release replaces them. bacnet-java-client and bacnet-java-server
+  read the same data from the bacnet-java-common test-jar.
 - Some tests check the project's own records, which are not part of the source release. The build reports these
   tests as skipped.
 

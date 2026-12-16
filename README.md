@@ -1,56 +1,92 @@
-# bacnet-common
+# bacnet-java-common
 
-The common layer of a BACnet library for Java 21 or later. It holds what the client and the server share: the value
-and identifier types, the exceptions, the enumerations, the codecs, the transports and the transaction state machine.
-It has no runtime dependency outside the JDK. Licence: AGPL-3.0-only (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
+The shared layer of the BACnet client and server libraries for Java. It holds the value and identifier types, the
+codecs and the BACnet/IP, BACnet/IPv6 and BACnet/SC transports. It is part of the
+[Monindo protocol libraries](#monindo-protocol-libraries).
 
-The library has three repositories:
+`com.monindo.protocol:bacnet-common` · Java 21 or later · AGPL-3.0-only · no runtime dependency outside the JDK
 
-| Repository | Maven artifact | Content |
-|---|---|---|
-| bacnet-java-common | `com.monindo.protocol:bacnet-common` | values, identifiers, exceptions, enumerations; codecs, transports, transaction state machine; the node that a client and a server share |
-| bacnet-java-client | `com.monindo.protocol:bacnet-client` | the client (`BACnetClient`) |
-| bacnet-java-server | `com.monindo.protocol:bacnet-server` | the server (`BACnetServer`) |
+**Tested through the client and the server:** see the compatibility matrices of
+[bacnet-java-client](https://github.com/monindo/bacnet-java-client/blob/main/docs/reference/compatibility.md) and
+[bacnet-java-server](https://github.com/monindo/bacnet-java-server/blob/main/docs/bacnet/compatibility.md).
 
-Applications depend on bacnet-client or bacnet-server. Both bring this module with them.
-
-Status: in development, no stable version yet.
-
-## What it does
+## Good at
 
 - Values, identifiers and exceptions, and typed Java records for the constructed datatypes.
-- A BACnet node on BACnet/IP (IPv4), BACnet/IPv6 or BACnet/SC (TLS 1.3 with mutual authentication, failover hub and
-  direct connections). A client and a server can share one node.
-- The node can be a BBMD or a foreign device on BACnet/IP.
+- A BACnet node on BACnet/IP, BACnet/IPv6 or BACnet/SC (TLS 1.3 with mutual authentication, failover hub and direct
+  connections). A client and a server can share one node.
+- On BACnet/IP, the node can be a BBMD or a foreign device.
 - Conversion of values to and from JSON, and EDE point lists.
 - An interface for a transport of your own, and an in-memory network for tests.
-- Diagnostic events, with a limit on every queue, cache and decoder.
+- Diagnostic events, and a limit on every queue, cache and decoder.
 
-The node does not route between BACnet networks and does not support MS/TP. The BACnet/SC hub function and the listener
-for direct connections are in bacnet-server.
+## Good to know
 
-Applications can use the packages `com.monindo.protocol.bacnet`, `.diagnostics`, `.ede`, `.json`, `.link`, `.node` and
-`.type`. The codecs, the transports and the state machine are visible only to the client and server modules.
+- Version 0.x: the API can change before 1.0.
+- The node does not route between BACnet networks and does not support MS/TP.
+- The BACnet/SC hub function and the listener for direct connections are in bacnet-java-server.
+- Applications can use the packages `com.monindo.protocol.bacnet`, `.diagnostics`, `.ede`, `.json`, `.link`, `.node`
+  and `.type`. The codecs, the transports and the state machine are visible only to the client and the server.
 
-## Building
+## Quick start
 
-You need JDK 21 or later and Maven 3.9 or later.
-
-```
-mvn -B install
-```
-
-Install this module before you build bacnet-client or bacnet-server.
-
-## Security
-
-BACnet/IP has no authentication and no encryption. Run the client or the server built on this library only on a
-segmented building-automation network, and restrict the hosts that can reach the BACnet port with a firewall. Use
-BACnet/SC when the network cannot be trusted. The project does not claim IEC 62443 compliance or certification.
-
-To report a vulnerability, read [SECURITY.md](SECURITY.md).
+Applications do not add this library directly. Add
+[bacnet-java-client](https://github.com/monindo/bacnet-java-client#quick-start) to talk to BACnet devices, or
+[bacnet-java-server](https://github.com/monindo/bacnet-java-server#quick-start) to make your application a BACnet
+device. Both bring this library with them. [Use typed values](docs/bacnet/use-typed-values.md) shows the types that
+both use.
 
 ## Documentation
 
-[docs/README.md](docs/README.md) lists every document. To build the project, report a bug or ask for a
-feature, read [CONTRIBUTING.md](CONTRIBUTING.md).
+| You want to | Read |
+|---|---|
+| Use the value types | [Use typed values](docs/bacnet/use-typed-values.md) |
+| Convert values to JSON | [Convert values to JSON](docs/bacnet/convert-values-to-json.md) |
+| Read and write EDE files | [EDE files](docs/bacnet/read-and-write-ede-files.md) |
+| Use BACnet/IPv6 | [Use BACnet/IPv6](docs/bacnet/use-bacnet-ipv6.md) |
+| Register as a foreign device, or run a BBMD | [Foreign device](docs/bacnet/register-foreign-device.md), [BBMD](docs/bacnet/run-a-bbmd.md) |
+| See every page | [Documentation](docs/README.md) |
+
+## Tested with
+
+The client and the server test this library against unmodified third-party BACnet implementations: bacnet-stack,
+BACnet4J, BACpypes3, @bacnet-js/device and PLC4X. Their compatibility matrices give the details:
+[client](https://github.com/monindo/bacnet-java-client/blob/main/docs/reference/compatibility.md),
+[server](https://github.com/monindo/bacnet-java-server/blob/main/docs/bacnet/compatibility.md).
+
+## Build
+
+You need JDK 21 or later and Maven 3.9 or later. Install this library before you build bacnet-java-client or
+bacnet-java-server:
+
+```bash
+mvn -B install
+```
+
+## Security
+
+BACnet/IP and BACnet/IPv6 have no authentication and no encryption. Use BACnet/SC when the network cannot be trusted.
+Otherwise, run the client or the server built on this library only on a segmented building-automation network, and
+restrict the hosts that can reach the BACnet port with a firewall. The project does not claim IEC 62443 compliance or
+certification.
+
+To report a vulnerability, read [SECURITY.md](SECURITY.md). To report a bug or ask for a feature, read
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Monindo protocol libraries
+
+Monindo publishes open-source Java libraries for building and industrial automation protocols. They share one
+design: Java 21 or later, no third-party runtime dependency in the core libraries, network writes refused by a server
+until the application allows them, and tests against independent third-party implementations.
+
+| Protocol | Shared layer | Client | Server | Other |
+|---|---|---|---|---|
+| BACnet | [bacnet-java-common](https://github.com/monindo/bacnet-java-common) | [bacnet-java-client](https://github.com/monindo/bacnet-java-client) | [bacnet-java-server](https://github.com/monindo/bacnet-java-server) | |
+| EtherNet/IP and CIP | [ethip-java-common](https://github.com/monindo/ethip-java-common) | [ethip-java-client](https://github.com/monindo/ethip-java-client) | [ethip-java-server](https://github.com/monindo/ethip-java-server) | |
+| Modbus | [modbus-java-common](https://github.com/monindo/modbus-java-common) | [modbus-java-client](https://github.com/monindo/modbus-java-client) | [modbus-java-server](https://github.com/monindo/modbus-java-server) | [modbus-java-serial](https://github.com/monindo/modbus-java-serial) (serial ports) |
+
+## Licence
+
+AGPL-3.0-only. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+BACnet is a registered trademark of ASHRAE. This project is not affiliated with or endorsed by ASHRAE.
