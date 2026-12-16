@@ -4,11 +4,12 @@
 
     <groupId>com.monindo.protocol</groupId>
     <artifactId>bacnet-common</artifactId>
-    <version>0.1.1</version>
+    <version>0.1.2</version>
     <packaging>jar</packaging>
 
     <name>bacnet-common</name>
     <description>Shared core of the BACnet client and server libraries for Java 21+: data types, codecs and BACnet/IP, BACnet/IPv6 and BACnet/SC transports. No third-party runtime dependencies.</description>
+    <url>https://github.com/monindo/bacnet-java-common</url>
 
     <licenses>
         <license>
@@ -18,11 +19,19 @@
         </license>
     </licenses>
 
+    <developers>
+        <developer>
+            <name>Monindo</name>
+            <email>dev@monindo.com</email>
+            <organization>Monindo</organization>
+        </developer>
+    </developers>
+
     <scm>
         <connection>scm:git:https://github.com/monindo/bacnet-java-common.git</connection>
         <developerConnection>scm:git:https://github.com/monindo/bacnet-java-common.git</developerConnection>
         <url>https://github.com/monindo/bacnet-java-common</url>
-        <tag>v0.1.1</tag>
+        <tag>v0.1.2</tag>
     </scm>
 
     <properties>
@@ -31,7 +40,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <!-- Reproducible builds: fixed entry timestamps in the JAR. -->
-        <project.build.outputTimestamp>2026-12-16T07:11:53Z</project.build.outputTimestamp>
+        <project.build.outputTimestamp>2026-12-16T13:11:26Z</project.build.outputTimestamp>
 
         <!-- Knowledge base used by the KB-backed tests (internal/bacnet/knowledge-base-consumption.md). -->
         <bacnet.kb.dir>${project.basedir}/../bacnet-specs/knowledge-base</bacnet.kb.dir>
