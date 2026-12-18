@@ -3,15 +3,15 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetUnsignedOutOfRangeParameter.
+ * The BACnet datatype {@code BACnetUnsignedOutOfRangeParameter}, a SEQUENCE: one component for each field.
  *
- * @param timeDelay time-delay
- * @param lowLimit low-limit
- * @param highLimit high-limit
- * @param deadband deadband
+ * @param timeDelay the {@code time-delay} field
+ * @param lowLimit the {@code low-limit} field
+ * @param highLimit the {@code high-limit} field
+ * @param deadband the {@code deadband} field
  */
 public record UnsignedOutOfRangeParameter(long timeDelay, long lowLimit, long highLimit, long deadband) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<UnsignedOutOfRangeParameter> TYPE = Codecs.UNSIGNED_OUT_OF_RANGE_PARAMETER;
 }

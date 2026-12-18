@@ -5,18 +5,23 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetChangeOfLifeSafetyNotification.
+ * The BACnet datatype {@code BACnetChangeOfLifeSafetyNotification}, a SEQUENCE: one component for each field.
  *
- * @param newState new-state, a BACnetLifeSafetyState number
- * @param newMode new-mode, a BACnetLifeSafetyMode number
- * @param statusFlags status-flags
- * @param operationExpected operation-expected, a BACnetLifeSafetyOperation number
+ * @param newState the {@code new-state} field: a {@code BACnetLifeSafetyState} number
+ * @param newMode the {@code new-mode} field: a {@code BACnetLifeSafetyMode} number
+ * @param statusFlags the {@code status-flags} field
+ * @param operationExpected the {@code operation-expected} field: a {@code BACnetLifeSafetyOperation} number
  */
 public record ChangeOfLifeSafetyNotification(long newState, long newMode, StatusFlags statusFlags, long operationExpected) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfLifeSafetyNotification> TYPE = Codecs.CHANGE_OF_LIFE_SAFETY_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ChangeOfLifeSafetyNotification {
         Objects.requireNonNull(statusFlags, "statusFlags");
     }

@@ -8,20 +8,25 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetSCFailedConnectionRequest.
+ * The BACnet datatype {@code BACnetSCFailedConnectionRequest}, a SEQUENCE: one component for each field.
  *
- * @param timestamp timestamp
- * @param peerAddress peer-address
- * @param peerVmac peer-vmac
- * @param peerUuid peer-uuid
- * @param error error
- * @param errorDetails error-details
+ * @param timestamp the {@code timestamp} field
+ * @param peerAddress the {@code peer-address} field
+ * @param peerVmac the {@code peer-vmac} field; empty if absent
+ * @param peerUuid the {@code peer-uuid} field; empty if absent
+ * @param error the {@code error} field
+ * @param errorDetails the {@code error-details} field; empty if absent
  */
 public record SCFailedConnectionRequest(DateTime timestamp, HostNPort peerAddress, Optional<BACnetValue.OctetString> peerVmac, Optional<BACnetValue.OctetString> peerUuid, BACnetError error, Optional<BACnetValue.CharacterString> errorDetails) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<SCFailedConnectionRequest> TYPE = Codecs.SC_FAILED_CONNECTION_REQUEST;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public SCFailedConnectionRequest {
         Objects.requireNonNull(timestamp, "timestamp");
         Objects.requireNonNull(peerAddress, "peerAddress");

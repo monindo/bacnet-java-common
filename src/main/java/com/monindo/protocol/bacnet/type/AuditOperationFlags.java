@@ -3,28 +3,33 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetAuditOperationFlags, a BIT STRING with named bits.
+ * The BACnet datatype {@code BACnetAuditOperationFlags}, a BIT STRING with named bits: one component for each bit.
  *
- * @param read the bit of that name
- * @param write the bit of that name
- * @param create the bit of that name
- * @param delete the bit of that name
- * @param lifeSafety the bit of that name
- * @param acknowledgeAlarm the bit of that name
- * @param deviceDisableComm the bit of that name
- * @param deviceEnableComm the bit of that name
- * @param deviceReset the bit of that name
- * @param deviceBackup the bit of that name
- * @param deviceRestore the bit of that name
- * @param subscription the bit of that name
- * @param notification the bit of that name
- * @param auditingFailure the bit of that name
- * @param networkChanges the bit of that name
- * @param general the bit of that name
- * @param otherBits numbers of the other bits that are set, 16 to 63: reserved or proprietary
+ * @param read bit 0, {@code read}
+ * @param write bit 1, {@code write}
+ * @param create bit 2, {@code create}
+ * @param delete bit 3, {@code delete}
+ * @param lifeSafety bit 4, {@code life-safety}
+ * @param acknowledgeAlarm bit 5, {@code acknowledge-alarm}
+ * @param deviceDisableComm bit 6, {@code device-disable-comm}
+ * @param deviceEnableComm bit 7, {@code device-enable-comm}
+ * @param deviceReset bit 8, {@code device-reset}
+ * @param deviceBackup bit 9, {@code device-backup}
+ * @param deviceRestore bit 10, {@code device-restore}
+ * @param subscription bit 11, {@code subscription}
+ * @param notification bit 12, {@code notification}
+ * @param auditingFailure bit 13, {@code auditing-failure}
+ * @param networkChanges bit 14, {@code network-changes}
+ * @param general bit 15, {@code general}
+ * @param otherBits the numbers of the other bits that are set, 16 to 63: reserved or proprietary bits
  */
 public record AuditOperationFlags(boolean read, boolean write, boolean create, boolean delete, boolean lifeSafety, boolean acknowledgeAlarm, boolean deviceDisableComm, boolean deviceEnableComm, boolean deviceReset, boolean deviceBackup, boolean deviceRestore, boolean subscription, boolean notification, boolean auditingFailure, boolean networkChanges, boolean general, java.util.Set<Integer> otherBits) {
 
+    /**
+     * Copies the set of other bits, and checks their numbers.
+     *
+     * @throws IllegalArgumentException if a number in {@code otherBits} is outside 16 to 63
+     */
     public AuditOperationFlags {
         otherBits = java.util.Set.copyOf(otherBits);
         if (otherBits.stream().anyMatch(i -> i < 16 || i >= 64)) {
@@ -32,6 +37,6 @@ public record AuditOperationFlags(boolean read, boolean write, boolean create, b
         }
     }
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuditOperationFlags> TYPE = Codecs.AUDIT_OPERATION_FLAGS;
 }

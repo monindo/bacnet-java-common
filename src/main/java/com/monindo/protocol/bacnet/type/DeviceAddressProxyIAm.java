@@ -7,18 +7,23 @@ import com.monindo.protocol.bacnet.Segmentation;
 import java.util.Objects;
 
 /**
- * BACnetDeviceAddressProxyIAm.
+ * The BACnet datatype {@code BACnetDeviceAddressProxyIAm}, a SEQUENCE: one component for each field.
  *
- * @param iAmDeviceIdentifier i-am-device-identifier
- * @param maxApduLengthAccepted max-apdu-length-accepted
- * @param segmentationSupported segmentation-supported
- * @param vendorId vendor-id
+ * @param iAmDeviceIdentifier the {@code i-am-device-identifier} field
+ * @param maxApduLengthAccepted the {@code max-apdu-length-accepted} field
+ * @param segmentationSupported the {@code segmentation-supported} field
+ * @param vendorId the {@code vendor-id} field
  */
 public record DeviceAddressProxyIAm(ObjectIdentifier iAmDeviceIdentifier, long maxApduLengthAccepted, Segmentation segmentationSupported, long vendorId) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<DeviceAddressProxyIAm> TYPE = Codecs.DEVICE_ADDRESS_PROXY_I_AM;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public DeviceAddressProxyIAm {
         Objects.requireNonNull(iAmDeviceIdentifier, "iAmDeviceIdentifier");
         Objects.requireNonNull(segmentationSupported, "segmentationSupported");

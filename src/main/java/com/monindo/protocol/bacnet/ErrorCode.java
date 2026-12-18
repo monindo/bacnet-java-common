@@ -9,13 +9,16 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * Error code of an Error PDU or of an inline property-access error.
+ * The error code of an Error PDU, or of the error of one property in a multiple read or write.
+ * See {@link BACnetError}.
  *
- * <p>Open enumeration: {@link #of(long)} accepts every value in 0..65535;
- * values not listed below are kept as they are. Proprietary range: 256..65535.
+ * <p>The enumeration is open. {@link #of(long)} accepts each value from 0 to 65535,
+ * also a value without a constant here: a proprietary value, or a value of a later revision of
+ * the standard. The library keeps such a value as it is and never changes it to a known value.
+ * The proprietary range is 256 to 65535.
  *
- * <p>Each constant names its registry provenance and confidence. Values marked
- * {@code needs verification} come from a single source and were not confirmed by a second one.
+ * <p>Two instances are equal when their numbers are equal: compare them with {@code equals}, not
+ * with {@code ==}. {@link #name()} gives the name that the standard uses, such as {@code other}.
  */
 public final class ErrorCode extends OpenEnumeration {
 
@@ -26,465 +29,465 @@ public final class ErrorCode extends OpenEnumeration {
     /** Last value of the proprietary range. */
     public static final long PROPRIETARY_MAX = 65535L;
 
-    /** {@code other} (0). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code other} (0). */
     public static final ErrorCode OTHER = new ErrorCode(0L, "other");
-    /** {@code authentication-failed} (1). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code authentication-failed} (1). */
     public static final ErrorCode AUTHENTICATION_FAILED = new ErrorCode(1L, "authentication-failed");
-    /** {@code configuration-in-progress} (2). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code configuration-in-progress} (2). */
     public static final ErrorCode CONFIGURATION_IN_PROGRESS = new ErrorCode(2L, "configuration-in-progress");
-    /** {@code device-busy} (3). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code device-busy} (3). */
     public static final ErrorCode DEVICE_BUSY = new ErrorCode(3L, "device-busy");
-    /** {@code dynamic-creation-not-supported} (4). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code dynamic-creation-not-supported} (4). */
     public static final ErrorCode DYNAMIC_CREATION_NOT_SUPPORTED = new ErrorCode(4L, "dynamic-creation-not-supported");
-    /** {@code file-access-denied} (5). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code file-access-denied} (5). */
     public static final ErrorCode FILE_ACCESS_DENIED = new ErrorCode(5L, "file-access-denied");
-    /** {@code incompatible-security-levels} (6). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code incompatible-security-levels} (6). */
     public static final ErrorCode INCOMPATIBLE_SECURITY_LEVELS = new ErrorCode(6L, "incompatible-security-levels");
-    /** {@code inconsistent-parameters} (7). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code inconsistent-parameters} (7). */
     public static final ErrorCode INCONSISTENT_PARAMETERS = new ErrorCode(7L, "inconsistent-parameters");
-    /** {@code inconsistent-selection-criterion} (8). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code inconsistent-selection-criterion} (8). */
     public static final ErrorCode INCONSISTENT_SELECTION_CRITERION = new ErrorCode(8L, "inconsistent-selection-criterion");
-    /** {@code invalid-data-type} (9). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code invalid-data-type} (9). */
     public static final ErrorCode INVALID_DATA_TYPE = new ErrorCode(9L, "invalid-data-type");
-    /** {@code invalid-file-access-method} (10). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code invalid-file-access-method} (10). */
     public static final ErrorCode INVALID_FILE_ACCESS_METHOD = new ErrorCode(10L, "invalid-file-access-method");
-    /** {@code invalid-file-start-position} (11). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code invalid-file-start-position} (11). */
     public static final ErrorCode INVALID_FILE_START_POSITION = new ErrorCode(11L, "invalid-file-start-position");
-    /** {@code invalid-operator-name} (12). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code invalid-operator-name} (12). */
     public static final ErrorCode INVALID_OPERATOR_NAME = new ErrorCode(12L, "invalid-operator-name");
-    /** {@code invalid-parameter-data-type} (13). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The error code {@code invalid-parameter-data-type} (13). */
     public static final ErrorCode INVALID_PARAMETER_DATA_TYPE = new ErrorCode(13L, "invalid-parameter-data-type");
-    /** {@code invalid-timestamp} (14). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code invalid-timestamp} (14). */
     public static final ErrorCode INVALID_TIMESTAMP = new ErrorCode(14L, "invalid-timestamp");
-    /** {@code key-generation-error} (15). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code key-generation-error} (15). */
     public static final ErrorCode KEY_GENERATION_ERROR = new ErrorCode(15L, "key-generation-error");
-    /** {@code missing-required-parameter} (16). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code missing-required-parameter} (16). */
     public static final ErrorCode MISSING_REQUIRED_PARAMETER = new ErrorCode(16L, "missing-required-parameter");
-    /** {@code no-objects-of-specified-type} (17). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code no-objects-of-specified-type} (17). */
     public static final ErrorCode NO_OBJECTS_OF_SPECIFIED_TYPE = new ErrorCode(17L, "no-objects-of-specified-type");
-    /** {@code no-space-for-object} (18). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code no-space-for-object} (18). */
     public static final ErrorCode NO_SPACE_FOR_OBJECT = new ErrorCode(18L, "no-space-for-object");
-    /** {@code no-space-to-add-list-element} (19). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code no-space-to-add-list-element} (19). */
     public static final ErrorCode NO_SPACE_TO_ADD_LIST_ELEMENT = new ErrorCode(19L, "no-space-to-add-list-element");
-    /** {@code no-space-to-write-property} (20). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code no-space-to-write-property} (20). */
     public static final ErrorCode NO_SPACE_TO_WRITE_PROPERTY = new ErrorCode(20L, "no-space-to-write-property");
-    /** {@code no-vt-sessions-available} (21). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code no-vt-sessions-available} (21). */
     public static final ErrorCode NO_VT_SESSIONS_AVAILABLE = new ErrorCode(21L, "no-vt-sessions-available");
-    /** {@code property-is-not-a-list} (22). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code property-is-not-a-list} (22). */
     public static final ErrorCode PROPERTY_IS_NOT_A_LIST = new ErrorCode(22L, "property-is-not-a-list");
-    /** {@code object-deletion-not-permitted} (23). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code object-deletion-not-permitted} (23). */
     public static final ErrorCode OBJECT_DELETION_NOT_PERMITTED = new ErrorCode(23L, "object-deletion-not-permitted");
-    /** {@code object-identifier-already-exists} (24). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code object-identifier-already-exists} (24). */
     public static final ErrorCode OBJECT_IDENTIFIER_ALREADY_EXISTS = new ErrorCode(24L, "object-identifier-already-exists");
-    /** {@code operational-problem} (25). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code operational-problem} (25). */
     public static final ErrorCode OPERATIONAL_PROBLEM = new ErrorCode(25L, "operational-problem");
-    /** {@code password-failure} (26). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code password-failure} (26). */
     public static final ErrorCode PASSWORD_FAILURE = new ErrorCode(26L, "password-failure");
-    /** {@code read-access-denied} (27). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code read-access-denied} (27). */
     public static final ErrorCode READ_ACCESS_DENIED = new ErrorCode(27L, "read-access-denied");
-    /** {@code security-not-supported} (28). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code security-not-supported} (28). */
     public static final ErrorCode SECURITY_NOT_SUPPORTED = new ErrorCode(28L, "security-not-supported");
-    /** {@code service-request-denied} (29). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code service-request-denied} (29). */
     public static final ErrorCode SERVICE_REQUEST_DENIED = new ErrorCode(29L, "service-request-denied");
-    /** {@code timeout} (30). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code timeout} (30). */
     public static final ErrorCode TIMEOUT = new ErrorCode(30L, "timeout");
-    /** {@code unknown-object} (31). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code unknown-object} (31). */
     public static final ErrorCode UNKNOWN_OBJECT = new ErrorCode(31L, "unknown-object");
-    /** {@code unknown-property} (32). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code unknown-property} (32). */
     public static final ErrorCode UNKNOWN_PROPERTY = new ErrorCode(32L, "unknown-property");
-    /** {@code removed-enumeration} (33). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code removed-enumeration} (33). */
     public static final ErrorCode REMOVED_ENUMERATION = new ErrorCode(33L, "removed-enumeration");
-    /** {@code unknown-vt-class} (34). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code unknown-vt-class} (34). */
     public static final ErrorCode UNKNOWN_VT_CLASS = new ErrorCode(34L, "unknown-vt-class");
-    /** {@code unknown-vt-session} (35). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code unknown-vt-session} (35). */
     public static final ErrorCode UNKNOWN_VT_SESSION = new ErrorCode(35L, "unknown-vt-session");
-    /** {@code unsupported-object-type} (36). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code unsupported-object-type} (36). */
     public static final ErrorCode UNSUPPORTED_OBJECT_TYPE = new ErrorCode(36L, "unsupported-object-type");
-    /** {@code value-out-of-range} (37). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code value-out-of-range} (37). */
     public static final ErrorCode VALUE_OUT_OF_RANGE = new ErrorCode(37L, "value-out-of-range");
-    /** {@code vt-session-already-closed} (38). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code vt-session-already-closed} (38). */
     public static final ErrorCode VT_SESSION_ALREADY_CLOSED = new ErrorCode(38L, "vt-session-already-closed");
-    /** {@code vt-session-termination-failure} (39). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code vt-session-termination-failure} (39). */
     public static final ErrorCode VT_SESSION_TERMINATION_FAILURE = new ErrorCode(39L, "vt-session-termination-failure");
-    /** {@code write-access-denied} (40). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code write-access-denied} (40). */
     public static final ErrorCode WRITE_ACCESS_DENIED = new ErrorCode(40L, "write-access-denied");
-    /** {@code character-set-not-supported} (41). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code character-set-not-supported} (41). */
     public static final ErrorCode CHARACTER_SET_NOT_SUPPORTED = new ErrorCode(41L, "character-set-not-supported");
-    /** {@code invalid-array-index} (42). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code invalid-array-index} (42). */
     public static final ErrorCode INVALID_ARRAY_INDEX = new ErrorCode(42L, "invalid-array-index");
-    /** {@code cov-subscription-failed} (43). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code cov-subscription-failed} (43). */
     public static final ErrorCode COV_SUBSCRIPTION_FAILED = new ErrorCode(43L, "cov-subscription-failed");
-    /** {@code not-cov-property} (44). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code not-cov-property} (44). */
     public static final ErrorCode NOT_COV_PROPERTY = new ErrorCode(44L, "not-cov-property");
-    /** {@code optional-functionality-not-supported} (45). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code optional-functionality-not-supported} (45). */
     public static final ErrorCode OPTIONAL_FUNCTIONALITY_NOT_SUPPORTED = new ErrorCode(45L, "optional-functionality-not-supported");
-    /** {@code invalid-configuration-data} (46). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code invalid-configuration-data} (46). */
     public static final ErrorCode INVALID_CONFIGURATION_DATA = new ErrorCode(46L, "invalid-configuration-data");
-    /** {@code datatype-not-supported} (47). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code datatype-not-supported} (47). */
     public static final ErrorCode DATATYPE_NOT_SUPPORTED = new ErrorCode(47L, "datatype-not-supported");
-    /** {@code duplicate-name} (48). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code duplicate-name} (48). */
     public static final ErrorCode DUPLICATE_NAME = new ErrorCode(48L, "duplicate-name");
-    /** {@code duplicate-object-id} (49). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code duplicate-object-id} (49). */
     public static final ErrorCode DUPLICATE_OBJECT_ID = new ErrorCode(49L, "duplicate-object-id");
-    /** {@code property-is-not-an-array} (50). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code property-is-not-an-array} (50). */
     public static final ErrorCode PROPERTY_IS_NOT_AN_ARRAY = new ErrorCode(50L, "property-is-not-an-array");
-    /** {@code abort-buffer-overflow} (51). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code abort-buffer-overflow} (51). */
     public static final ErrorCode ABORT_BUFFER_OVERFLOW = new ErrorCode(51L, "abort-buffer-overflow");
-    /** {@code abort-invalid-apdu-in-this-state} (52). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code abort-invalid-apdu-in-this-state} (52). */
     public static final ErrorCode ABORT_INVALID_APDU_IN_THIS_STATE = new ErrorCode(52L, "abort-invalid-apdu-in-this-state");
-    /** {@code abort-preempted-by-higher-priority-task} (53). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code abort-preempted-by-higher-priority-task} (53). */
     public static final ErrorCode ABORT_PREEMPTED_BY_HIGHER_PRIORITY_TASK = new ErrorCode(53L, "abort-preempted-by-higher-priority-task");
-    /** {@code abort-segmentation-not-supported} (54). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code abort-segmentation-not-supported} (54). */
     public static final ErrorCode ABORT_SEGMENTATION_NOT_SUPPORTED = new ErrorCode(54L, "abort-segmentation-not-supported");
-    /** {@code abort-proprietary} (55). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code abort-proprietary} (55). */
     public static final ErrorCode ABORT_PROPRIETARY = new ErrorCode(55L, "abort-proprietary");
-    /** {@code abort-other} (56). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code abort-other} (56). */
     public static final ErrorCode ABORT_OTHER = new ErrorCode(56L, "abort-other");
-    /** {@code invalid-tag} (57). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code invalid-tag} (57). */
     public static final ErrorCode INVALID_TAG = new ErrorCode(57L, "invalid-tag");
-    /** {@code network-down} (58). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code network-down} (58). */
     public static final ErrorCode NETWORK_DOWN = new ErrorCode(58L, "network-down");
-    /** {@code reject-buffer-overflow} (59). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code reject-buffer-overflow} (59). */
     public static final ErrorCode REJECT_BUFFER_OVERFLOW = new ErrorCode(59L, "reject-buffer-overflow");
-    /** {@code reject-inconsistent-parameters} (60). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code reject-inconsistent-parameters} (60). */
     public static final ErrorCode REJECT_INCONSISTENT_PARAMETERS = new ErrorCode(60L, "reject-inconsistent-parameters");
-    /** {@code reject-invalid-parameter-data-type} (61). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code reject-invalid-parameter-data-type} (61). */
     public static final ErrorCode REJECT_INVALID_PARAMETER_DATA_TYPE = new ErrorCode(61L, "reject-invalid-parameter-data-type");
-    /** {@code reject-invalid-tag} (62). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code reject-invalid-tag} (62). */
     public static final ErrorCode REJECT_INVALID_TAG = new ErrorCode(62L, "reject-invalid-tag");
-    /** {@code reject-missing-required-parameter} (63). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code reject-missing-required-parameter} (63). */
     public static final ErrorCode REJECT_MISSING_REQUIRED_PARAMETER = new ErrorCode(63L, "reject-missing-required-parameter");
-    /** {@code reject-parameter-out-of-range} (64). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code reject-parameter-out-of-range} (64). */
     public static final ErrorCode REJECT_PARAMETER_OUT_OF_RANGE = new ErrorCode(64L, "reject-parameter-out-of-range");
-    /** {@code reject-too-many-arguments} (65). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code reject-too-many-arguments} (65). */
     public static final ErrorCode REJECT_TOO_MANY_ARGUMENTS = new ErrorCode(65L, "reject-too-many-arguments");
-    /** {@code reject-undefined-enumeration} (66). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code reject-undefined-enumeration} (66). */
     public static final ErrorCode REJECT_UNDEFINED_ENUMERATION = new ErrorCode(66L, "reject-undefined-enumeration");
-    /** {@code reject-unrecognized-service} (67). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code reject-unrecognized-service} (67). */
     public static final ErrorCode REJECT_UNRECOGNIZED_SERVICE = new ErrorCode(67L, "reject-unrecognized-service");
-    /** {@code reject-proprietary} (68). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code reject-proprietary} (68). */
     public static final ErrorCode REJECT_PROPRIETARY = new ErrorCode(68L, "reject-proprietary");
-    /** {@code reject-other} (69). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code reject-other} (69). */
     public static final ErrorCode REJECT_OTHER = new ErrorCode(69L, "reject-other");
-    /** {@code unknown-device} (70). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code unknown-device} (70). */
     public static final ErrorCode UNKNOWN_DEVICE = new ErrorCode(70L, "unknown-device");
-    /** {@code unknown-route} (71). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code unknown-route} (71). */
     public static final ErrorCode UNKNOWN_ROUTE = new ErrorCode(71L, "unknown-route");
-    /** {@code value-not-initialized} (72). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code value-not-initialized} (72). */
     public static final ErrorCode VALUE_NOT_INITIALIZED = new ErrorCode(72L, "value-not-initialized");
-    /** {@code invalid-event-state} (73). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code invalid-event-state} (73). */
     public static final ErrorCode INVALID_EVENT_STATE = new ErrorCode(73L, "invalid-event-state");
-    /** {@code no-alarm-configured} (74). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code no-alarm-configured} (74). */
     public static final ErrorCode NO_ALARM_CONFIGURED = new ErrorCode(74L, "no-alarm-configured");
-    /** {@code log-buffer-full} (75). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code log-buffer-full} (75). */
     public static final ErrorCode LOG_BUFFER_FULL = new ErrorCode(75L, "log-buffer-full");
-    /** {@code logged-value-purged} (76). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code logged-value-purged} (76). */
     public static final ErrorCode LOGGED_VALUE_PURGED = new ErrorCode(76L, "logged-value-purged");
-    /** {@code no-property-specified} (77). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code no-property-specified} (77). */
     public static final ErrorCode NO_PROPERTY_SPECIFIED = new ErrorCode(77L, "no-property-specified");
-    /** {@code not-configured-for-triggered-logging} (78). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code not-configured-for-triggered-logging} (78). */
     public static final ErrorCode NOT_CONFIGURED_FOR_TRIGGERED_LOGGING = new ErrorCode(78L, "not-configured-for-triggered-logging");
-    /** {@code unknown-subscription} (79). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code unknown-subscription} (79). */
     public static final ErrorCode UNKNOWN_SUBSCRIPTION = new ErrorCode(79L, "unknown-subscription");
-    /** {@code parameter-out-of-range} (80). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code parameter-out-of-range} (80). */
     public static final ErrorCode PARAMETER_OUT_OF_RANGE = new ErrorCode(80L, "parameter-out-of-range");
-    /** {@code list-element-not-found} (81). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code list-element-not-found} (81). */
     public static final ErrorCode LIST_ELEMENT_NOT_FOUND = new ErrorCode(81L, "list-element-not-found");
-    /** {@code busy} (82). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code busy} (82). */
     public static final ErrorCode BUSY = new ErrorCode(82L, "busy");
-    /** {@code communication-disabled} (83). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code communication-disabled} (83). */
     public static final ErrorCode COMMUNICATION_DISABLED = new ErrorCode(83L, "communication-disabled");
-    /** {@code success} (84). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code success} (84). */
     public static final ErrorCode SUCCESS = new ErrorCode(84L, "success");
-    /** {@code access-denied} (85). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code access-denied} (85). */
     public static final ErrorCode ACCESS_DENIED = new ErrorCode(85L, "access-denied");
-    /** {@code bad-destination-address} (86). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code bad-destination-address} (86). */
     public static final ErrorCode BAD_DESTINATION_ADDRESS = new ErrorCode(86L, "bad-destination-address");
-    /** {@code bad-destination-device-id} (87). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code bad-destination-device-id} (87). */
     public static final ErrorCode BAD_DESTINATION_DEVICE_ID = new ErrorCode(87L, "bad-destination-device-id");
-    /** {@code bad-signature} (88). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code bad-signature} (88). */
     public static final ErrorCode BAD_SIGNATURE = new ErrorCode(88L, "bad-signature");
-    /** {@code bad-source-address} (89). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code bad-source-address} (89). */
     public static final ErrorCode BAD_SOURCE_ADDRESS = new ErrorCode(89L, "bad-source-address");
-    /** {@code bad-timestamp} (90). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code bad-timestamp} (90). */
     public static final ErrorCode BAD_TIMESTAMP = new ErrorCode(90L, "bad-timestamp");
-    /** {@code cannot-use-key} (91). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code cannot-use-key} (91). */
     public static final ErrorCode CANNOT_USE_KEY = new ErrorCode(91L, "cannot-use-key");
-    /** {@code cannot-verify-message-id} (92). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code cannot-verify-message-id} (92). */
     public static final ErrorCode CANNOT_VERIFY_MESSAGE_ID = new ErrorCode(92L, "cannot-verify-message-id");
-    /** {@code correct-key-revision} (93). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code correct-key-revision} (93). */
     public static final ErrorCode CORRECT_KEY_REVISION = new ErrorCode(93L, "correct-key-revision");
-    /** {@code destination-device-id-required} (94). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code destination-device-id-required} (94). */
     public static final ErrorCode DESTINATION_DEVICE_ID_REQUIRED = new ErrorCode(94L, "destination-device-id-required");
-    /** {@code duplicate-message} (95). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code duplicate-message} (95). */
     public static final ErrorCode DUPLICATE_MESSAGE = new ErrorCode(95L, "duplicate-message");
-    /** {@code encryption-not-configured} (96). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code encryption-not-configured} (96). */
     public static final ErrorCode ENCRYPTION_NOT_CONFIGURED = new ErrorCode(96L, "encryption-not-configured");
-    /** {@code encryption-required} (97). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code encryption-required} (97). */
     public static final ErrorCode ENCRYPTION_REQUIRED = new ErrorCode(97L, "encryption-required");
-    /** {@code incorrect-key} (98). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code incorrect-key} (98). */
     public static final ErrorCode INCORRECT_KEY = new ErrorCode(98L, "incorrect-key");
-    /** {@code invalid-key-data} (99). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code invalid-key-data} (99). */
     public static final ErrorCode INVALID_KEY_DATA = new ErrorCode(99L, "invalid-key-data");
-    /** {@code key-update-in-progress} (100). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code key-update-in-progress} (100). */
     public static final ErrorCode KEY_UPDATE_IN_PROGRESS = new ErrorCode(100L, "key-update-in-progress");
-    /** {@code malformed-message} (101). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code malformed-message} (101). */
     public static final ErrorCode MALFORMED_MESSAGE = new ErrorCode(101L, "malformed-message");
-    /** {@code not-key-server} (102). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code not-key-server} (102). */
     public static final ErrorCode NOT_KEY_SERVER = new ErrorCode(102L, "not-key-server");
-    /** {@code security-not-configured} (103). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code security-not-configured} (103). */
     public static final ErrorCode SECURITY_NOT_CONFIGURED = new ErrorCode(103L, "security-not-configured");
-    /** {@code source-security-required} (104). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code source-security-required} (104). */
     public static final ErrorCode SOURCE_SECURITY_REQUIRED = new ErrorCode(104L, "source-security-required");
-    /** {@code too-many-keys} (105). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code too-many-keys} (105). */
     public static final ErrorCode TOO_MANY_KEYS = new ErrorCode(105L, "too-many-keys");
-    /** {@code unknown-authentication-type} (106). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code unknown-authentication-type} (106). */
     public static final ErrorCode UNKNOWN_AUTHENTICATION_TYPE = new ErrorCode(106L, "unknown-authentication-type");
-    /** {@code unknown-key} (107). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code unknown-key} (107). */
     public static final ErrorCode UNKNOWN_KEY = new ErrorCode(107L, "unknown-key");
-    /** {@code unknown-key-revision} (108). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code unknown-key-revision} (108). */
     public static final ErrorCode UNKNOWN_KEY_REVISION = new ErrorCode(108L, "unknown-key-revision");
-    /** {@code unknown-source-message} (109). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code unknown-source-message} (109). */
     public static final ErrorCode UNKNOWN_SOURCE_MESSAGE = new ErrorCode(109L, "unknown-source-message");
-    /** {@code not-router-to-dnet} (110). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code not-router-to-dnet} (110). */
     public static final ErrorCode NOT_ROUTER_TO_DNET = new ErrorCode(110L, "not-router-to-dnet");
-    /** {@code router-busy} (111). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code router-busy} (111). */
     public static final ErrorCode ROUTER_BUSY = new ErrorCode(111L, "router-busy");
-    /** {@code unknown-network-message} (112). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code unknown-network-message} (112). */
     public static final ErrorCode UNKNOWN_NETWORK_MESSAGE = new ErrorCode(112L, "unknown-network-message");
-    /** {@code message-too-long} (113). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code message-too-long} (113). */
     public static final ErrorCode MESSAGE_TOO_LONG = new ErrorCode(113L, "message-too-long");
-    /** {@code security-error} (114). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code security-error} (114). */
     public static final ErrorCode SECURITY_ERROR = new ErrorCode(114L, "security-error");
-    /** {@code addressing-error} (115). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code addressing-error} (115). */
     public static final ErrorCode ADDRESSING_ERROR = new ErrorCode(115L, "addressing-error");
-    /** {@code write-bdt-failed} (116). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code write-bdt-failed} (116). */
     public static final ErrorCode WRITE_BDT_FAILED = new ErrorCode(116L, "write-bdt-failed");
-    /** {@code read-bdt-failed} (117). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code read-bdt-failed} (117). */
     public static final ErrorCode READ_BDT_FAILED = new ErrorCode(117L, "read-bdt-failed");
-    /** {@code register-foreign-device-failed} (118). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code register-foreign-device-failed} (118). */
     public static final ErrorCode REGISTER_FOREIGN_DEVICE_FAILED = new ErrorCode(118L, "register-foreign-device-failed");
-    /** {@code read-fdt-failed} (119). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code read-fdt-failed} (119). */
     public static final ErrorCode READ_FDT_FAILED = new ErrorCode(119L, "read-fdt-failed");
-    /** {@code delete-fdt-entry-failed} (120). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code delete-fdt-entry-failed} (120). */
     public static final ErrorCode DELETE_FDT_ENTRY_FAILED = new ErrorCode(120L, "delete-fdt-entry-failed");
-    /** {@code distribute-broadcast-failed} (121). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code distribute-broadcast-failed} (121). */
     public static final ErrorCode DISTRIBUTE_BROADCAST_FAILED = new ErrorCode(121L, "distribute-broadcast-failed");
-    /** {@code unknown-file-size} (122). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code unknown-file-size} (122). */
     public static final ErrorCode UNKNOWN_FILE_SIZE = new ErrorCode(122L, "unknown-file-size");
-    /** {@code abort-apdu-too-long} (123). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code abort-apdu-too-long} (123). */
     public static final ErrorCode ABORT_APDU_TOO_LONG = new ErrorCode(123L, "abort-apdu-too-long");
-    /** {@code abort-application-exceeded-reply-time} (124). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code abort-application-exceeded-reply-time} (124). */
     public static final ErrorCode ABORT_APPLICATION_EXCEEDED_REPLY_TIME = new ErrorCode(124L, "abort-application-exceeded-reply-time");
-    /** {@code abort-out-of-resources} (125). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code abort-out-of-resources} (125). */
     public static final ErrorCode ABORT_OUT_OF_RESOURCES = new ErrorCode(125L, "abort-out-of-resources");
-    /** {@code abort-tsm-timeout} (126). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code abort-tsm-timeout} (126). */
     public static final ErrorCode ABORT_TSM_TIMEOUT = new ErrorCode(126L, "abort-tsm-timeout");
-    /** {@code abort-window-size-out-of-range} (127). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code abort-window-size-out-of-range} (127). */
     public static final ErrorCode ABORT_WINDOW_SIZE_OUT_OF_RANGE = new ErrorCode(127L, "abort-window-size-out-of-range");
-    /** {@code file-full} (128). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code file-full} (128). */
     public static final ErrorCode FILE_FULL = new ErrorCode(128L, "file-full");
-    /** {@code inconsistent-configuration} (129). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code inconsistent-configuration} (129). */
     public static final ErrorCode INCONSISTENT_CONFIGURATION = new ErrorCode(129L, "inconsistent-configuration");
-    /** {@code inconsistent-object-type} (130). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code inconsistent-object-type} (130). */
     public static final ErrorCode INCONSISTENT_OBJECT_TYPE = new ErrorCode(130L, "inconsistent-object-type");
-    /** {@code internal-error} (131). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code internal-error} (131). */
     public static final ErrorCode INTERNAL_ERROR = new ErrorCode(131L, "internal-error");
-    /** {@code not-configured} (132). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code not-configured} (132). */
     public static final ErrorCode NOT_CONFIGURED = new ErrorCode(132L, "not-configured");
-    /** {@code out-of-memory} (133). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code out-of-memory} (133). */
     public static final ErrorCode OUT_OF_MEMORY = new ErrorCode(133L, "out-of-memory");
-    /** {@code value-too-long} (134). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code value-too-long} (134). */
     public static final ErrorCode VALUE_TOO_LONG = new ErrorCode(134L, "value-too-long");
-    /** {@code abort-insufficient-security} (135). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code abort-insufficient-security} (135). */
     public static final ErrorCode ABORT_INSUFFICIENT_SECURITY = new ErrorCode(135L, "abort-insufficient-security");
-    /** {@code abort-security-error} (136). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code abort-security-error} (136). */
     public static final ErrorCode ABORT_SECURITY_ERROR = new ErrorCode(136L, "abort-security-error");
-    /** {@code duplicate-entry} (137). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code duplicate-entry} (137). */
     public static final ErrorCode DUPLICATE_ENTRY = new ErrorCode(137L, "duplicate-entry");
-    /** {@code invalid-value-in-this-state} (138). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error code {@code invalid-value-in-this-state} (138). */
     public static final ErrorCode INVALID_VALUE_IN_THIS_STATE = new ErrorCode(138L, "invalid-value-in-this-state");
-    /** {@code invalid-operation-in-this-state} (139). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code invalid-operation-in-this-state} (139). */
     public static final ErrorCode INVALID_OPERATION_IN_THIS_STATE = new ErrorCode(139L, "invalid-operation-in-this-state");
-    /** {@code list-item-not-numbered} (140). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code list-item-not-numbered} (140). */
     public static final ErrorCode LIST_ITEM_NOT_NUMBERED = new ErrorCode(140L, "list-item-not-numbered");
-    /** {@code list-item-not-timestamped} (141). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code list-item-not-timestamped} (141). */
     public static final ErrorCode LIST_ITEM_NOT_TIMESTAMPED = new ErrorCode(141L, "list-item-not-timestamped");
-    /** {@code invalid-data-encoding} (142). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code invalid-data-encoding} (142). */
     public static final ErrorCode INVALID_DATA_ENCODING = new ErrorCode(142L, "invalid-data-encoding");
-    /** {@code bvlc-function-unknown} (143). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code bvlc-function-unknown} (143). */
     public static final ErrorCode BVLC_FUNCTION_UNKNOWN = new ErrorCode(143L, "bvlc-function-unknown");
-    /** {@code bvlc-proprietary-function-unknown} (144). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code bvlc-proprietary-function-unknown} (144). */
     public static final ErrorCode BVLC_PROPRIETARY_FUNCTION_UNKNOWN = new ErrorCode(144L, "bvlc-proprietary-function-unknown");
-    /** {@code header-encoding-error} (145). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code header-encoding-error} (145). */
     public static final ErrorCode HEADER_ENCODING_ERROR = new ErrorCode(145L, "header-encoding-error");
-    /** {@code header-not-understood} (146). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code header-not-understood} (146). */
     public static final ErrorCode HEADER_NOT_UNDERSTOOD = new ErrorCode(146L, "header-not-understood");
-    /** {@code message-incomplete} (147). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code message-incomplete} (147). */
     public static final ErrorCode MESSAGE_INCOMPLETE = new ErrorCode(147L, "message-incomplete");
-    /** {@code not-a-bacnet-sc-hub} (148). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code not-a-bacnet-sc-hub} (148). */
     public static final ErrorCode NOT_A_BACNET_SC_HUB = new ErrorCode(148L, "not-a-bacnet-sc-hub");
-    /** {@code payload-expected} (149). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code payload-expected} (149). */
     public static final ErrorCode PAYLOAD_EXPECTED = new ErrorCode(149L, "payload-expected");
-    /** {@code unexpected-data} (150). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code unexpected-data} (150). */
     public static final ErrorCode UNEXPECTED_DATA = new ErrorCode(150L, "unexpected-data");
-    /** {@code node-duplicate-vmac} (151). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code node-duplicate-vmac} (151). */
     public static final ErrorCode NODE_DUPLICATE_VMAC = new ErrorCode(151L, "node-duplicate-vmac");
-    /** {@code http-unexpected-response-code} (152). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code http-unexpected-response-code} (152). */
     public static final ErrorCode HTTP_UNEXPECTED_RESPONSE_CODE = new ErrorCode(152L, "http-unexpected-response-code");
-    /** {@code http-no-upgrade} (153). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code http-no-upgrade} (153). */
     public static final ErrorCode HTTP_NO_UPGRADE = new ErrorCode(153L, "http-no-upgrade");
-    /** {@code http-resource-not-local} (154). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code http-resource-not-local} (154). */
     public static final ErrorCode HTTP_RESOURCE_NOT_LOCAL = new ErrorCode(154L, "http-resource-not-local");
-    /** {@code http-proxy-authentication-failed} (155). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code http-proxy-authentication-failed} (155). */
     public static final ErrorCode HTTP_PROXY_AUTHENTICATION_FAILED = new ErrorCode(155L, "http-proxy-authentication-failed");
-    /** {@code http-response-timeout} (156). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code http-response-timeout} (156). */
     public static final ErrorCode HTTP_RESPONSE_TIMEOUT = new ErrorCode(156L, "http-response-timeout");
-    /** {@code http-response-syntax-error} (157). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code http-response-syntax-error} (157). */
     public static final ErrorCode HTTP_RESPONSE_SYNTAX_ERROR = new ErrorCode(157L, "http-response-syntax-error");
-    /** {@code http-response-value-error} (158). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code http-response-value-error} (158). */
     public static final ErrorCode HTTP_RESPONSE_VALUE_ERROR = new ErrorCode(158L, "http-response-value-error");
-    /** {@code http-response-missing-header} (159). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code http-response-missing-header} (159). */
     public static final ErrorCode HTTP_RESPONSE_MISSING_HEADER = new ErrorCode(159L, "http-response-missing-header");
-    /** {@code http-websocket-header-error} (160). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code http-websocket-header-error} (160). */
     public static final ErrorCode HTTP_WEBSOCKET_HEADER_ERROR = new ErrorCode(160L, "http-websocket-header-error");
-    /** {@code http-upgrade-required} (161). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code http-upgrade-required} (161). */
     public static final ErrorCode HTTP_UPGRADE_REQUIRED = new ErrorCode(161L, "http-upgrade-required");
-    /** {@code http-upgrade-error} (162). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code http-upgrade-error} (162). */
     public static final ErrorCode HTTP_UPGRADE_ERROR = new ErrorCode(162L, "http-upgrade-error");
-    /** {@code http-temporary-unavailable} (163). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code http-temporary-unavailable} (163). */
     public static final ErrorCode HTTP_TEMPORARY_UNAVAILABLE = new ErrorCode(163L, "http-temporary-unavailable");
-    /** {@code http-not-a-server} (164). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code http-not-a-server} (164). */
     public static final ErrorCode HTTP_NOT_A_SERVER = new ErrorCode(164L, "http-not-a-server");
-    /** {@code http-error} (165). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code http-error} (165). */
     public static final ErrorCode HTTP_ERROR = new ErrorCode(165L, "http-error");
-    /** {@code websocket-scheme-not-supported} (166). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code websocket-scheme-not-supported} (166). */
     public static final ErrorCode WEBSOCKET_SCHEME_NOT_SUPPORTED = new ErrorCode(166L, "websocket-scheme-not-supported");
-    /** {@code websocket-unknown-control-message} (167). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code websocket-unknown-control-message} (167). */
     public static final ErrorCode WEBSOCKET_UNKNOWN_CONTROL_MESSAGE = new ErrorCode(167L, "websocket-unknown-control-message");
-    /** {@code websocket-close-error} (168). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code websocket-close-error} (168). */
     public static final ErrorCode WEBSOCKET_CLOSE_ERROR = new ErrorCode(168L, "websocket-close-error");
-    /** {@code websocket-closed-by-peer} (169). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code websocket-closed-by-peer} (169). */
     public static final ErrorCode WEBSOCKET_CLOSED_BY_PEER = new ErrorCode(169L, "websocket-closed-by-peer");
-    /** {@code websocket-endpoint-leaves} (170). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code websocket-endpoint-leaves} (170). */
     public static final ErrorCode WEBSOCKET_ENDPOINT_LEAVES = new ErrorCode(170L, "websocket-endpoint-leaves");
-    /** {@code websocket-protocol-error} (171). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code websocket-protocol-error} (171). */
     public static final ErrorCode WEBSOCKET_PROTOCOL_ERROR = new ErrorCode(171L, "websocket-protocol-error");
-    /** {@code websocket-data-not-accepted} (172). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code websocket-data-not-accepted} (172). */
     public static final ErrorCode WEBSOCKET_DATA_NOT_ACCEPTED = new ErrorCode(172L, "websocket-data-not-accepted");
-    /** {@code websocket-closed-abnormally} (173). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code websocket-closed-abnormally} (173). */
     public static final ErrorCode WEBSOCKET_CLOSED_ABNORMALLY = new ErrorCode(173L, "websocket-closed-abnormally");
-    /** {@code websocket-data-inconsistent} (174). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code websocket-data-inconsistent} (174). */
     public static final ErrorCode WEBSOCKET_DATA_INCONSISTENT = new ErrorCode(174L, "websocket-data-inconsistent");
-    /** {@code websocket-data-against-policy} (175). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code websocket-data-against-policy} (175). */
     public static final ErrorCode WEBSOCKET_DATA_AGAINST_POLICY = new ErrorCode(175L, "websocket-data-against-policy");
-    /** {@code websocket-frame-too-long} (176). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code websocket-frame-too-long} (176). */
     public static final ErrorCode WEBSOCKET_FRAME_TOO_LONG = new ErrorCode(176L, "websocket-frame-too-long");
-    /** {@code websocket-extension-missing} (177). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code websocket-extension-missing} (177). */
     public static final ErrorCode WEBSOCKET_EXTENSION_MISSING = new ErrorCode(177L, "websocket-extension-missing");
-    /** {@code websocket-request-unavailable} (178). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code websocket-request-unavailable} (178). */
     public static final ErrorCode WEBSOCKET_REQUEST_UNAVAILABLE = new ErrorCode(178L, "websocket-request-unavailable");
-    /** {@code websocket-error} (179). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code websocket-error} (179). */
     public static final ErrorCode WEBSOCKET_ERROR = new ErrorCode(179L, "websocket-error");
-    /** {@code tls-client-certificate-error} (180). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code tls-client-certificate-error} (180). */
     public static final ErrorCode TLS_CLIENT_CERTIFICATE_ERROR = new ErrorCode(180L, "tls-client-certificate-error");
-    /** {@code tls-server-certificate-error} (181). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code tls-server-certificate-error} (181). */
     public static final ErrorCode TLS_SERVER_CERTIFICATE_ERROR = new ErrorCode(181L, "tls-server-certificate-error");
-    /** {@code tls-client-authentication-failed} (182). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code tls-client-authentication-failed} (182). */
     public static final ErrorCode TLS_CLIENT_AUTHENTICATION_FAILED = new ErrorCode(182L, "tls-client-authentication-failed");
-    /** {@code tls-server-authentication-failed} (183). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code tls-server-authentication-failed} (183). */
     public static final ErrorCode TLS_SERVER_AUTHENTICATION_FAILED = new ErrorCode(183L, "tls-server-authentication-failed");
-    /** {@code tls-client-certificate-expired} (184). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code tls-client-certificate-expired} (184). */
     public static final ErrorCode TLS_CLIENT_CERTIFICATE_EXPIRED = new ErrorCode(184L, "tls-client-certificate-expired");
-    /** {@code tls-server-certificate-expired} (185). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code tls-server-certificate-expired} (185). */
     public static final ErrorCode TLS_SERVER_CERTIFICATE_EXPIRED = new ErrorCode(185L, "tls-server-certificate-expired");
-    /** {@code tls-client-certificate-revoked} (186). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code tls-client-certificate-revoked} (186). */
     public static final ErrorCode TLS_CLIENT_CERTIFICATE_REVOKED = new ErrorCode(186L, "tls-client-certificate-revoked");
-    /** {@code tls-server-certificate-revoked} (187). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code tls-server-certificate-revoked} (187). */
     public static final ErrorCode TLS_SERVER_CERTIFICATE_REVOKED = new ErrorCode(187L, "tls-server-certificate-revoked");
-    /** {@code tls-error} (188). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code tls-error} (188). */
     public static final ErrorCode TLS_ERROR = new ErrorCode(188L, "tls-error");
-    /** {@code dns-unavailable} (189). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code dns-unavailable} (189). */
     public static final ErrorCode DNS_UNAVAILABLE = new ErrorCode(189L, "dns-unavailable");
-    /** {@code dns-name-resolution-failed} (190). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code dns-name-resolution-failed} (190). */
     public static final ErrorCode DNS_NAME_RESOLUTION_FAILED = new ErrorCode(190L, "dns-name-resolution-failed");
-    /** {@code dns-resolver-failure} (191). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code dns-resolver-failure} (191). */
     public static final ErrorCode DNS_RESOLVER_FAILURE = new ErrorCode(191L, "dns-resolver-failure");
-    /** {@code dns-error} (192). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code dns-error} (192). */
     public static final ErrorCode DNS_ERROR = new ErrorCode(192L, "dns-error");
-    /** {@code tcp-connect-timeout} (193). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code tcp-connect-timeout} (193). */
     public static final ErrorCode TCP_CONNECT_TIMEOUT = new ErrorCode(193L, "tcp-connect-timeout");
-    /** {@code tcp-connection-refused} (194). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code tcp-connection-refused} (194). */
     public static final ErrorCode TCP_CONNECTION_REFUSED = new ErrorCode(194L, "tcp-connection-refused");
-    /** {@code tcp-closed-by-local} (195). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code tcp-closed-by-local} (195). */
     public static final ErrorCode TCP_CLOSED_BY_LOCAL = new ErrorCode(195L, "tcp-closed-by-local");
-    /** {@code tcp-closed-other} (196). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code tcp-closed-other} (196). */
     public static final ErrorCode TCP_CLOSED_OTHER = new ErrorCode(196L, "tcp-closed-other");
-    /** {@code tcp-error} (197). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code tcp-error} (197). */
     public static final ErrorCode TCP_ERROR = new ErrorCode(197L, "tcp-error");
-    /** {@code ip-address-not-reachable} (198). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code ip-address-not-reachable} (198). */
     public static final ErrorCode IP_ADDRESS_NOT_REACHABLE = new ErrorCode(198L, "ip-address-not-reachable");
-    /** {@code ip-error} (199). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code ip-error} (199). */
     public static final ErrorCode IP_ERROR = new ErrorCode(199L, "ip-error");
-    /** {@code certificate-expired} (200). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code certificate-expired} (200). */
     public static final ErrorCode CERTIFICATE_EXPIRED = new ErrorCode(200L, "certificate-expired");
-    /** {@code certificate-invalid} (201). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code certificate-invalid} (201). */
     public static final ErrorCode CERTIFICATE_INVALID = new ErrorCode(201L, "certificate-invalid");
-    /** {@code certificate-malformed} (202). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code certificate-malformed} (202). */
     public static final ErrorCode CERTIFICATE_MALFORMED = new ErrorCode(202L, "certificate-malformed");
-    /** {@code certificate-revoked} (203). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code certificate-revoked} (203). */
     public static final ErrorCode CERTIFICATE_REVOKED = new ErrorCode(203L, "certificate-revoked");
-    /** {@code unknown-key} (204). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code unknown-key} (204). */
     public static final ErrorCode UNKNOWN_KEY_204 = new ErrorCode(204L, "unknown-key");
-    /** {@code referenced-port-in-error} (205). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code referenced-port-in-error} (205). */
     public static final ErrorCode REFERENCED_PORT_IN_ERROR = new ErrorCode(205L, "referenced-port-in-error");
-    /** {@code not-enabled} (206). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code not-enabled} (206). */
     public static final ErrorCode NOT_ENABLED = new ErrorCode(206L, "not-enabled");
-    /** {@code adjust-scope-required} (207). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code adjust-scope-required} (207). */
     public static final ErrorCode ADJUST_SCOPE_REQUIRED = new ErrorCode(207L, "adjust-scope-required");
-    /** {@code auth-scope-required} (208). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code auth-scope-required} (208). */
     public static final ErrorCode AUTH_SCOPE_REQUIRED = new ErrorCode(208L, "auth-scope-required");
-    /** {@code bind-scope-required} (209). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code bind-scope-required} (209). */
     public static final ErrorCode BIND_SCOPE_REQUIRED = new ErrorCode(209L, "bind-scope-required");
-    /** {@code config-scope-required} (210). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code config-scope-required} (210). */
     public static final ErrorCode CONFIG_SCOPE_REQUIRED = new ErrorCode(210L, "config-scope-required");
-    /** {@code control-scope-required} (211). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code control-scope-required} (211). */
     public static final ErrorCode CONTROL_SCOPE_REQUIRED = new ErrorCode(211L, "control-scope-required");
-    /** {@code extended-scope-required} (212). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code extended-scope-required} (212). */
     public static final ErrorCode EXTENDED_SCOPE_REQUIRED = new ErrorCode(212L, "extended-scope-required");
-    /** {@code incorrect-client} (213). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code incorrect-client} (213). */
     public static final ErrorCode INCORRECT_CLIENT = new ErrorCode(213L, "incorrect-client");
-    /** {@code install-scope-required} (214). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code install-scope-required} (214). */
     public static final ErrorCode INSTALL_SCOPE_REQUIRED = new ErrorCode(214L, "install-scope-required");
-    /** {@code insufficient-scope} (215). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code insufficient-scope} (215). */
     public static final ErrorCode INSUFFICIENT_SCOPE = new ErrorCode(215L, "insufficient-scope");
-    /** {@code no-default-scope} (216). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code no-default-scope} (216). */
     public static final ErrorCode NO_DEFAULT_SCOPE = new ErrorCode(216L, "no-default-scope");
-    /** {@code no-policy} (217). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code no-policy} (217). */
     public static final ErrorCode NO_POLICY = new ErrorCode(217L, "no-policy");
-    /** {@code revoked-token} (218). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code revoked-token} (218). */
     public static final ErrorCode REVOKED_TOKEN = new ErrorCode(218L, "revoked-token");
-    /** {@code override-scope-required} (219). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code override-scope-required} (219). */
     public static final ErrorCode OVERRIDE_SCOPE_REQUIRED = new ErrorCode(219L, "override-scope-required");
-    /** {@code inactive-token} (220). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code inactive-token} (220). */
     public static final ErrorCode INACTIVE_TOKEN = new ErrorCode(220L, "inactive-token");
-    /** {@code unknown-audience} (221). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code unknown-audience} (221). */
     public static final ErrorCode UNKNOWN_AUDIENCE = new ErrorCode(221L, "unknown-audience");
-    /** {@code unknown-client} (222). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code unknown-client} (222). */
     public static final ErrorCode UNKNOWN_CLIENT = new ErrorCode(222L, "unknown-client");
-    /** {@code unknown-scope} (223). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code unknown-scope} (223). */
     public static final ErrorCode UNKNOWN_SCOPE = new ErrorCode(223L, "unknown-scope");
-    /** {@code view-scope-required} (224). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code view-scope-required} (224). */
     public static final ErrorCode VIEW_SCOPE_REQUIRED = new ErrorCode(224L, "view-scope-required");
-    /** {@code incorrect-audience} (225). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code incorrect-audience} (225). */
     public static final ErrorCode INCORRECT_AUDIENCE = new ErrorCode(225L, "incorrect-audience");
-    /** {@code incorrect-client-origin} (226). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code incorrect-client-origin} (226). */
     public static final ErrorCode INCORRECT_CLIENT_ORIGIN = new ErrorCode(226L, "incorrect-client-origin");
-    /** {@code invalid-array-size} (227). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code invalid-array-size} (227). */
     public static final ErrorCode INVALID_ARRAY_SIZE = new ErrorCode(227L, "invalid-array-size");
-    /** {@code incorrect-issuer} (228). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code incorrect-issuer} (228). */
     public static final ErrorCode INCORRECT_ISSUER = new ErrorCode(228L, "incorrect-issuer");
-    /** {@code invalid-token} (229). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The error code {@code invalid-token} (229). */
     public static final ErrorCode INVALID_TOKEN = new ErrorCode(229L, "invalid-token");
 
     private static final List<ErrorCode> KNOWN = List.of(
@@ -734,9 +737,12 @@ public final class ErrorCode extends OpenEnumeration {
     }
 
     /**
-     * The constant for {@code value}, or a new instance for a value the registry does not list.
+     * The error code of this number: its constant, or a new instance for a number
+     * without a constant.
      *
-     * @throws IllegalArgumentException if {@code value} is outside 0..{@link #MAX_VALUE}
+     * @param value the number, 0 to {@value #MAX_VALUE}
+     * @return the error code
+     * @throws IllegalArgumentException if {@code value} is outside 0 to {@value #MAX_VALUE}
      */
     public static ErrorCode of(long value) {
         checkRange(value, MAX_VALUE, "ErrorCode");
@@ -744,12 +750,21 @@ public final class ErrorCode extends OpenEnumeration {
         return known != null ? known : new ErrorCode(value, null);
     }
 
-    /** The constant registered under {@code name} (for example {@code other}). */
+    /**
+     * The constant of this name, as the standard writes it: for example {@code other}.
+     *
+     * @param name the name, in lower case with hyphens
+     * @return the constant, or empty if no constant has this name
+     */
     public static Optional<ErrorCode> byName(String name) {
         return Optional.ofNullable(BY_NAME.get(name));
     }
 
-    /** Every value listed in the registry, in ascending order. */
+    /**
+     * Every error code that has a constant, in ascending order of number.
+     *
+     * @return an unmodifiable list
+     */
     public static List<ErrorCode> known() {
         return KNOWN;
     }

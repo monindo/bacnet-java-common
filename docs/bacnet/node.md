@@ -11,11 +11,11 @@ own.
 | `BACnetNode.builder()` | a builder; choose a network binding before `build()` |
 | `start()` | opens the link; does nothing when it is open; `BACnetTransportException` when it cannot bind |
 | `isRunning()` | true while the link is open |
-| `localAddress()` | the bound BACnet/IP endpoint; empty before `start()`, after `close()` and on BACnet/SC |
+| `localAddress()` | the bound BACnet/IP endpoint; empty before `start()`, after `close()`, on BACnet/SC and on a virtual network |
 | `device()` | the Device identifier; empty without `device(..)` |
 | `communicationState()` | what DeviceCommunicationControl allows now |
 | `foreignDeviceStatus()` | the state of the registration with a BBMD; empty without `foreignDevice(..)` |
-| `networkNumber()` | the configured network number, or the learned one; empty when unknown |
+| `networkNumber()` | the configured network number, or the learned one; empty when unknown; on a virtual node, the number of its virtual network |
 | `broadcastDistributionTable()`, `foreignDeviceTable()` | the tables of a BBMD; empty without `bbmd(..)` |
 | `suppressedDiagnosticEvents()` | diagnostic events of the node that were not delivered: over `maxDiagnosticEventsPerSecond`, or refused by the callback executor |
 | `close()` | closes the client and the server on the node, then the link and the threads of the node |
@@ -42,8 +42,11 @@ own.
 | `segmentTimeout(Duration)` | `apduTimeout` | wait for a segment |
 | `limits(NodeLimits)` | `NodeLimits.defaults()` | bounds of transactions, decoders and replies |
 | `dataLink(DataLink)` | none | runs the node on [a data link of your application](add-a-data-link.md); replaces the bind address and `secureConnect` |
+| `routeTo(VirtualNetwork)` | none | makes the node the gateway of [a virtual network](virtual-network.md); needs `networkNumber(..)`; not on BACnet/IPv6 |
+| `virtualNetwork(VirtualNetwork)`, `virtualNetwork(VirtualNetwork, byte[])` | none | makes the node [a virtual device](virtual-network.md) on that network; replaces the link settings |
 | `callbackExecutor(Executor)`, `scheduler(..)`, `threadFactory(..)` | owned by the node | threads |
 | `diagnosticListener(DiagnosticListener)` | none | events that belong to no client or server |
+| `anomalyReports(boolean)` | `false` | log a [report of each protocol anomaly](anomaly-reports.md) of the node, of its client and of its server |
 
 ## `NodeLimits`
 

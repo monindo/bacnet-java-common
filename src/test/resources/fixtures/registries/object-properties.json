@@ -2384,5 +2384,308 @@
     }
    ]
   }
+ },
+ "network_port_variants": {
+  "source": "135-2012ai Table 12-X, Table 12-Y (informative), 12.X.8, 12.X.13, 12.X.44; protocol/routing.md 8.6",
+  "network_type_values": {
+   "bacnet-ipv4": 5,
+   "virtual": 7
+  },
+  "variants": {
+   "bacnet-ipv4": [
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "R",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "R",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "network-type",
+     "conformance": "R",
+     "datatype": "BACnetNetworkType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "protocol-level",
+     "conformance": "R",
+     "datatype": "BACnetProtocolLevel",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "network-number",
+     "conformance": "R",
+     "datatype": "Unsigned16",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "network-number-quality",
+     "conformance": "R",
+     "datatype": "BACnetNetworkNumberQuality",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "changes-pending",
+     "conformance": "R",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "command",
+     "conformance": "C",
+     "datatype": "BACnetNetworkPortCommand",
+     "array": false,
+     "list": false,
+     "condition": "present if and only if the object executes a Command value"
+    },
+    {
+     "property": "mac-address",
+     "conformance": "C",
+     "datatype": "OCTET STRING",
+     "array": false,
+     "list": false,
+     "condition": "required unless PTP; read-only for BACnet/IP and VMAC networks"
+    },
+    {
+     "property": "apdu-length",
+     "conformance": "R",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "link-speed",
+     "conformance": "R",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "routing-table",
+     "conformance": "O",
+     "datatype": "BACnetLIST of BACnetRouterEntry",
+     "array": false,
+     "list": true
+    },
+    {
+     "property": "bacnet-ip-mode",
+     "conformance": "R",
+     "datatype": "BACnetIPMode",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "ip-address",
+     "conformance": "R",
+     "datatype": "OCTET STRING",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "bacnet-ip-udp-port",
+     "conformance": "R",
+     "datatype": "Unsigned16",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "ip-subnet-mask",
+     "conformance": "R",
+     "datatype": "OCTET STRING",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "ip-default-gateway",
+     "conformance": "R",
+     "datatype": "OCTET STRING",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "ip-dns-server",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of OCTET STRING",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "bbmd-broadcast-distribution-table",
+     "conformance": "C",
+     "datatype": "BACnetLIST of BACnetBDTEntry",
+     "array": false,
+     "list": true,
+     "condition": "the device can be a BBMD"
+    },
+    {
+     "property": "bbmd-accept-fd-registrations",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "the device can be a BBMD"
+    },
+    {
+     "property": "bbmd-foreign-device-table",
+     "conformance": "C",
+     "datatype": "BACnetLIST of BACnetFDTEntry",
+     "array": false,
+     "list": true,
+     "condition": "the device is a BBMD"
+    },
+    {
+     "property": "fd-bbmd-address",
+     "conformance": "C",
+     "datatype": "BACnetHostNPort",
+     "array": false,
+     "list": false,
+     "condition": "BACnet_IP_Mode is FOREIGN"
+    },
+    {
+     "property": "fd-subscription-lifetime",
+     "conformance": "C",
+     "datatype": "Unsigned16",
+     "array": false,
+     "list": false,
+     "condition": "BACnet_IP_Mode is FOREIGN"
+    }
+   ],
+   "virtual": [
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "R",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "R",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "network-type",
+     "conformance": "R",
+     "datatype": "BACnetNetworkType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "protocol-level",
+     "conformance": "R",
+     "datatype": "BACnetProtocolLevel",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "network-number",
+     "conformance": "R",
+     "datatype": "Unsigned16",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "network-number-quality",
+     "conformance": "R",
+     "datatype": "BACnetNetworkNumberQuality",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "changes-pending",
+     "conformance": "R",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "command",
+     "conformance": "C",
+     "datatype": "BACnetNetworkPortCommand",
+     "array": false,
+     "list": false,
+     "condition": "present if and only if the object executes a Command value"
+    },
+    {
+     "property": "mac-address",
+     "conformance": "C",
+     "datatype": "OCTET STRING",
+     "array": false,
+     "list": false,
+     "condition": "required unless PTP; read-only for BACnet/IP and VMAC networks"
+    },
+    {
+     "property": "apdu-length",
+     "conformance": "R",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "link-speed",
+     "conformance": "R",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "routing-table",
+     "conformance": "O",
+     "datatype": "BACnetLIST of BACnetRouterEntry",
+     "array": false,
+     "list": true
+    },
+    {
+     "property": "virtual-mac-address-table",
+     "conformance": "C",
+     "datatype": "BACnetLIST of BACnetVMACEntry",
+     "array": false,
+     "list": true,
+     "condition": "the network requires VMAC addressing"
+    }
+   ]
+  }
  }
 }

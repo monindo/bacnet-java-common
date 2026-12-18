@@ -6,17 +6,22 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetLogRecord.
+ * The BACnet datatype {@code BACnetLogRecord}, a SEQUENCE: one component for each field.
  *
- * @param timestamp timestamp
- * @param logDatum log-datum
- * @param statusFlags status-flags
+ * @param timestamp the {@code timestamp} field
+ * @param logDatum the {@code log-datum} field
+ * @param statusFlags the {@code status-flags} field; empty if absent
  */
 public record LogRecord(DateTime timestamp, LogDatum logDatum, Optional<StatusFlags> statusFlags) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<LogRecord> TYPE = Codecs.LOG_RECORD;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public LogRecord {
         Objects.requireNonNull(timestamp, "timestamp");
         Objects.requireNonNull(logDatum, "logDatum");

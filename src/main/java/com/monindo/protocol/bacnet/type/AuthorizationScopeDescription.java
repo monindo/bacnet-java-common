@@ -6,16 +6,21 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.Objects;
 
 /**
- * BACnetAuthorizationScopeDescription.
+ * The BACnet datatype {@code BACnetAuthorizationScopeDescription}, a SEQUENCE: one component for each field.
  *
- * @param name name
- * @param description description
+ * @param name the {@code name} field
+ * @param description the {@code description} field
  */
 public record AuthorizationScopeDescription(BACnetValue.CharacterString name, BACnetValue.CharacterString description) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthorizationScopeDescription> TYPE = Codecs.AUTHORIZATION_SCOPE_DESCRIPTION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AuthorizationScopeDescription {
         Objects.requireNonNull(name, "name");
         Objects.requireNonNull(description, "description");

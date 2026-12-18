@@ -6,16 +6,21 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * BACnetFaultLifeSafetyParameter.
+ * The BACnet datatype {@code BACnetFaultLifeSafetyParameter}, a SEQUENCE: one component for each field.
  *
- * @param listOfFaultValues list-of-fault-values, a BACnetLifeSafetyState number
- * @param modePropertyReference mode-property-reference
+ * @param listOfFaultValues the {@code list-of-fault-values} field: a list of {@code BACnetLifeSafetyState} numbers
+ * @param modePropertyReference the {@code mode-property-reference} field
  */
 public record FaultLifeSafetyParameter(List<Long> listOfFaultValues, DeviceObjectPropertyReference modePropertyReference) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<FaultLifeSafetyParameter> TYPE = Codecs.FAULT_LIFE_SAFETY_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public FaultLifeSafetyParameter {
         listOfFaultValues = List.copyOf(listOfFaultValues);
         Objects.requireNonNull(modePropertyReference, "modePropertyReference");

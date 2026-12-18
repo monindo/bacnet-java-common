@@ -6,15 +6,20 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.List;
 
 /**
- * BACnetFaultCharacterStringParameter.
+ * The BACnet datatype {@code BACnetFaultCharacterStringParameter}, a SEQUENCE: one component for each field.
  *
- * @param listOfFaultValues list-of-fault-values
+ * @param listOfFaultValues the {@code list-of-fault-values} field: a list
  */
 public record FaultCharacterStringParameter(List<BACnetValue.CharacterString> listOfFaultValues) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<FaultCharacterStringParameter> TYPE = Codecs.FAULT_CHARACTER_STRING_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public FaultCharacterStringParameter {
         listOfFaultValues = List.copyOf(listOfFaultValues);
     }

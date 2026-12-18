@@ -6,16 +6,21 @@ import com.monindo.protocol.bacnet.ObjectIdentifier;
 import java.util.Objects;
 
 /**
- * BACnetAddressBinding.
+ * The BACnet datatype {@code BACnetAddressBinding}, a SEQUENCE: one component for each field.
  *
- * @param deviceIdentifier device-identifier
- * @param deviceAddress device-address
+ * @param deviceIdentifier the {@code device-identifier} field
+ * @param deviceAddress the {@code device-address} field
  */
 public record AddressBinding(ObjectIdentifier deviceIdentifier, Address deviceAddress) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AddressBinding> TYPE = Codecs.ADDRESS_BINDING;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AddressBinding {
         Objects.requireNonNull(deviceIdentifier, "deviceIdentifier");
         Objects.requireNonNull(deviceAddress, "deviceAddress");

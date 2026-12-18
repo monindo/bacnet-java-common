@@ -23,7 +23,11 @@ public enum WriteGroupLayout {
         this.description = description;
     }
 
-    /** A short description for messages and logs. */
+    /**
+     * A short description, for messages and logs.
+     *
+     * @return the description
+     */
     public String description() {
         return description;
     }

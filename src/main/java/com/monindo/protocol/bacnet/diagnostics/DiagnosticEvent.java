@@ -6,32 +6,54 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * One diagnostic event. {@link #detail()} is written by the library; any text that came from the network in it is
- * escaped (control characters as {@code \\uXXXX}) and bounded, and it never contains a secret.
+ * One diagnostic event: something that happened on the network or in the library, that an operator can want to know.
  *
- * @param time   when the event occurred
+ * <p>The library writes {@link #detail()}. It escapes each text from the network in it (a control character becomes
+ * <code>&#92;u</code><i>XXXX</i>) and limits its length. The detail never holds a secret.
+ *
+ * @param time   when the event happened
  * @param kind   what happened
- * @param peer   the remote address involved, or {@code null}
- * @param detail human-readable detail
+ * @param peer   the remote address of the event, or {@code null} if there is none
+ * @param detail the detail, for a person to read
  */
 public record DiagnosticEvent(Instant time, Kind kind, BACnetAddress peer, String detail) {
 
+    /**
+     * Checks the components.
+     *
+     * @throws NullPointerException if {@code time}, {@code kind} or {@code detail} is {@code null}
+     */
     public DiagnosticEvent {
         Objects.requireNonNull(time, "time");
         Objects.requireNonNull(kind, "kind");
         Objects.requireNonNull(detail, "detail");
     }
 
+    /**
+     * The remote address of the event, as an {@code Optional}.
+     *
+     * @return the address, or empty if there is none
+     */
     public Optional<BACnetAddress> optionalPeer() {
         return Optional.ofNullable(peer);
     }
 
-    /** Event severity, for mapping to log levels. */
+    /** The severity of an event: the level of the log line, if the event goes to a log. */
     public enum Severity {
-        DEBUG, INFO, WARNING, ERROR
+        /** Useful to find a problem; no action is necessary. */
+        DEBUG,
+        /** A normal change, such as a write that was accepted. */
+        INFO,
+        /** Something that can be an attack or a fault of a device. */
+        WARNING,
+        /** A failure of the local side, such as a socket error. */
+        ERROR
     }
 
-    /** What happened. {@link #securityRelevant()} marks the events to forward to an audit or SIEM pipeline (FR6). */
+    /**
+     * What happened. Each kind has a {@link #severity()}. {@link #securityRelevant()} marks the kinds to send to an
+     * audit log or a SIEM. The kinds marked "Server" come only from a server.
+     */
     public enum Kind {
         /** Lifecycle state change. */
         STATE_CHANGED(Severity.INFO, false),
@@ -102,7 +124,19 @@ public record DiagnosticEvent(Instant time, Kind kind, BACnetAddress peer, Strin
         /** Server: a TimeSynchronization or UTCTimeSynchronization was received. */
         TIME_SYNCHRONIZATION(Severity.INFO, false),
         /** A subscriber or listener threw; it was isolated. */
-        CALLBACK_FAILURE(Severity.ERROR, false);
+        CALLBACK_FAILURE(Severity.ERROR, false),
+        /**
+         * Server: the peer filter refused a request, without an answer. The detail says why: the address is not
+         * allowed, or a routed request has no requester address. One event per peer and minute; the datagrams are
+         * counted.
+         */
+        PEER_REFUSED(Severity.INFO, true),
+        /**
+         * The router of a gateway node discarded a message, without an answer: a loop or a forged source, hop count 0,
+         * no such device, a full queue. The detail says why. One event per peer and reason and minute; the messages
+         * are counted.
+         */
+        ROUTING_DISCARD(Severity.WARNING, true);
 
         private final Severity severity;
         private final boolean securityRelevant;
@@ -112,10 +146,20 @@ public record DiagnosticEvent(Instant time, Kind kind, BACnetAddress peer, Strin
             this.securityRelevant = securityRelevant;
         }
 
+        /**
+         * The severity of this kind of event.
+         *
+         * @return the severity
+         */
         public Severity severity() {
             return severity;
         }
 
+        /**
+         * Whether this kind of event is of interest for security: to send to an audit log or a SIEM.
+         *
+         * @return {@code true} for an event about trust, an attack, a refusal or a change made by a peer
+         */
         public boolean securityRelevant() {
             return securityRelevant;
         }

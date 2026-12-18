@@ -1,13 +1,18 @@
 package com.monindo.protocol.bacnet;
 
 /**
- * A configured bound was reached ({@code ClientLimits}), or the device is temporarily skipped after repeated
- * timeouts. Nothing was sent. Retrying later is safe.
+ * A limit was reached, such as the number of pending requests, or the device is skipped for a time after repeated
+ * time-outs. Nothing was sent, so it is safe to try again later.
  */
 public final class BACnetOverloadException extends BACnetException {
 
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Makes the failure.
+     *
+     * @param message the limit that was reached; it holds no peer data
+     */
     public BACnetOverloadException(String message) {
         super(message);
     }

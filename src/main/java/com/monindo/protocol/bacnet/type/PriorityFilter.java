@@ -3,27 +3,27 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetPriorityFilter, a BIT STRING with named bits.
+ * The BACnet datatype {@code BACnetPriorityFilter}, a BIT STRING with named bits: one component for each bit.
  *
- * @param p1 the bit of that name
- * @param p2 the bit of that name
- * @param p3 the bit of that name
- * @param p4 the bit of that name
- * @param p5 the bit of that name
- * @param p6 the bit of that name
- * @param p7 the bit of that name
- * @param p8 the bit of that name
- * @param p9 the bit of that name
- * @param p10 the bit of that name
- * @param p11 the bit of that name
- * @param p12 the bit of that name
- * @param p13 the bit of that name
- * @param p14 the bit of that name
- * @param p15 the bit of that name
- * @param p16 the bit of that name
+ * @param p1 bit 0, {@code p1}
+ * @param p2 bit 1, {@code p2}
+ * @param p3 bit 2, {@code p3}
+ * @param p4 bit 3, {@code p4}
+ * @param p5 bit 4, {@code p5}
+ * @param p6 bit 5, {@code p6}
+ * @param p7 bit 6, {@code p7}
+ * @param p8 bit 7, {@code p8}
+ * @param p9 bit 8, {@code p9}
+ * @param p10 bit 9, {@code p10}
+ * @param p11 bit 10, {@code p11}
+ * @param p12 bit 11, {@code p12}
+ * @param p13 bit 12, {@code p13}
+ * @param p14 bit 13, {@code p14}
+ * @param p15 bit 14, {@code p15}
+ * @param p16 bit 15, {@code p16}
  */
 public record PriorityFilter(boolean p1, boolean p2, boolean p3, boolean p4, boolean p5, boolean p6, boolean p7, boolean p8, boolean p9, boolean p10, boolean p11, boolean p12, boolean p13, boolean p14, boolean p15, boolean p16) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<PriorityFilter> TYPE = Codecs.PRIORITY_FILTER;
 }

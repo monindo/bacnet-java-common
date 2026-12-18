@@ -16,8 +16,9 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * The primitive datatypes, and lists of any datatype. The constructed datatypes each have their own {@code TYPE}
- * constant; see also {@link PropertyDatatypes}.
+ * The datatypes of the primitive values, and of lists of any datatype. Each constructed datatype has its own
+ * {@code TYPE} constant, such as {@link DateTime#TYPE}. {@link PropertyDatatypes} gives the datatype of a standard
+ * property.
  */
 public final class Datatypes {
 
@@ -109,8 +110,12 @@ public final class Datatypes {
     }
 
     /**
-     * A BACnetLIST or a BACnetARRAY of {@code element}. For a datatype that the application implements, each element
-     * is one value.
+     * The datatype of a BACnetLIST or a BACnetARRAY. For a datatype that the application implements, each element is
+     * one value.
+     *
+     * @param <T>     the Java type of an element
+     * @param element the datatype of an element
+     * @return the datatype of the list; it decodes to an unmodifiable list
      */
     public static <T> Datatype<List<T>> listOf(Datatype<T> element) {
         Objects.requireNonNull(element, "element");

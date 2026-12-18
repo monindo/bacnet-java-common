@@ -6,16 +6,21 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.Objects;
 
 /**
- * BACnetChangeOfBitstringNotification.
+ * The BACnet datatype {@code BACnetChangeOfBitstringNotification}, a SEQUENCE: one component for each field.
  *
- * @param referencedBitstring referenced-bitstring
- * @param statusFlags status-flags
+ * @param referencedBitstring the {@code referenced-bitstring} field
+ * @param statusFlags the {@code status-flags} field
  */
 public record ChangeOfBitstringNotification(BACnetValue.BitString referencedBitstring, StatusFlags statusFlags) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfBitstringNotification> TYPE = Codecs.CHANGE_OF_BITSTRING_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ChangeOfBitstringNotification {
         Objects.requireNonNull(referencedBitstring, "referencedBitstring");
         Objects.requireNonNull(statusFlags, "statusFlags");

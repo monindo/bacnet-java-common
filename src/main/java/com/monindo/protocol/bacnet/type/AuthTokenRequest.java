@@ -7,17 +7,22 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAuthTokenRequest.
+ * The BACnet datatype {@code BACnetAuthTokenRequest}, a SEQUENCE: one component for each field.
  *
- * @param client client
- * @param audience audience
- * @param scope scope
+ * @param client the {@code client} field
+ * @param audience the {@code audience} field: a list
+ * @param scope the {@code scope} field; empty if absent
  */
 public record AuthTokenRequest(long client, List<Long> audience, Optional<AuthorizationScope> scope) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthTokenRequest> TYPE = Codecs.AUTH_TOKEN_REQUEST;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public AuthTokenRequest {
         audience = List.copyOf(audience);
         Objects.requireNonNull(scope, "scope");

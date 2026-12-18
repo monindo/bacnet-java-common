@@ -8,18 +8,23 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetCOVNotificationValue.
+ * The BACnet datatype {@code BACnetCOVNotificationValue}, a SEQUENCE: one component for each field.
  *
- * @param propertyIdentifier property-identifier
- * @param propertyArrayIndex property-array-index
- * @param value value
- * @param timeOfChange time-of-change
+ * @param propertyIdentifier the {@code property-identifier} field
+ * @param propertyArrayIndex the {@code property-array-index} field; empty if absent
+ * @param value the {@code value} field: a value of any datatype
+ * @param timeOfChange the {@code time-of-change} field; empty if absent
  */
 public record COVNotificationValue(PropertyIdentifier propertyIdentifier, Optional<Long> propertyArrayIndex, BACnetValue value, Optional<BACnetValue.Time> timeOfChange) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<COVNotificationValue> TYPE = Codecs.COV_NOTIFICATION_VALUE;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public COVNotificationValue {
         Objects.requireNonNull(propertyIdentifier, "propertyIdentifier");
         Objects.requireNonNull(propertyArrayIndex, "propertyArrayIndex");

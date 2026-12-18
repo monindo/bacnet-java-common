@@ -8,25 +8,44 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * A BACnet value. Application-tagged primitives carry their datatype; {@link Context} and {@link Constructed} keep
- * context-tagged data whose datatype depends on the enclosing production, so nothing received is lost.
+ * A BACnet value, as a property read gives it and a property write takes it.
  *
- * <p>Unsigned and enumerated values are held in a {@code long} read as unsigned (up to 64 bits on the wire). All
- * implementations are immutable; arrays are copied in and out.
+ * <p>There is one record or class for each of the 13 application datatypes, from {@link Null} to {@link ObjectId}.
+ * Three more types keep data whose datatype only the enclosing structure gives: {@link Context},
+ * {@link Constructed} and {@link ValueList}. The decoder never drops data that it does not understand, so a value
+ * that is read and written back is the same.
+ *
+ * {@snippet class=JavadocSnippetsTest region=describe-value}
+ *
+ * <p>To convert a constructed value, such as a schedule or a list of recipients, to a Java record, use the
+ * {@linkplain com.monindo.protocol.bacnet.type datatypes}.
+ *
+ * <p>All implementations are immutable and thread-safe. A constructor or factory copies the arrays that it gets,
+ * and each getter returns a copy. Unsigned and enumerated numbers have up to 64 bits: a {@code long} holds them as
+ * unsigned numbers.
  */
 public sealed interface BACnetValue {
 
-    /** Application tag 0. */
+    /** The NULL value (application tag 0). In a priority array, it means that the slot is empty. */
     record Null() implements BACnetValue {
-        /** The only instance needed. */
+        /** The only instance that an application needs. */
         public static final Null INSTANCE = new Null();
     }
 
-    /** Application tag 1. */
+    /**
+     * A BOOLEAN value (application tag 1).
+     *
+     * @param value the value
+     */
     record Bool(boolean value) implements BACnetValue {
     }
 
-    /** Application tag 2. {@code value} is unsigned: a negative {@code long} stands for a value of 2^63 or more. */
+    /**
+     * An Unsigned Integer value (application tag 2), up to 64 bits.
+     *
+     * @param value the value, read as unsigned: a negative {@code long} stands for a value of 2<sup>63</sup> or more.
+     *              Use {@link Long#toUnsignedString(long)} to show it.
+     */
     record Unsigned(long value) implements BACnetValue {
         @Override
         public String toString() {
@@ -34,30 +53,58 @@ public sealed interface BACnetValue {
         }
     }
 
-    /** Application tag 3. */
+    /**
+     * A Signed Integer value (application tag 3), up to 64 bits.
+     *
+     * @param value the value
+     */
     record Signed(long value) implements BACnetValue {
     }
 
-    /** Application tag 4, IEEE-754 binary32. NaN, infinities and -0.0 are kept bit for bit. */
+    /**
+     * A REAL value (application tag 4): an IEEE 754 binary32 number. The library keeps NaN, the infinities and
+     * {@code -0.0} bit for bit.
+     *
+     * @param value the value
+     */
     record Real(float value) implements BACnetValue {
     }
 
-    /** Application tag 5, IEEE-754 binary64. */
+    /**
+     * A Double value (application tag 5): an IEEE 754 binary64 number.
+     *
+     * @param value the value
+     */
     record DoubleValue(double value) implements BACnetValue {
     }
 
-    /** Application tag 6. */
+    /** An OCTET STRING value (application tag 6). Two values are equal when their octets are equal. */
     final class OctetString implements BACnetValue {
         private final byte[] octets;
 
+        /**
+         * Makes an octet string from a copy of {@code octets}.
+         *
+         * @param octets the octets; the value keeps a copy
+         */
         public OctetString(byte[] octets) {
             this.octets = Objects.requireNonNull(octets, "octets").clone();
         }
 
+        /**
+         * The octets.
+         *
+         * @return a copy of the octets
+         */
         public byte[] octets() {
             return octets.clone();
         }
 
+        /**
+         * The number of octets.
+         *
+         * @return the number of octets, 0 or more
+         */
         public int length() {
             return octets.length;
         }
@@ -80,9 +127,26 @@ public sealed interface BACnetValue {
     }
 
     /**
-     * Application tag 7. {@link #text()} is decoded for the character sets the JDK supports here (0 UTF-8,
-     * 3 UCS-4, 4 UCS-2, 5 ISO 8859-1); for the others (1 DBCS, 2 JIS X 0208, unknown) it is {@code null} and only
-     * {@link #encoded()} is available.
+     * A CharacterString value (application tag 7): the number of a character set and the encoded text.
+     *
+     * <table class="striped">
+     *   <caption>Character sets</caption>
+     *   <thead>
+     *     <tr><th scope="col">Number</th><th scope="col">Character set</th><th scope="col">{@link #text()}</th></tr>
+     *   </thead>
+     *   <tbody>
+     *     <tr><th scope="row">0</th><td>UTF-8 ({@link #UTF_8})</td><td>decoded</td></tr>
+     *     <tr><th scope="row">1</th><td>IBM/Microsoft DBCS</td><td>{@code null}</td></tr>
+     *     <tr><th scope="row">2</th><td>JIS X 0208</td><td>{@code null}</td></tr>
+     *     <tr><th scope="row">3</th><td>UCS-4, big-endian ({@link #UCS_4})</td><td>decoded</td></tr>
+     *     <tr><th scope="row">4</th><td>UCS-2, big-endian ({@link #UCS_2})</td><td>decoded</td></tr>
+     *     <tr><th scope="row">5</th><td>ISO 8859-1 ({@link #ISO_8859_1})</td><td>decoded</td></tr>
+     *     <tr><th scope="row">other</th><td>unknown</td><td>{@code null}</td></tr>
+     *   </tbody>
+     * </table>
+     *
+     * <p>{@link #encoded()} always gives the octets as received. Two values are equal when their character sets and
+     * their octets are equal.
      */
     final class CharacterString implements BACnetValue {
         /** Character set 0: UTF-8 (formerly ANSI X3.4). */
@@ -104,12 +168,24 @@ public sealed interface BACnetValue {
             this.encoded = encoded;
         }
 
-        /** A UTF-8 string (character set 0). */
+        /**
+         * A string in UTF-8 (character set 0). Use this for a value that you write.
+         *
+         * @param text the text
+         * @return the value
+         */
         public static CharacterString of(String text) {
             return of(UTF_8, text);
         }
 
-        /** A string in a character set the library can encode (0, 3, 4 or 5). */
+        /**
+         * A string in a character set that the library can encode.
+         *
+         * @param charset the character set: {@link #UTF_8}, {@link #UCS_4}, {@link #UCS_2} or {@link #ISO_8859_1}
+         * @param text    the text; a character that the set cannot hold becomes a replacement character
+         * @return the value
+         * @throws IllegalArgumentException if the library cannot encode the character set
+         */
         public static CharacterString of(int charset, String text) {
             Objects.requireNonNull(text, "text");
             Charset cs = javaCharset(charset);
@@ -121,8 +197,14 @@ public sealed interface BACnetValue {
         }
 
         /**
-         * A string as received: {@code encoded} are the octets after the character-set octet. Malformed input in a
-         * supported set is decoded with replacement characters; an unsupported set leaves {@link #text()} null.
+         * A string as a device sent it. The library decodes the text of a character set in the table above, and
+         * puts replacement characters for malformed input. For another character set, {@link #text()} is
+         * {@code null}.
+         *
+         * @param charset the character set, 0 to 255
+         * @param encoded the octets after the character-set octet; the value keeps a copy
+         * @return the value
+         * @throws IllegalArgumentException if {@code charset} is outside 0 to 255
          */
         public static CharacterString fromEncoded(int charset, byte[] encoded) {
             if (charset < 0 || charset > 255) {
@@ -147,16 +229,30 @@ public sealed interface BACnetValue {
             };
         }
 
+        /**
+         * The number of the character set.
+         *
+         * @return the character set, 0 to 255
+         */
         public int charset() {
             return charset;
         }
 
-        /** The text, or {@code null} when the character set is not decoded by the library. */
+        /**
+         * The text.
+         *
+         * @return the text, or {@code null} if the library does not decode the character set. The length of the
+         *         octets must also fit the set: a UCS-2 string has an even number of octets.
+         */
         public String text() {
             return text;
         }
 
-        /** The octets after the character-set octet (a copy). */
+        /**
+         * The encoded text.
+         *
+         * @return a copy of the octets after the character-set octet
+         */
         public byte[] encoded() {
             return encoded.clone();
         }
@@ -178,22 +274,49 @@ public sealed interface BACnetValue {
         }
     }
 
-    /** Application tag 8. Bit 0 is the first (most significant) bit on the wire. */
+    /**
+     * A BIT STRING value (application tag 8). Bit 0 is the first bit on the wire, the most significant bit of the
+     * first octet. For a bit string with named bits, such as Status_Flags, use the record of the
+     * {@linkplain com.monindo.protocol.bacnet.type datatype}: for example
+     * {@link com.monindo.protocol.bacnet.type.StatusFlags}.
+     */
     final class BitString implements BACnetValue {
         private final boolean[] bits;
 
+        /**
+         * Makes a bit string from a copy of {@code bits}.
+         *
+         * @param bits the bits, bit 0 first; the value keeps a copy
+         */
         public BitString(boolean... bits) {
             this.bits = bits.clone();
         }
 
+        /**
+         * The number of bits.
+         *
+         * @return the number of bits, 0 or more
+         */
         public int length() {
             return bits.length;
         }
 
+        /**
+         * One bit.
+         *
+         * @param index the number of the bit, 0 to {@code length() - 1}
+         * @return {@code true} if the bit is set
+         * @throws ArrayIndexOutOfBoundsException if {@code index} is out of range
+         */
         public boolean get(int index) {
             return bits[index];
         }
 
+        /**
+         * All bits.
+         *
+         * @return a copy of the bits, bit 0 first
+         */
         public boolean[] bits() {
             return bits.clone();
         }
@@ -218,7 +341,12 @@ public sealed interface BACnetValue {
         }
     }
 
-    /** Application tag 9. {@code value} is unsigned, as for {@link Unsigned}. */
+    /**
+     * An ENUMERATED value (application tag 9), as its number. The property gives the enumeration: for example,
+     * Event_State holds an {@link EventState} number.
+     *
+     * @param value the number, read as unsigned as for {@link Unsigned}
+     */
     record Enumerated(long value) implements BACnetValue {
         @Override
         public String toString() {
@@ -227,13 +355,37 @@ public sealed interface BACnetValue {
     }
 
     /**
-     * Application tag 10. Each field is {@link #UNSPECIFIED} or its value: year 1900..2154, month 1..14
-     * (13 odd, 14 even months), day 1..34 (32 last day, 33 odd, 34 even days), day of week 1 (Monday)..7.
+     * A Date value (application tag 10). Each field holds its value, or {@link #UNSPECIFIED} for a field that
+     * matches any value. Some fields also have special values, which a calendar entry or a schedule uses.
+     *
+     * <table class="striped">
+     *   <caption>Fields of a date</caption>
+     *   <thead>
+     *     <tr><th scope="col">Field</th><th scope="col">Values</th></tr>
+     *   </thead>
+     *   <tbody>
+     *     <tr><th scope="row">{@code year}</th><td>1900 to 2154</td></tr>
+     *     <tr><th scope="row">{@code month}</th><td>1 to 12; 13: each odd month; 14: each even month</td></tr>
+     *     <tr><th scope="row">{@code day}</th><td>1 to 31; 32: the last day of the month; 33: each odd day;
+     *         34: each even day</td></tr>
+     *     <tr><th scope="row">{@code dayOfWeek}</th><td>1 (Monday) to 7 (Sunday)</td></tr>
+     *   </tbody>
+     * </table>
+     *
+     * @param year      the year, 1900 to 2154, or {@link #UNSPECIFIED}
+     * @param month     the month, 1 to 14, or {@link #UNSPECIFIED}
+     * @param day       the day of the month, 1 to 34, or {@link #UNSPECIFIED}
+     * @param dayOfWeek the day of the week, 1 (Monday) to 7 (Sunday), or {@link #UNSPECIFIED}
      */
     record Date(int year, int month, int day, int dayOfWeek) implements BACnetValue {
-        /** An unspecified field (0xFF on the wire). */
+        /** A field that matches any value (0xFF on the wire). */
         public static final int UNSPECIFIED = -1;
 
+        /**
+         * Checks the range of each field.
+         *
+         * @throws IllegalArgumentException if a field is out of range
+         */
         public Date {
             check(year, 1900, 2154, "year");
             check(month, 1, 14, "month");
@@ -248,11 +400,24 @@ public sealed interface BACnetValue {
         }
     }
 
-    /** Application tag 11. Each field is {@link #UNSPECIFIED} or its value (hour 0..23, minute/second 0..59, hundredths 0..99). */
+    /**
+     * A Time value (application tag 11). Each field holds its value, or {@link #UNSPECIFIED} for a field that
+     * matches any value.
+     *
+     * @param hour       the hour, 0 to 23, or {@link #UNSPECIFIED}
+     * @param minute     the minute, 0 to 59, or {@link #UNSPECIFIED}
+     * @param second     the second, 0 to 59, or {@link #UNSPECIFIED}
+     * @param hundredths the hundredths of a second, 0 to 99, or {@link #UNSPECIFIED}
+     */
     record Time(int hour, int minute, int second, int hundredths) implements BACnetValue {
-        /** An unspecified field (0xFF on the wire). */
+        /** A field that matches any value (0xFF on the wire). */
         public static final int UNSPECIFIED = -1;
 
+        /**
+         * Checks the range of each field.
+         *
+         * @throws IllegalArgumentException if a field is out of range
+         */
         public Time {
             Date.check(hour, 0, 23, "hour");
             Date.check(minute, 0, 59, "minute");
@@ -261,18 +426,38 @@ public sealed interface BACnetValue {
         }
     }
 
-    /** Application tag 12. */
+    /**
+     * A BACnetObjectIdentifier value (application tag 12).
+     *
+     * @param value the object identifier
+     */
     record ObjectId(ObjectIdentifier value) implements BACnetValue {
+        /**
+         * Checks the identifier.
+         *
+         * @throws NullPointerException if {@code value} is {@code null}
+         */
         public ObjectId {
             Objects.requireNonNull(value, "value");
         }
     }
 
-    /** A context-tagged primitive whose datatype is not known to the decoder: tag number and raw content. */
+    /**
+     * A context-tagged primitive value: the tag number and the content octets. The structure that holds the value
+     * gives its datatype; the decoder keeps the octets because it does not know that structure. The
+     * {@linkplain com.monindo.protocol.bacnet.type datatypes} decode it.
+     */
     final class Context implements BACnetValue {
         private final int tagNumber;
         private final byte[] content;
 
+        /**
+         * Makes a context-tagged value from a copy of {@code content}.
+         *
+         * @param tagNumber the context tag number, 0 to 254
+         * @param content   the content octets, without the tag; the value keeps a copy
+         * @throws IllegalArgumentException if {@code tagNumber} is outside 0 to 254
+         */
         public Context(int tagNumber, byte[] content) {
             if (tagNumber < 0 || tagNumber > 254) {
                 throw new IllegalArgumentException("tag number out of range 0..254: " + tagNumber);
@@ -281,10 +466,20 @@ public sealed interface BACnetValue {
             this.content = content.clone();
         }
 
+        /**
+         * The context tag number.
+         *
+         * @return the tag number, 0 to 254
+         */
         public int tagNumber() {
             return tagNumber;
         }
 
+        /**
+         * The content.
+         *
+         * @return a copy of the content octets, without the tag
+         */
         public byte[] content() {
             return content.clone();
         }
@@ -305,8 +500,19 @@ public sealed interface BACnetValue {
         }
     }
 
-    /** Values between an opening and a closing context tag. */
+    /**
+     * The values between an opening and a closing context tag: a constructed field of a structure.
+     *
+     * @param tagNumber the context tag number, 0 to 254
+     * @param values    the values in the tags, in order; the record keeps an unmodifiable copy
+     */
     record Constructed(int tagNumber, List<BACnetValue> values) implements BACnetValue {
+        /**
+         * Checks the tag number and copies the list.
+         *
+         * @throws IllegalArgumentException if {@code tagNumber} is outside 0 to 254
+         * @throws NullPointerException     if {@code values} or one of its elements is {@code null}
+         */
         public Constructed {
             if (tagNumber < 0 || tagNumber > 254) {
                 throw new IllegalArgumentException("tag number out of range 0..254: " + tagNumber);
@@ -316,10 +522,17 @@ public sealed interface BACnetValue {
     }
 
     /**
-     * Several values where the protocol carries a sequence: a whole array, a list, or any property value that is not
-     * exactly one element.
+     * Several values in sequence: a whole array, a list, or any property value that is not exactly one value. A
+     * read of a whole array, without an array index, gives a {@code ValueList}.
+     *
+     * @param values the values, in order; the record keeps an unmodifiable copy
      */
     record ValueList(List<BACnetValue> values) implements BACnetValue {
+        /**
+         * Copies the list.
+         *
+         * @throws NullPointerException if {@code values} or one of its elements is {@code null}
+         */
         public ValueList {
             values = List.copyOf(values);
         }

@@ -6,17 +6,22 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.Objects;
 
 /**
- * BACnetCommandFailureNotification.
+ * The BACnet datatype {@code BACnetCommandFailureNotification}, a SEQUENCE: one component for each field.
  *
- * @param commandValue command-value
- * @param statusFlags status-flags
- * @param feedbackValue feedback-value
+ * @param commandValue the {@code command-value} field: a value of any datatype
+ * @param statusFlags the {@code status-flags} field
+ * @param feedbackValue the {@code feedback-value} field: a value of any datatype
  */
 public record CommandFailureNotification(BACnetValue commandValue, StatusFlags statusFlags, BACnetValue feedbackValue) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<CommandFailureNotification> TYPE = Codecs.COMMAND_FAILURE_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public CommandFailureNotification {
         Objects.requireNonNull(commandValue, "commandValue");
         Objects.requireNonNull(statusFlags, "statusFlags");

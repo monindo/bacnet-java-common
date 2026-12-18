@@ -7,17 +7,22 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetLandingCallStatus.
+ * The BACnet datatype {@code BACnetLandingCallStatus}, a SEQUENCE: one component for each field.
  *
- * @param floorNumber floor-number
- * @param command command
- * @param floorText floor-text
+ * @param floorNumber the {@code floor-number} field
+ * @param command the {@code command} field
+ * @param floorText the {@code floor-text} field; empty if absent
  */
 public record LandingCallStatus(long floorNumber, LandingCallCommand command, Optional<BACnetValue.CharacterString> floorText) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<LandingCallStatus> TYPE = Codecs.LANDING_CALL_STATUS;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public LandingCallStatus {
         Objects.requireNonNull(command, "command");
         Objects.requireNonNull(floorText, "floorText");

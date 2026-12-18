@@ -6,19 +6,24 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetCOVSubscription.
+ * The BACnet datatype {@code BACnetCOVSubscription}, a SEQUENCE: one component for each field.
  *
- * @param recipient recipient
- * @param monitoredPropertyReference monitored-property-reference
- * @param issueConfirmedNotifications issue-confirmed-notifications
- * @param timeRemaining time-remaining
- * @param covIncrement cov-increment
+ * @param recipient the {@code recipient} field
+ * @param monitoredPropertyReference the {@code monitored-property-reference} field
+ * @param issueConfirmedNotifications the {@code issue-confirmed-notifications} field
+ * @param timeRemaining the {@code time-remaining} field
+ * @param covIncrement the {@code cov-increment} field; empty if absent
  */
 public record COVSubscription(RecipientProcess recipient, ObjectPropertyReference monitoredPropertyReference, boolean issueConfirmedNotifications, long timeRemaining, Optional<Float> covIncrement) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<COVSubscription> TYPE = Codecs.COV_SUBSCRIPTION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public COVSubscription {
         Objects.requireNonNull(recipient, "recipient");
         Objects.requireNonNull(monitoredPropertyReference, "monitoredPropertyReference");

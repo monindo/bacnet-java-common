@@ -5,15 +5,20 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetFaultStatusFlagsParameter.
+ * The BACnet datatype {@code BACnetFaultStatusFlagsParameter}, a SEQUENCE: one component for each field.
  *
- * @param statusFlagsReference status-flags-reference
+ * @param statusFlagsReference the {@code status-flags-reference} field
  */
 public record FaultStatusFlagsParameter(DeviceObjectPropertyReference statusFlagsReference) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<FaultStatusFlagsParameter> TYPE = Codecs.FAULT_STATUS_FLAGS_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public FaultStatusFlagsParameter {
         Objects.requireNonNull(statusFlagsReference, "statusFlagsReference");
     }

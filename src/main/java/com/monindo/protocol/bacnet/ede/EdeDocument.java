@@ -7,10 +7,11 @@ import java.util.Objects;
 import java.util.Set;
 
 /**
- * The content of an EDE file.
+ * The content of an EDE file: its header and its data points.
  *
- * @param header the first rows
- * @param points the data points in file order; a device and object appear once
+ * @param header the header
+ * @param points the data points, in the order of the file; each pair of device and object is there once. The record
+ *               keeps an unmodifiable copy.
  */
 public record EdeDocument(EdeHeader header, List<EdePoint> points) {
 
@@ -18,6 +19,13 @@ public record EdeDocument(EdeHeader header, List<EdePoint> points) {
     record Key(int deviceInstance, ObjectIdentifier object) {
     }
 
+    /**
+     * Checks the points, and copies the list.
+     *
+     * @throws NullPointerException     if {@code header}, {@code points} or a point is {@code null}
+     * @throws IllegalArgumentException if a pair of device and object is there twice, or if a point has a
+     *                                  notification class and the layout version is not 4
+     */
     public EdeDocument {
         Objects.requireNonNull(header, "header");
         points = List.copyOf(points);

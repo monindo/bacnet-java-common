@@ -4,21 +4,37 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetTextMessageClass, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetTextMessageClass}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface TextMessageClass {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<TextMessageClass> TYPE = Codecs.TEXT_MESSAGE_CLASS;
 
-    /** [0] numeric. */
+    /**
+     * The alternative {@code numeric}.
+     *
+     * @param value the value
+     */
     record OfNumeric(long value) implements TextMessageClass {
     }
 
-    /** [1] character. */
+    /**
+     * The alternative {@code character}.
+     *
+     * @param value the value
+     */
     record OfCharacter(BACnetValue.CharacterString value) implements TextMessageClass {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements TextMessageClass {
     }
 }

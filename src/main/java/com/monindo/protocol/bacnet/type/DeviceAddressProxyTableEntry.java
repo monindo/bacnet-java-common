@@ -5,17 +5,22 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetDeviceAddressProxyTableEntry.
+ * The BACnet datatype {@code BACnetDeviceAddressProxyTableEntry}, a SEQUENCE: one component for each field.
  *
- * @param address address
- * @param iAm i-am
- * @param lastIAmTime last-i-am-time
+ * @param address the {@code address} field
+ * @param iAm the {@code i-am} field
+ * @param lastIAmTime the {@code last-i-am-time} field
  */
 public record DeviceAddressProxyTableEntry(Address address, DeviceAddressProxyIAm iAm, DateTime lastIAmTime) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<DeviceAddressProxyTableEntry> TYPE = Codecs.DEVICE_ADDRESS_PROXY_TABLE_ENTRY;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public DeviceAddressProxyTableEntry {
         Objects.requireNonNull(address, "address");
         Objects.requireNonNull(iAm, "iAm");

@@ -1,12 +1,18 @@
 package com.monindo.protocol.bacnet;
 
 /**
- * A BACnet device, named by the instance number of its Device object (0..4194303).
+ * A BACnet device, by the instance number of its Device object. The instance is unique in a BACnet internetwork, so
+ * it names the device on all networks.
  *
- * @param instance device instance number
+ * @param instance the device instance, 0 to {@value ObjectIdentifier#MAX_INSTANCE}
  */
 public record DeviceIdentifier(int instance) {
 
+    /**
+     * Checks the instance.
+     *
+     * @throws IllegalArgumentException if {@code instance} is outside 0 to {@value ObjectIdentifier#MAX_INSTANCE}
+     */
     public DeviceIdentifier {
         if (instance < 0 || instance > ObjectIdentifier.MAX_INSTANCE) {
             throw new IllegalArgumentException(
@@ -14,12 +20,22 @@ public record DeviceIdentifier(int instance) {
         }
     }
 
-    /** Shorthand for {@code new DeviceIdentifier(instance)}. */
+    /**
+     * The device with this instance: the same as {@code new DeviceIdentifier(instance)}.
+     *
+     * @param instance the device instance, 0 to {@value ObjectIdentifier#MAX_INSTANCE}
+     * @return the device
+     * @throws IllegalArgumentException if {@code instance} is out of range
+     */
     public static DeviceIdentifier of(int instance) {
         return new DeviceIdentifier(instance);
     }
 
-    /** The identifier of this device's Device object. */
+    /**
+     * The identifier of the Device object of this device.
+     *
+     * @return the identifier, of type {@link ObjectType#DEVICE}
+     */
     public ObjectIdentifier objectIdentifier() {
         return new ObjectIdentifier(ObjectType.DEVICE, instance);
     }

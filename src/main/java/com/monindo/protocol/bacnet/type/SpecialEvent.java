@@ -6,17 +6,22 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * BACnetSpecialEvent.
+ * The BACnet datatype {@code BACnetSpecialEvent}, a SEQUENCE: one component for each field.
  *
- * @param period period
- * @param listOfTimeValues list-of-time-values
- * @param eventPriority event-priority
+ * @param period the {@code period} field
+ * @param listOfTimeValues the {@code list-of-time-values} field: a list
+ * @param eventPriority the {@code event-priority} field
  */
 public record SpecialEvent(SpecialEventPeriod period, List<TimeValue> listOfTimeValues, long eventPriority) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<SpecialEvent> TYPE = Codecs.SPECIAL_EVENT;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public SpecialEvent {
         Objects.requireNonNull(period, "period");
         listOfTimeValues = List.copyOf(listOfTimeValues);

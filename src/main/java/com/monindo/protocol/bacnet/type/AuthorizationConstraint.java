@@ -3,13 +3,13 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetAuthorizationConstraint.
+ * The BACnet datatype {@code BACnetAuthorizationConstraint}, a SEQUENCE: one component for each field.
  *
- * @param origin origin, a BACnetAuthorizationOrigin number
- * @param authentication authentication, a BACnetAuthorizationAuthentication number
+ * @param origin the {@code origin} field: a {@code BACnetAuthorizationOrigin} number
+ * @param authentication the {@code authentication} field: a {@code BACnetAuthorizationAuthentication} number
  */
 public record AuthorizationConstraint(long origin, long authentication) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthorizationConstraint> TYPE = Codecs.AUTHORIZATION_CONSTRAINT;
 }

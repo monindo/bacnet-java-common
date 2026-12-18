@@ -5,16 +5,21 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetChangeOfStatusFlagsParameter.
+ * The BACnet datatype {@code BACnetChangeOfStatusFlagsParameter}, a SEQUENCE: one component for each field.
  *
- * @param timeDelay time-delay
- * @param selectedFlags selected-flags
+ * @param timeDelay the {@code time-delay} field
+ * @param selectedFlags the {@code selected-flags} field
  */
 public record ChangeOfStatusFlagsParameter(long timeDelay, StatusFlags selectedFlags) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfStatusFlagsParameter> TYPE = Codecs.CHANGE_OF_STATUS_FLAGS_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ChangeOfStatusFlagsParameter {
         Objects.requireNonNull(selectedFlags, "selectedFlags");
     }

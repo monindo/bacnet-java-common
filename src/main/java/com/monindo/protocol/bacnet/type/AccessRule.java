@@ -6,19 +6,24 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAccessRule.
+ * The BACnet datatype {@code BACnetAccessRule}, a SEQUENCE: one component for each field.
  *
- * @param timeRangeSpecifier time-range-specifier, a BACnetAccessRuleTimeRangeSpecifier number
- * @param timeRange time-range
- * @param locationSpecifier location-specifier, a BACnetAccessRuleLocationSpecifier number
- * @param location location
- * @param enable enable
+ * @param timeRangeSpecifier the {@code time-range-specifier} field: a {@code BACnetAccessRuleTimeRangeSpecifier} number
+ * @param timeRange the {@code time-range} field; empty if absent
+ * @param locationSpecifier the {@code location-specifier} field: a {@code BACnetAccessRuleLocationSpecifier} number
+ * @param location the {@code location} field; empty if absent
+ * @param enable the {@code enable} field
  */
 public record AccessRule(long timeRangeSpecifier, Optional<DeviceObjectPropertyReference> timeRange, long locationSpecifier, Optional<DeviceObjectReference> location, boolean enable) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AccessRule> TYPE = Codecs.ACCESS_RULE;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AccessRule {
         Objects.requireNonNull(timeRange, "timeRange");
         Objects.requireNonNull(location, "location");

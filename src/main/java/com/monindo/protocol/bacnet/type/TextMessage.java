@@ -8,18 +8,23 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetTextMessage.
+ * The BACnet datatype {@code BACnetTextMessage}, a SEQUENCE: one component for each field.
  *
- * @param textMessageSourceDevice text-message-source-device
- * @param messageClass message-class
- * @param messagePriority message-priority, a BACnetMessagePriority number
- * @param message message
+ * @param textMessageSourceDevice the {@code text-message-source-device} field
+ * @param messageClass the {@code message-class} field; empty if absent
+ * @param messagePriority the {@code message-priority} field: a {@code BACnetMessagePriority} number
+ * @param message the {@code message} field
  */
 public record TextMessage(ObjectIdentifier textMessageSourceDevice, Optional<TextMessageClass> messageClass, long messagePriority, BACnetValue.CharacterString message) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<TextMessage> TYPE = Codecs.TEXT_MESSAGE;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public TextMessage {
         Objects.requireNonNull(textMessageSourceDevice, "textMessageSourceDevice");
         Objects.requireNonNull(messageClass, "messageClass");

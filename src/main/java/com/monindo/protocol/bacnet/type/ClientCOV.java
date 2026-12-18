@@ -4,21 +4,35 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetClientCOV, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetClientCOV}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface ClientCOV {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<ClientCOV> TYPE = Codecs.CLIENT_COV;
 
-    /** real-increment. */
+    /**
+     * The alternative {@code real-increment}.
+     *
+     * @param value the value
+     */
     record OfRealIncrement(float value) implements ClientCOV {
     }
 
-    /** default-increment. */
+    /**
+     * The alternative {@code default-increment}, which has no value.
+     */
     record OfDefaultIncrement() implements ClientCOV {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements ClientCOV {
     }
 }

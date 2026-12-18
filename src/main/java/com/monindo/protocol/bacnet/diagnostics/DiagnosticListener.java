@@ -1,15 +1,23 @@
 package com.monindo.protocol.bacnet.diagnostics;
 
 /**
- * Receives the client's diagnostic events, for example to bridge them to SLF4J, Micrometer or an audit trail in the
- * host application.
+ * Receives the diagnostic events of a client, a server or a node: for example, to send them to SLF4J, to metrics, or
+ * to an audit log of the application. Without a listener, the events go to the {@link System.Logger} named
+ * {@code com.monindo.protocol.bacnet}.
  *
- * <p>Events are delivered on the client's callback executor, never on the receive thread. A listener that throws is
- * isolated: the exception is counted ({@code StatisticsSnapshot#listenerFailures()}) and processing continues.
- * Events are rate-limited per kind; suppressed events are counted ({@code StatisticsSnapshot#eventsSuppressed()}).
+ * {@snippet class=JavadocSnippetsTest region=listener}
+ *
+ * <p>The events arrive on the callback executor, never on the receive thread. A listener that throws an exception
+ * does not stop the others: the statistics count the failure, and the events continue. Each kind of event has a
+ * rate limit; the statistics count the events that the limit drops.
  */
 @FunctionalInterface
 public interface DiagnosticListener {
 
+    /**
+     * Takes one event. Return quickly: a slow listener delays the next callbacks.
+     *
+     * @param event the event
+     */
     void onEvent(DiagnosticEvent event);
 }

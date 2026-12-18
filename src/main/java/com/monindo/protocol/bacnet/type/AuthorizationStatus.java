@@ -9,22 +9,27 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAuthorizationStatus.
+ * The BACnet datatype {@code BACnetAuthorizationStatus}, a SEQUENCE: one component for each field.
  *
- * @param posture posture, a BACnetAuthorizationPosture number
- * @param error error
- * @param errorSource error-source
- * @param errorDetails error-details
- * @param authenticationSuccess authentication-success
- * @param authenticationFailure authentication-failure
- * @param authorizationSuccess authorization-success
- * @param authorizationFailure authorization-failure
+ * @param posture the {@code posture} field: a {@code BACnetAuthorizationPosture} number
+ * @param error the {@code error} field; empty if absent
+ * @param errorSource the {@code error-source} field; empty if absent
+ * @param errorDetails the {@code error-details} field; empty if absent
+ * @param authenticationSuccess the {@code authentication-success} field: a list; empty if absent
+ * @param authenticationFailure the {@code authentication-failure} field: a list; empty if absent
+ * @param authorizationSuccess the {@code authorization-success} field: a list; empty if absent
+ * @param authorizationFailure the {@code authorization-failure} field: a list; empty if absent
  */
 public record AuthorizationStatus(long posture, Optional<BACnetError> error, Optional<ObjectPropertyReference> errorSource, Optional<BACnetValue.CharacterString> errorDetails, Optional<List<AuthenticationEvent>> authenticationSuccess, Optional<List<AuthenticationEvent>> authenticationFailure, Optional<List<AuthorizationEvent>> authorizationSuccess, Optional<List<AuthorizationEvent>> authorizationFailure) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthorizationStatus> TYPE = Codecs.AUTHORIZATION_STATUS;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public AuthorizationStatus {
         Objects.requireNonNull(error, "error");
         Objects.requireNonNull(errorSource, "errorSource");

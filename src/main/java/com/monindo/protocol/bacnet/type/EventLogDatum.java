@@ -4,25 +4,45 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetEventLogDatum, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetEventLogDatum}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface EventLogDatum {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<EventLogDatum> TYPE = Codecs.EVENT_LOG_DATUM;
 
-    /** [0] log-status. */
+    /**
+     * The alternative {@code log-status}.
+     *
+     * @param value the value
+     */
     record OfLogStatus(LogStatus value) implements EventLogDatum {
     }
 
-    /** [1] notification. */
+    /**
+     * The alternative {@code notification}.
+     *
+     * @param value the value
+     */
     record OfNotification(EventNotificationRequest value) implements EventLogDatum {
     }
 
-    /** [2] time-change. */
+    /**
+     * The alternative {@code time-change}.
+     *
+     * @param value the value
+     */
     record OfTimeChange(float value) implements EventLogDatum {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements EventLogDatum {
     }
 }

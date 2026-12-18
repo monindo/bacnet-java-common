@@ -9,13 +9,15 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * Reason carried by an Abort PDU: the transaction was terminated.
+ * The reason of an Abort PDU: a device ended the transaction. See {@link BACnetAbortException}.
  *
- * <p>Open enumeration: {@link #of(long)} accepts every value in 0..255;
- * values not listed below are kept as they are. Proprietary range: 64..255.
+ * <p>The enumeration is open. {@link #of(long)} accepts each value from 0 to 255,
+ * also a value without a constant here: a proprietary value, or a value of a later revision of
+ * the standard. The library keeps such a value as it is and never changes it to a known value.
+ * The proprietary range is 64 to 255.
  *
- * <p>Each constant names its registry provenance and confidence. Values marked
- * {@code needs verification} come from a single source and were not confirmed by a second one.
+ * <p>Two instances are equal when their numbers are equal: compare them with {@code equals}, not
+ * with {@code ==}. {@link #name()} gives the name that the standard uses, such as {@code other}.
  */
 public final class AbortReason extends OpenEnumeration {
 
@@ -26,31 +28,31 @@ public final class AbortReason extends OpenEnumeration {
     /** Last value of the proprietary range. */
     public static final long PROPRIETARY_MAX = 255L;
 
-    /** {@code other} (0). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The abort reason {@code other} (0). */
     public static final AbortReason OTHER = new AbortReason(0L, "other");
-    /** {@code buffer-overflow} (1). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The abort reason {@code buffer-overflow} (1). */
     public static final AbortReason BUFFER_OVERFLOW = new AbortReason(1L, "buffer-overflow");
-    /** {@code invalid-apdu-in-this-state} (2). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The abort reason {@code invalid-apdu-in-this-state} (2). */
     public static final AbortReason INVALID_APDU_IN_THIS_STATE = new AbortReason(2L, "invalid-apdu-in-this-state");
-    /** {@code preempted-by-higher-priority-task} (3). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The abort reason {@code preempted-by-higher-priority-task} (3). */
     public static final AbortReason PREEMPTED_BY_HIGHER_PRIORITY_TASK = new AbortReason(3L, "preempted-by-higher-priority-task");
-    /** {@code segmentation-not-supported} (4). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The abort reason {@code segmentation-not-supported} (4). */
     public static final AbortReason SEGMENTATION_NOT_SUPPORTED = new AbortReason(4L, "segmentation-not-supported");
-    /** {@code security-error} (5). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The abort reason {@code security-error} (5). */
     public static final AbortReason SECURITY_ERROR = new AbortReason(5L, "security-error");
-    /** {@code insufficient-security} (6). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The abort reason {@code insufficient-security} (6). */
     public static final AbortReason INSUFFICIENT_SECURITY = new AbortReason(6L, "insufficient-security");
-    /** {@code window-size-out-of-range} (7). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The abort reason {@code window-size-out-of-range} (7). */
     public static final AbortReason WINDOW_SIZE_OUT_OF_RANGE = new AbortReason(7L, "window-size-out-of-range");
-    /** {@code application-exceeded-reply-time} (8). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The abort reason {@code application-exceeded-reply-time} (8). */
     public static final AbortReason APPLICATION_EXCEEDED_REPLY_TIME = new AbortReason(8L, "application-exceeded-reply-time");
-    /** {@code out-of-resources} (9). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The abort reason {@code out-of-resources} (9). */
     public static final AbortReason OUT_OF_RESOURCES = new AbortReason(9L, "out-of-resources");
-    /** {@code tsm-timeout} (10). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The abort reason {@code tsm-timeout} (10). */
     public static final AbortReason TSM_TIMEOUT = new AbortReason(10L, "tsm-timeout");
-    /** {@code apdu-too-long} (11). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The abort reason {@code apdu-too-long} (11). */
     public static final AbortReason APDU_TOO_LONG = new AbortReason(11L, "apdu-too-long");
-    /** {@code vendor-proprietary-value} (255). Source ref.plc4x, confidence n/a, cross-check absent-in-tshark. */
+    /** The abort reason {@code vendor-proprietary-value} (255). */
     public static final AbortReason VENDOR_PROPRIETARY_VALUE = new AbortReason(255L, "vendor-proprietary-value");
 
     private static final List<AbortReason> KNOWN = List.of(
@@ -83,9 +85,12 @@ public final class AbortReason extends OpenEnumeration {
     }
 
     /**
-     * The constant for {@code value}, or a new instance for a value the registry does not list.
+     * The abort reason of this number: its constant, or a new instance for a number
+     * without a constant.
      *
-     * @throws IllegalArgumentException if {@code value} is outside 0..{@link #MAX_VALUE}
+     * @param value the number, 0 to {@value #MAX_VALUE}
+     * @return the abort reason
+     * @throws IllegalArgumentException if {@code value} is outside 0 to {@value #MAX_VALUE}
      */
     public static AbortReason of(long value) {
         checkRange(value, MAX_VALUE, "AbortReason");
@@ -93,12 +98,21 @@ public final class AbortReason extends OpenEnumeration {
         return known != null ? known : new AbortReason(value, null);
     }
 
-    /** The constant registered under {@code name} (for example {@code other}). */
+    /**
+     * The constant of this name, as the standard writes it: for example {@code other}.
+     *
+     * @param name the name, in lower case with hyphens
+     * @return the constant, or empty if no constant has this name
+     */
     public static Optional<AbortReason> byName(String name) {
         return Optional.ofNullable(BY_NAME.get(name));
     }
 
-    /** Every value listed in the registry, in ascending order. */
+    /**
+     * Every abort reason that has a constant, in ascending order of number.
+     *
+     * @return an unmodifiable list
+     */
     public static List<AbortReason> known() {
         return KNOWN;
     }

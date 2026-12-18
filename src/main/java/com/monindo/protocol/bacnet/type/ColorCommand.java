@@ -6,20 +6,25 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetColorCommand.
+ * The BACnet datatype {@code BACnetColorCommand}, a SEQUENCE: one component for each field.
  *
- * @param operation operation, a BACnetColorOperation number
- * @param targetColor target-color
- * @param targetColorTemperature target-color-temperature
- * @param fadeTime fade-time
- * @param rampRate ramp-rate
- * @param stepIncrement step-increment
+ * @param operation the {@code operation} field: a {@code BACnetColorOperation} number
+ * @param targetColor the {@code target-color} field; empty if absent
+ * @param targetColorTemperature the {@code target-color-temperature} field; empty if absent
+ * @param fadeTime the {@code fade-time} field; empty if absent
+ * @param rampRate the {@code ramp-rate} field; empty if absent
+ * @param stepIncrement the {@code step-increment} field; empty if absent
  */
 public record ColorCommand(long operation, Optional<XYColor> targetColor, Optional<Long> targetColorTemperature, Optional<Long> fadeTime, Optional<Long> rampRate, Optional<Long> stepIncrement) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ColorCommand> TYPE = Codecs.COLOR_COMMAND;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ColorCommand {
         Objects.requireNonNull(targetColor, "targetColor");
         Objects.requireNonNull(targetColorTemperature, "targetColorTemperature");

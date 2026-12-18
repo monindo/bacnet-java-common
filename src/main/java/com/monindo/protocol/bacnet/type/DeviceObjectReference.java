@@ -7,16 +7,21 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetDeviceObjectReference.
+ * The BACnet datatype {@code BACnetDeviceObjectReference}, a SEQUENCE: one component for each field.
  *
- * @param deviceIdentifier device-identifier
- * @param objectIdentifier object-identifier
+ * @param deviceIdentifier the {@code device-identifier} field; empty if absent
+ * @param objectIdentifier the {@code object-identifier} field
  */
 public record DeviceObjectReference(Optional<ObjectIdentifier> deviceIdentifier, ObjectIdentifier objectIdentifier) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<DeviceObjectReference> TYPE = Codecs.DEVICE_OBJECT_REFERENCE;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public DeviceObjectReference {
         Objects.requireNonNull(deviceIdentifier, "deviceIdentifier");
         Objects.requireNonNull(objectIdentifier, "objectIdentifier");

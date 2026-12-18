@@ -47,8 +47,28 @@ class DocsConsistencyTest {
     }
 
     @Test
+    void changelogIsCurrent() throws IOException {
+        DocChecks.changelogIsCurrent();
+    }
+
+    @Test
     void securityStatusesAgreeAcrossDocuments() throws IOException {
         DocChecks.securityStatusesAgreeAcrossDocuments();
+    }
+
+    @Test
+    void javadocSnippetsAreTested() throws IOException {
+        DocChecks.javadocSnippetsAreTested();
+    }
+
+    @Test
+    void javadocCoversTheExportedPackages() throws IOException {
+        DocChecks.javadocCoversTheExportedPackages();
+    }
+
+    @Test
+    void javadocStaysPublic() throws IOException {
+        DocChecks.javadocStaysPublic();
     }
 
     @Test

@@ -28,6 +28,7 @@ BACnetNode node = BACnetNode.builder()
         .device(1234, "gateway")
         .vendor(vendorId, "My company")
         .bbmd(bbmd)
+        .anomalyReports(true)
         .build();
 ```
 

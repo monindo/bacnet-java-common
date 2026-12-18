@@ -5,15 +5,20 @@ package com.monindo.protocol.bacnet.type;
 import java.util.List;
 
 /**
- * BACnetLiftCarCallList.
+ * The BACnet datatype {@code BACnetLiftCarCallList}, a SEQUENCE: one component for each field.
  *
- * @param floorNumbers floor-numbers
+ * @param floorNumbers the {@code floor-numbers} field: a list
  */
 public record LiftCarCallList(List<Long> floorNumbers) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<LiftCarCallList> TYPE = Codecs.LIFT_CAR_CALL_LIST;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public LiftCarCallList {
         floorNumbers = List.copyOf(floorNumbers);
     }

@@ -4,29 +4,53 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetFaultNormalValue, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetFaultNormalValue}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface FaultNormalValue {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<FaultNormalValue> TYPE = Codecs.FAULT_NORMAL_VALUE;
 
-    /** real. */
+    /**
+     * The alternative {@code real}.
+     *
+     * @param value the value
+     */
     record OfReal(float value) implements FaultNormalValue {
     }
 
-    /** unsigned. */
+    /**
+     * The alternative {@code unsigned}.
+     *
+     * @param value the value
+     */
     record OfUnsigned(long value) implements FaultNormalValue {
     }
 
-    /** double. */
+    /**
+     * The alternative {@code double}.
+     *
+     * @param value the value
+     */
     record OfDouble(double value) implements FaultNormalValue {
     }
 
-    /** integer. */
+    /**
+     * The alternative {@code integer}.
+     *
+     * @param value the value
+     */
     record OfInteger(long value) implements FaultNormalValue {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements FaultNormalValue {
     }
 }

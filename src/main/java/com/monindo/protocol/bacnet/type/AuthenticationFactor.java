@@ -6,17 +6,22 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.Objects;
 
 /**
- * BACnetAuthenticationFactor.
+ * The BACnet datatype {@code BACnetAuthenticationFactor}, a SEQUENCE: one component for each field.
  *
- * @param formatType format-type, a BACnetAuthenticationFactorType number
- * @param formatClass format-class
- * @param value value
+ * @param formatType the {@code format-type} field: a {@code BACnetAuthenticationFactorType} number
+ * @param formatClass the {@code format-class} field
+ * @param value the {@code value} field
  */
 public record AuthenticationFactor(long formatType, long formatClass, BACnetValue.OctetString value) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthenticationFactor> TYPE = Codecs.AUTHENTICATION_FACTOR;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AuthenticationFactor {
         Objects.requireNonNull(value, "value");
     }

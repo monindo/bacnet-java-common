@@ -3,15 +3,15 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetStatusFlags, a BIT STRING with named bits.
+ * The BACnet datatype {@code BACnetStatusFlags}, a BIT STRING with named bits: one component for each bit.
  *
- * @param inAlarm the bit of that name
- * @param fault the bit of that name
- * @param overridden the bit of that name
- * @param outOfService the bit of that name
+ * @param inAlarm bit 0, {@code in-alarm}
+ * @param fault bit 1, {@code fault}
+ * @param overridden bit 2, {@code overridden}
+ * @param outOfService bit 3, {@code out-of-service}
  */
 public record StatusFlags(boolean inAlarm, boolean fault, boolean overridden, boolean outOfService) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<StatusFlags> TYPE = Codecs.STATUS_FLAGS;
 }

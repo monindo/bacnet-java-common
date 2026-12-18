@@ -7,17 +7,22 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * BACnetChangeOfReliabilityNotification.
+ * The BACnet datatype {@code BACnetChangeOfReliabilityNotification}, a SEQUENCE: one component for each field.
  *
- * @param reliability reliability, a BACnetReliability number
- * @param statusFlags status-flags
- * @param propertyValues property-values
+ * @param reliability the {@code reliability} field: a {@code BACnetReliability} number
+ * @param statusFlags the {@code status-flags} field
+ * @param propertyValues the {@code property-values} field: a list
  */
 public record ChangeOfReliabilityNotification(long reliability, StatusFlags statusFlags, List<PropertyValue> propertyValues) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfReliabilityNotification> TYPE = Codecs.CHANGE_OF_RELIABILITY_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public ChangeOfReliabilityNotification {
         Objects.requireNonNull(statusFlags, "statusFlags");
         propertyValues = List.copyOf(propertyValues);

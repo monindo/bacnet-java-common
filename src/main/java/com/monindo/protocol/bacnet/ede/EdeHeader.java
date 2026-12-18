@@ -3,13 +3,13 @@ package com.monindo.protocol.bacnet.ede;
 import java.util.Objects;
 
 /**
- * The first rows of an EDE file.
+ * The header of an EDE file: its first rows.
  *
- * @param projectName      name of the project, may be empty
- * @param referenceVersion version of the point list, may be empty
- * @param lastChanged      time of the last change, free text, may be empty
- * @param author           author of the last change, may be empty
- * @param layoutVersion    column layout: 2, 3 or 4; only layout 4 has the notification class
+ * @param projectName      the name of the project; can be empty
+ * @param referenceVersion the version of the point list; can be empty
+ * @param lastChanged      the time of the last change, as free text; can be empty
+ * @param author           the author of the last change; can be empty
+ * @param layoutVersion    the layout of the columns: 2, 3 or 4. Only layout 4 has the notification class.
  */
 public record EdeHeader(String projectName, String referenceVersion, String lastChanged, String author,
                         int layoutVersion) {
@@ -17,6 +17,12 @@ public record EdeHeader(String projectName, String referenceVersion, String last
     /** The first layout version that has a column for the notification class. */
     static final int NOTIFICATION_CLASS_LAYOUT = 4;
 
+    /**
+     * Checks the components.
+     *
+     * @throws NullPointerException     if a text is {@code null}
+     * @throws IllegalArgumentException if {@code layoutVersion} is not 2, 3 or 4
+     */
     public EdeHeader {
         Objects.requireNonNull(projectName, "projectName");
         Objects.requireNonNull(referenceVersion, "referenceVersion");

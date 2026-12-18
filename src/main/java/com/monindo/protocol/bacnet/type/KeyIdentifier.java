@@ -3,13 +3,13 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetKeyIdentifier.
+ * The BACnet datatype {@code BACnetKeyIdentifier}, a SEQUENCE: one component for each field.
  *
- * @param algorithm algorithm
- * @param keyId key-id
+ * @param algorithm the {@code algorithm} field
+ * @param keyId the {@code key-id} field
  */
 public record KeyIdentifier(long algorithm, long keyId) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<KeyIdentifier> TYPE = Codecs.KEY_IDENTIFIER;
 }

@@ -7,16 +7,21 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * BACnetCOVSubscriptionSpecification.
+ * The BACnet datatype {@code BACnetCOVSubscriptionSpecification}, a SEQUENCE: one component for each field.
  *
- * @param monitoredObjectIdentifier monitored-object-identifier
- * @param listOfCovReferences list-of-cov-references
+ * @param monitoredObjectIdentifier the {@code monitored-object-identifier} field
+ * @param listOfCovReferences the {@code list-of-cov-references} field: a list
  */
 public record COVSubscriptionSpecification(ObjectIdentifier monitoredObjectIdentifier, List<COVReference> listOfCovReferences) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<COVSubscriptionSpecification> TYPE = Codecs.COV_SUBSCRIPTION_SPECIFICATION;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public COVSubscriptionSpecification {
         Objects.requireNonNull(monitoredObjectIdentifier, "monitoredObjectIdentifier");
         listOfCovReferences = List.copyOf(listOfCovReferences);

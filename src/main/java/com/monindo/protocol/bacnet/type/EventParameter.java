@@ -4,89 +4,171 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetEventParameter, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetEventParameter}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface EventParameter {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<EventParameter> TYPE = Codecs.EVENT_PARAMETER;
 
-    /** [0] change-of-bitstring. */
+    /**
+     * The alternative {@code change-of-bitstring}.
+     *
+     * @param value the value
+     */
     record OfChangeOfBitstring(ChangeOfBitstringParameter value) implements EventParameter {
     }
 
-    /** [1] change-of-state. */
+    /**
+     * The alternative {@code change-of-state}.
+     *
+     * @param value the value
+     */
     record OfChangeOfState(ChangeOfStateParameter value) implements EventParameter {
     }
 
-    /** [2] change-of-value. */
+    /**
+     * The alternative {@code change-of-value}.
+     *
+     * @param value the value
+     */
     record OfChangeOfValue(ChangeOfValueParameter value) implements EventParameter {
     }
 
-    /** [3] command-failure. */
+    /**
+     * The alternative {@code command-failure}.
+     *
+     * @param value the value
+     */
     record OfCommandFailure(CommandFailureParameter value) implements EventParameter {
     }
 
-    /** [4] floating-limit. */
+    /**
+     * The alternative {@code floating-limit}.
+     *
+     * @param value the value
+     */
     record OfFloatingLimit(FloatingLimitParameter value) implements EventParameter {
     }
 
-    /** [5] out-of-range. */
+    /**
+     * The alternative {@code out-of-range}.
+     *
+     * @param value the value
+     */
     record OfOutOfRange(OutOfRangeParameter value) implements EventParameter {
     }
 
-    /** [8] change-of-life-safety. */
+    /**
+     * The alternative {@code change-of-life-safety}.
+     *
+     * @param value the value
+     */
     record OfChangeOfLifeSafety(ChangeOfLifeSafetyParameter value) implements EventParameter {
     }
 
-    /** [9] extended. */
+    /**
+     * The alternative {@code extended}.
+     *
+     * @param value the value
+     */
     record OfExtended(ExtendedEventParameter value) implements EventParameter {
     }
 
-    /** [10] buffer-ready. */
+    /**
+     * The alternative {@code buffer-ready}.
+     *
+     * @param value the value
+     */
     record OfBufferReady(BufferReadyParameter value) implements EventParameter {
     }
 
-    /** [11] unsigned-range. */
+    /**
+     * The alternative {@code unsigned-range}.
+     *
+     * @param value the value
+     */
     record OfUnsignedRange(UnsignedRangeParameter value) implements EventParameter {
     }
 
-    /** [13] access-event. */
+    /**
+     * The alternative {@code access-event}.
+     *
+     * @param value the value
+     */
     record OfAccessEvent(AccessEventParameter value) implements EventParameter {
     }
 
-    /** [14] double-out-of-range. */
+    /**
+     * The alternative {@code double-out-of-range}.
+     *
+     * @param value the value
+     */
     record OfDoubleOutOfRange(DoubleOutOfRangeParameter value) implements EventParameter {
     }
 
-    /** [15] signed-out-of-range. */
+    /**
+     * The alternative {@code signed-out-of-range}.
+     *
+     * @param value the value
+     */
     record OfSignedOutOfRange(SignedOutOfRangeParameter value) implements EventParameter {
     }
 
-    /** [16] unsigned-out-of-range. */
+    /**
+     * The alternative {@code unsigned-out-of-range}.
+     *
+     * @param value the value
+     */
     record OfUnsignedOutOfRange(UnsignedOutOfRangeParameter value) implements EventParameter {
     }
 
-    /** [17] change-of-characterstring. */
+    /**
+     * The alternative {@code change-of-characterstring}.
+     *
+     * @param value the value
+     */
     record OfChangeOfCharacterstring(ChangeOfCharacterStringParameter value) implements EventParameter {
     }
 
-    /** [18] change-of-status-flags. */
+    /**
+     * The alternative {@code change-of-status-flags}.
+     *
+     * @param value the value
+     */
     record OfChangeOfStatusFlags(ChangeOfStatusFlagsParameter value) implements EventParameter {
     }
 
-    /** [20] none. */
+    /**
+     * The alternative {@code none}, which has no value.
+     */
     record OfNone() implements EventParameter {
     }
 
-    /** [21] change-of-discrete-value. */
+    /**
+     * The alternative {@code change-of-discrete-value}.
+     *
+     * @param value the value
+     */
     record OfChangeOfDiscreteValue(ChangeOfDiscreteValueParameter value) implements EventParameter {
     }
 
-    /** [22] change-of-timer. */
+    /**
+     * The alternative {@code change-of-timer}.
+     *
+     * @param value the value
+     */
     record OfChangeOfTimer(ChangeOfTimerParameter value) implements EventParameter {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements EventParameter {
     }
 }

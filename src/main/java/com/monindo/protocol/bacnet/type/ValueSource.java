@@ -4,25 +4,43 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetValueSource, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetValueSource}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface ValueSource {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<ValueSource> TYPE = Codecs.VALUE_SOURCE;
 
-    /** [0] none. */
+    /**
+     * The alternative {@code none}, which has no value.
+     */
     record OfNone() implements ValueSource {
     }
 
-    /** [1] object. */
+    /**
+     * The alternative {@code object}.
+     *
+     * @param value the value
+     */
     record OfObject(DeviceObjectReference value) implements ValueSource {
     }
 
-    /** [2] address. */
+    /**
+     * The alternative {@code address}.
+     *
+     * @param value the value
+     */
     record OfAddress(Address value) implements ValueSource {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements ValueSource {
     }
 }

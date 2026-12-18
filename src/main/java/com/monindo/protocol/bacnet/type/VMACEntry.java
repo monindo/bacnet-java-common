@@ -6,16 +6,21 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.Objects;
 
 /**
- * BACnetVMACEntry.
+ * The BACnet datatype {@code BACnetVMACEntry}, a SEQUENCE: one component for each field.
  *
- * @param virtualMacAddress virtual-mac-address
- * @param nativeMacAddress native-mac-address
+ * @param virtualMacAddress the {@code virtual-mac-address} field
+ * @param nativeMacAddress the {@code native-mac-address} field
  */
 public record VMACEntry(BACnetValue.OctetString virtualMacAddress, BACnetValue.OctetString nativeMacAddress) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<VMACEntry> TYPE = Codecs.VMAC_ENTRY;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public VMACEntry {
         Objects.requireNonNull(virtualMacAddress, "virtualMacAddress");
         Objects.requireNonNull(nativeMacAddress, "nativeMacAddress");

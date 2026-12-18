@@ -7,17 +7,22 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAuthorizationServer.
+ * The BACnet datatype {@code BACnetAuthorizationServer}, a SEQUENCE: one component for each field.
  *
- * @param authServer auth-server
- * @param signingKey1 signing-key-1
- * @param signingKey2 signing-key-2
+ * @param authServer the {@code auth-server} field
+ * @param signingKey1 the {@code signing-key-1} field; empty if absent
+ * @param signingKey2 the {@code signing-key-2} field; empty if absent
  */
 public record AuthorizationServer(long authServer, Optional<BACnetValue.OctetString> signingKey1, Optional<BACnetValue.OctetString> signingKey2) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthorizationServer> TYPE = Codecs.AUTHORIZATION_SERVER;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AuthorizationServer {
         Objects.requireNonNull(signingKey1, "signingKey1");
         Objects.requireNonNull(signingKey2, "signingKey2");

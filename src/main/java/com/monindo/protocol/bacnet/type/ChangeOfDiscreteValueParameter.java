@@ -3,12 +3,12 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetChangeOfDiscreteValueParameter.
+ * The BACnet datatype {@code BACnetChangeOfDiscreteValueParameter}, a SEQUENCE: one component for each field.
  *
- * @param timeDelay time-delay
+ * @param timeDelay the {@code time-delay} field
  */
 public record ChangeOfDiscreteValueParameter(long timeDelay) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfDiscreteValueParameter> TYPE = Codecs.CHANGE_OF_DISCRETE_VALUE_PARAMETER;
 }

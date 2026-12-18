@@ -5,18 +5,23 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetFloatingLimitNotification.
+ * The BACnet datatype {@code BACnetFloatingLimitNotification}, a SEQUENCE: one component for each field.
  *
- * @param referenceValue reference-value
- * @param statusFlags status-flags
- * @param setpointValue setpoint-value
- * @param errorLimit error-limit
+ * @param referenceValue the {@code reference-value} field
+ * @param statusFlags the {@code status-flags} field
+ * @param setpointValue the {@code setpoint-value} field
+ * @param errorLimit the {@code error-limit} field
  */
 public record FloatingLimitNotification(float referenceValue, StatusFlags statusFlags, float setpointValue, float errorLimit) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<FloatingLimitNotification> TYPE = Codecs.FLOATING_LIMIT_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public FloatingLimitNotification {
         Objects.requireNonNull(statusFlags, "statusFlags");
     }

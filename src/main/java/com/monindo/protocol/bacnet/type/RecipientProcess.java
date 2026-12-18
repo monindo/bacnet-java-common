@@ -5,16 +5,21 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetRecipientProcess.
+ * The BACnet datatype {@code BACnetRecipientProcess}, a SEQUENCE: one component for each field.
  *
- * @param recipient recipient
- * @param processIdentifier process-identifier
+ * @param recipient the {@code recipient} field
+ * @param processIdentifier the {@code process-identifier} field
  */
 public record RecipientProcess(Recipient recipient, long processIdentifier) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<RecipientProcess> TYPE = Codecs.RECIPIENT_PROCESS;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public RecipientProcess {
         Objects.requireNonNull(recipient, "recipient");
     }

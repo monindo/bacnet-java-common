@@ -121,7 +121,7 @@ final class NetworkLayer {
         return new NetworkNumber(number, flag == 1);
     }
 
-    private static List<Integer> decodeNetworks(ByteReader r) throws DecodeException {
+    static List<Integer> decodeNetworks(ByteReader r) throws DecodeException {
         if (r.remaining() == 0 || r.remaining() % 2 != 0) {
             throw new DecodeException("I-Am-Router-To-Network of " + r.remaining() + " octets");
         }

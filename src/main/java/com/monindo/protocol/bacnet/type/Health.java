@@ -9,18 +9,23 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetHealth.
+ * The BACnet datatype {@code BACnetHealth}, a SEQUENCE: one component for each field.
  *
- * @param timestamp timestamp
- * @param result result
- * @param property property
- * @param details details
+ * @param timestamp the {@code timestamp} field
+ * @param result the {@code result} field
+ * @param property the {@code property} field; empty if absent
+ * @param details the {@code details} field; empty if absent
  */
 public record Health(DateTime timestamp, BACnetError result, Optional<PropertyIdentifier> property, Optional<BACnetValue.CharacterString> details) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<Health> TYPE = Codecs.HEALTH;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public Health {
         Objects.requireNonNull(timestamp, "timestamp");
         Objects.requireNonNull(result, "result");

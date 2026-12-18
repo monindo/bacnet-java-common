@@ -3,13 +3,13 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetPortPermission.
+ * The BACnet datatype {@code BACnetPortPermission}, a SEQUENCE: one component for each field.
  *
- * @param portId port-id
- * @param enabled enabled
+ * @param portId the {@code port-id} field
+ * @param enabled the {@code enabled} field
  */
 public record PortPermission(long portId, boolean enabled) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<PortPermission> TYPE = Codecs.PORT_PERMISSION;
 }

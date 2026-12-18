@@ -29,6 +29,16 @@ public record Npdu(boolean expectingReply, int priority, int destinationNet, byt
     public static final int I_AM_ROUTER_TO_NETWORK = 0x01;
     /** Network message type: Reject-Message-To-Network. */
     public static final int REJECT_MESSAGE_TO_NETWORK = 0x03;
+    /** Router-Busy-To-Network: the listed networks are busy behind the sender. */
+    public static final int ROUTER_BUSY_TO_NETWORK = 0x04;
+    /** Router-Available-To-Network: the listed networks are available again behind the sender. */
+    public static final int ROUTER_AVAILABLE_TO_NETWORK = 0x05;
+    /** Initialize-Routing-Table: with zero ports, a query of the receiver's table. */
+    public static final int INITIALIZE_ROUTING_TABLE = 0x06;
+    /** Initialize-Routing-Table-Ack. */
+    public static final int INITIALIZE_ROUTING_TABLE_ACK = 0x07;
+    /** First message type that no revision defines below the proprietary range (0x80). */
+    public static final int FIRST_RESERVED_MESSAGE_TYPE = 0x14;
     /** Network message type: What-Is-Network-Number. */
     public static final int WHAT_IS_NETWORK_NUMBER = 0x12;
     /** Network message type: Network-Number-Is. */

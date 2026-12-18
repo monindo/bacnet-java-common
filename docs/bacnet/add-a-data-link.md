@@ -12,9 +12,11 @@ try (InMemoryNetwork network = new InMemoryNetwork()) {
     BACnetNode plant = BACnetNode.builder()
             .dataLink(network.link(new byte[] {1}))
             .device(2000, "plant").vendor(999, "example")
+            .anomalyReports(true)
             .build();
     BACnetNode operator = BACnetNode.builder()
             .dataLink(network.link(new byte[] {2}))
+            .anomalyReports(true)
             .build();
 
     BACnetServer server = BACnetServer.builder().node(plant).build();

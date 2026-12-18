@@ -7,17 +7,22 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetCOVReference.
+ * The BACnet datatype {@code BACnetCOVReference}, a SEQUENCE: one component for each field.
  *
- * @param monitoredProperty monitored-property
- * @param covIncrement cov-increment
- * @param timestamped timestamped
+ * @param monitoredProperty the {@code monitored-property} field
+ * @param covIncrement the {@code cov-increment} field; empty if absent
+ * @param timestamped the {@code timestamped} field
  */
 public record COVReference(PropertyReference monitoredProperty, Optional<Float> covIncrement, boolean timestamped) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<COVReference> TYPE = Codecs.COV_REFERENCE;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public COVReference {
         Objects.requireNonNull(monitoredProperty, "monitoredProperty");
         Objects.requireNonNull(covIncrement, "covIncrement");

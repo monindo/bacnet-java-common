@@ -1,19 +1,27 @@
 package com.monindo.protocol.bacnet;
 
-/** Segmentation capability a device announces in its I-Am (BACnetSegmentation). */
+/**
+ * Whether a device can send and receive segmented messages: the enumeration {@code BACnetSegmentation}. A device
+ * gives it in its I-Am. A message that is longer than the maximum APDU length of the peer needs segmentation.
+ */
 public enum Segmentation {
-    /** Transmits and receives segmented messages (0). */
+    /** The device sends and receives segmented messages (0). */
     BOTH,
-    /** Transmits segmented messages only (1). */
+    /** The device sends segmented messages, but does not receive them (1). */
     TRANSMIT,
-    /** Receives segmented messages only (2). */
+    /** The device receives segmented messages, but does not send them (2). */
     RECEIVE,
-    /** Neither (3). */
+    /** The device does not send or receive segmented messages (3). */
     NONE,
-    /** A value outside 0..3. */
+    /** A value outside 0 to 3: the library does not know it, and does not use segmentation with the device. */
     UNKNOWN;
 
-    /** Maps the wire value; values outside 0..3 give {@link #UNKNOWN}. */
+    /**
+     * The segmentation of a number.
+     *
+     * @param value the number on the wire
+     * @return the segmentation; {@link #UNKNOWN} for a number outside 0 to 3
+     */
     public static Segmentation fromValue(long value) {
         return switch ((int) Math.min(value, 4)) {
             case 0 -> BOTH;
@@ -24,12 +32,20 @@ public enum Segmentation {
         };
     }
 
-    /** {@code true} when the device can send a segmented response. */
+    /**
+     * Whether the device can send a segmented answer.
+     *
+     * @return {@code true} for {@link #BOTH} and {@link #TRANSMIT}
+     */
     public boolean canTransmit() {
         return this == BOTH || this == TRANSMIT;
     }
 
-    /** {@code true} when the device can receive a segmented request. */
+    /**
+     * Whether the device can receive a segmented request.
+     *
+     * @return {@code true} for {@link #BOTH} and {@link #RECEIVE}
+     */
     public boolean canReceive() {
         return this == BOTH || this == RECEIVE;
     }

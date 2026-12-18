@@ -6,20 +6,25 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetChangeOfTimerNotification.
+ * The BACnet datatype {@code BACnetChangeOfTimerNotification}, a SEQUENCE: one component for each field.
  *
- * @param newState new-state, a BACnetTimerState number
- * @param statusFlags status-flags
- * @param updateTime update-time
- * @param lastStateChange last-state-change, a BACnetTimerTransition number
- * @param initialTimeout initial-timeout
- * @param expirationTime expiration-time
+ * @param newState the {@code new-state} field: a {@code BACnetTimerState} number
+ * @param statusFlags the {@code status-flags} field
+ * @param updateTime the {@code update-time} field
+ * @param lastStateChange the {@code last-state-change} field: a {@code BACnetTimerTransition} number; empty if absent
+ * @param initialTimeout the {@code initial-timeout} field; empty if absent
+ * @param expirationTime the {@code expiration-time} field; empty if absent
  */
 public record ChangeOfTimerNotification(long newState, StatusFlags statusFlags, DateTime updateTime, Optional<Long> lastStateChange, Optional<Long> initialTimeout, Optional<DateTime> expirationTime) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfTimerNotification> TYPE = Codecs.CHANGE_OF_TIMER_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ChangeOfTimerNotification {
         Objects.requireNonNull(statusFlags, "statusFlags");
         Objects.requireNonNull(updateTime, "updateTime");

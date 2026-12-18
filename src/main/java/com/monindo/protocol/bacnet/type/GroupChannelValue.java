@@ -6,17 +6,22 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetGroupChannelValue.
+ * The BACnet datatype {@code BACnetGroupChannelValue}, a SEQUENCE: one component for each field.
  *
- * @param channel channel
- * @param value value
- * @param overridingPriority overriding-priority
+ * @param channel the {@code channel} field
+ * @param value the {@code value} field
+ * @param overridingPriority the {@code overriding-priority} field; empty if absent
  */
 public record GroupChannelValue(long channel, ChannelValue value, Optional<Long> overridingPriority) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<GroupChannelValue> TYPE = Codecs.GROUP_CHANNEL_VALUE;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public GroupChannelValue {
         Objects.requireNonNull(value, "value");
         Objects.requireNonNull(overridingPriority, "overridingPriority");

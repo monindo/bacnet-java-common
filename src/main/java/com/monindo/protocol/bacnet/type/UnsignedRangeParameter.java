@@ -3,14 +3,14 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetUnsignedRangeParameter.
+ * The BACnet datatype {@code BACnetUnsignedRangeParameter}, a SEQUENCE: one component for each field.
  *
- * @param timeDelay time-delay
- * @param lowLimit low-limit
- * @param highLimit high-limit
+ * @param timeDelay the {@code time-delay} field
+ * @param lowLimit the {@code low-limit} field
+ * @param highLimit the {@code high-limit} field
  */
 public record UnsignedRangeParameter(long timeDelay, long lowLimit, long highLimit) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<UnsignedRangeParameter> TYPE = Codecs.UNSIGNED_RANGE_PARAMETER;
 }

@@ -3,18 +3,18 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetDaysOfWeek, a BIT STRING with named bits.
+ * The BACnet datatype {@code BACnetDaysOfWeek}, a BIT STRING with named bits: one component for each bit.
  *
- * @param monday the bit of that name
- * @param tuesday the bit of that name
- * @param wednesday the bit of that name
- * @param thursday the bit of that name
- * @param friday the bit of that name
- * @param saturday the bit of that name
- * @param sunday the bit of that name
+ * @param monday bit 0, {@code monday}
+ * @param tuesday bit 1, {@code tuesday}
+ * @param wednesday bit 2, {@code wednesday}
+ * @param thursday bit 3, {@code thursday}
+ * @param friday bit 4, {@code friday}
+ * @param saturday bit 5, {@code saturday}
+ * @param sunday bit 6, {@code sunday}
  */
 public record DaysOfWeek(boolean monday, boolean tuesday, boolean wednesday, boolean thursday, boolean friday, boolean saturday, boolean sunday) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<DaysOfWeek> TYPE = Codecs.DAYS_OF_WEEK;
 }

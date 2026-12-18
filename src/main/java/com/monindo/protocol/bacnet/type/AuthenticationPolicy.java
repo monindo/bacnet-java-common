@@ -5,17 +5,22 @@ package com.monindo.protocol.bacnet.type;
 import java.util.List;
 
 /**
- * BACnetAuthenticationPolicy.
+ * The BACnet datatype {@code BACnetAuthenticationPolicy}, a SEQUENCE: one component for each field.
  *
- * @param policy policy
- * @param orderEnforced order-enforced
- * @param timeout timeout
+ * @param policy the {@code policy} field: a list
+ * @param orderEnforced the {@code order-enforced} field
+ * @param timeout the {@code timeout} field
  */
 public record AuthenticationPolicy(List<AuthenticationPolicyEntry> policy, boolean orderEnforced, long timeout) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthenticationPolicy> TYPE = Codecs.AUTHENTICATION_POLICY;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public AuthenticationPolicy {
         policy = List.copyOf(policy);
     }

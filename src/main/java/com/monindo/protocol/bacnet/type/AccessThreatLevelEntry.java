@@ -3,12 +3,12 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetAccessThreatLevelEntry.
+ * The BACnet datatype {@code BACnetAccessThreatLevelEntry}, a SEQUENCE: one component for each field.
  *
- * @param level level
+ * @param level the {@code level} field
  */
 public record AccessThreatLevelEntry(long level) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AccessThreatLevelEntry> TYPE = Codecs.ACCESS_THREAT_LEVEL_ENTRY;
 }

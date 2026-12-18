@@ -7,19 +7,24 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAuthorizationPolicy.
+ * The BACnet datatype {@code BACnetAuthorizationPolicy}, a SEQUENCE: one component for each field.
  *
- * @param notBefore not-before
- * @param notAfter not-after
- * @param clients clients
- * @param constraint constraint
- * @param scope scope
+ * @param notBefore the {@code not-before} field; empty if absent
+ * @param notAfter the {@code not-after} field; empty if absent
+ * @param clients the {@code clients} field: a list
+ * @param constraint the {@code constraint} field
+ * @param scope the {@code scope} field
  */
 public record AuthorizationPolicy(Optional<DateTime> notBefore, Optional<DateTime> notAfter, List<Long> clients, AuthorizationConstraint constraint, AuthorizationScope scope) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthorizationPolicy> TYPE = Codecs.AUTHORIZATION_POLICY;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public AuthorizationPolicy {
         Objects.requireNonNull(notBefore, "notBefore");
         Objects.requireNonNull(notAfter, "notAfter");

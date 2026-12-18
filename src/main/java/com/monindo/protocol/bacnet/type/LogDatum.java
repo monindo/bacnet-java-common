@@ -5,57 +5,107 @@ package com.monindo.protocol.bacnet.type;
 import com.monindo.protocol.bacnet.BACnetError;
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetLogDatum, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetLogDatum}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface LogDatum {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<LogDatum> TYPE = Codecs.LOG_DATUM;
 
-    /** [0] log-status. */
+    /**
+     * The alternative {@code log-status}.
+     *
+     * @param value the value
+     */
     record OfLogStatus(LogStatus value) implements LogDatum {
     }
 
-    /** [1] boolean-value. */
+    /**
+     * The alternative {@code boolean-value}.
+     *
+     * @param value the value
+     */
     record OfBooleanValue(boolean value) implements LogDatum {
     }
 
-    /** [2] real-value. */
+    /**
+     * The alternative {@code real-value}.
+     *
+     * @param value the value
+     */
     record OfRealValue(float value) implements LogDatum {
     }
 
-    /** [3] enumerated-value. */
+    /**
+     * The alternative {@code enumerated-value}.
+     *
+     * @param value the value
+     */
     record OfEnumeratedValue(long value) implements LogDatum {
     }
 
-    /** [4] unsigned-value. */
+    /**
+     * The alternative {@code unsigned-value}.
+     *
+     * @param value the value
+     */
     record OfUnsignedValue(long value) implements LogDatum {
     }
 
-    /** [5] integer-value. */
+    /**
+     * The alternative {@code integer-value}.
+     *
+     * @param value the value
+     */
     record OfIntegerValue(long value) implements LogDatum {
     }
 
-    /** [6] bitstring-value. */
+    /**
+     * The alternative {@code bitstring-value}.
+     *
+     * @param value the value
+     */
     record OfBitstringValue(BACnetValue.BitString value) implements LogDatum {
     }
 
-    /** [7] null-value. */
+    /**
+     * The alternative {@code null-value}, which has no value.
+     */
     record OfNullValue() implements LogDatum {
     }
 
-    /** [8] failure. */
+    /**
+     * The alternative {@code failure}.
+     *
+     * @param value the value
+     */
     record OfFailure(BACnetError value) implements LogDatum {
     }
 
-    /** [9] time-change. */
+    /**
+     * The alternative {@code time-change}.
+     *
+     * @param value the value
+     */
     record OfTimeChange(float value) implements LogDatum {
     }
 
-    /** [10] any-value. */
+    /**
+     * The alternative {@code any-value}.
+     *
+     * @param value the value: a value of any datatype
+     */
     record OfAnyValue(BACnetValue value) implements LogDatum {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements LogDatum {
     }
 }

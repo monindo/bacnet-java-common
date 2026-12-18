@@ -8,19 +8,24 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetYouAreRequest.
+ * The BACnet datatype {@code BACnetYouAreRequest}, a SEQUENCE: one component for each field.
  *
- * @param vendorId vendor-id
- * @param modelName model-name
- * @param serialNumber serial-number
- * @param deviceIdentifier device-identifier
- * @param deviceMacAddress device-mac-address
+ * @param vendorId the {@code vendor-id} field
+ * @param modelName the {@code model-name} field
+ * @param serialNumber the {@code serial-number} field
+ * @param deviceIdentifier the {@code device-identifier} field; empty if absent
+ * @param deviceMacAddress the {@code device-mac-address} field; empty if absent
  */
 public record YouAreRequest(long vendorId, BACnetValue.CharacterString modelName, BACnetValue.CharacterString serialNumber, Optional<ObjectIdentifier> deviceIdentifier, Optional<BACnetValue.OctetString> deviceMacAddress) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<YouAreRequest> TYPE = Codecs.YOU_ARE_REQUEST;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public YouAreRequest {
         Objects.requireNonNull(modelName, "modelName");
         Objects.requireNonNull(serialNumber, "serialNumber");

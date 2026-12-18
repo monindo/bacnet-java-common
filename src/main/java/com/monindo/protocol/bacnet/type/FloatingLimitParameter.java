@@ -5,19 +5,24 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetFloatingLimitParameter.
+ * The BACnet datatype {@code BACnetFloatingLimitParameter}, a SEQUENCE: one component for each field.
  *
- * @param timeDelay time-delay
- * @param setpointReference setpoint-reference
- * @param lowDiffLimit low-diff-limit
- * @param highDiffLimit high-diff-limit
- * @param deadband deadband
+ * @param timeDelay the {@code time-delay} field
+ * @param setpointReference the {@code setpoint-reference} field
+ * @param lowDiffLimit the {@code low-diff-limit} field
+ * @param highDiffLimit the {@code high-diff-limit} field
+ * @param deadband the {@code deadband} field
  */
 public record FloatingLimitParameter(long timeDelay, DeviceObjectPropertyReference setpointReference, float lowDiffLimit, float highDiffLimit, float deadband) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<FloatingLimitParameter> TYPE = Codecs.FLOATING_LIMIT_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public FloatingLimitParameter {
         Objects.requireNonNull(setpointReference, "setpointReference");
     }

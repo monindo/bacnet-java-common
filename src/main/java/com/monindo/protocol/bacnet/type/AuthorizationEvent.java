@@ -7,20 +7,25 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAuthorizationEvent.
+ * The BACnet datatype {@code BACnetAuthorizationEvent}, a SEQUENCE: one component for each field.
  *
- * @param timestamp timestamp
- * @param address address
- * @param client client
- * @param token token
- * @param decision decision, a BACnetAuthorizationDecision number
- * @param decisionDetails decision-details
+ * @param timestamp the {@code timestamp} field
+ * @param address the {@code address} field
+ * @param client the {@code client} field; empty if absent
+ * @param token the {@code token} field; empty if absent
+ * @param decision the {@code decision} field: a {@code BACnetAuthorizationDecision} number
+ * @param decisionDetails the {@code decision-details} field; empty if absent
  */
 public record AuthorizationEvent(DateTime timestamp, Address address, Optional<AuthenticationClient> client, Optional<AccessToken> token, long decision, Optional<BACnetValue.CharacterString> decisionDetails) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthorizationEvent> TYPE = Codecs.AUTHORIZATION_EVENT;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AuthorizationEvent {
         Objects.requireNonNull(timestamp, "timestamp");
         Objects.requireNonNull(address, "address");

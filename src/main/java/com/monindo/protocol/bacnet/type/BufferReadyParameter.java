@@ -3,13 +3,13 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetBufferReadyParameter.
+ * The BACnet datatype {@code BACnetBufferReadyParameter}, a SEQUENCE: one component for each field.
  *
- * @param notificationThreshold notification-threshold
- * @param previousNotificationCount previous-notification-count
+ * @param notificationThreshold the {@code notification-threshold} field
+ * @param previousNotificationCount the {@code previous-notification-count} field
  */
 public record BufferReadyParameter(long notificationThreshold, long previousNotificationCount) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<BufferReadyParameter> TYPE = Codecs.BUFFER_READY_PARAMETER;
 }

@@ -8,23 +8,28 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetSCDirectConnection.
+ * The BACnet datatype {@code BACnetSCDirectConnection}, a SEQUENCE: one component for each field.
  *
- * @param uri uri
- * @param connectionState connection-state, a BACnetSCConnectionState number
- * @param connectTimestamp connect-timestamp
- * @param disconnectTimestamp disconnect-timestamp
- * @param peerAddress peer-address
- * @param peerVmac peer-vmac
- * @param peerUuid peer-uuid
- * @param error error
- * @param errorDetails error-details
+ * @param uri the {@code uri} field
+ * @param connectionState the {@code connection-state} field: a {@code BACnetSCConnectionState} number
+ * @param connectTimestamp the {@code connect-timestamp} field
+ * @param disconnectTimestamp the {@code disconnect-timestamp} field
+ * @param peerAddress the {@code peer-address} field; empty if absent
+ * @param peerVmac the {@code peer-vmac} field; empty if absent
+ * @param peerUuid the {@code peer-uuid} field; empty if absent
+ * @param error the {@code error} field; empty if absent
+ * @param errorDetails the {@code error-details} field; empty if absent
  */
 public record SCDirectConnection(BACnetValue.CharacterString uri, long connectionState, DateTime connectTimestamp, DateTime disconnectTimestamp, Optional<HostNPort> peerAddress, Optional<BACnetValue.OctetString> peerVmac, Optional<BACnetValue.OctetString> peerUuid, Optional<BACnetError> error, Optional<BACnetValue.CharacterString> errorDetails) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<SCDirectConnection> TYPE = Codecs.SC_DIRECT_CONNECTION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public SCDirectConnection {
         Objects.requireNonNull(uri, "uri");
         Objects.requireNonNull(connectTimestamp, "connectTimestamp");

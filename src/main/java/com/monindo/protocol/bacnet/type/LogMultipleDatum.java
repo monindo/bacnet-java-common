@@ -5,49 +5,91 @@ package com.monindo.protocol.bacnet.type;
 import com.monindo.protocol.bacnet.BACnetError;
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetLogMultipleDatum, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetLogMultipleDatum}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface LogMultipleDatum {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<LogMultipleDatum> TYPE = Codecs.LOG_MULTIPLE_DATUM;
 
-    /** [0] boolean-value. */
+    /**
+     * The alternative {@code boolean-value}.
+     *
+     * @param value the value
+     */
     record OfBooleanValue(boolean value) implements LogMultipleDatum {
     }
 
-    /** [1] real-value. */
+    /**
+     * The alternative {@code real-value}.
+     *
+     * @param value the value
+     */
     record OfRealValue(float value) implements LogMultipleDatum {
     }
 
-    /** [2] enumerated-value. */
+    /**
+     * The alternative {@code enumerated-value}.
+     *
+     * @param value the value
+     */
     record OfEnumeratedValue(long value) implements LogMultipleDatum {
     }
 
-    /** [3] unsigned-value. */
+    /**
+     * The alternative {@code unsigned-value}.
+     *
+     * @param value the value
+     */
     record OfUnsignedValue(long value) implements LogMultipleDatum {
     }
 
-    /** [4] integer-value. */
+    /**
+     * The alternative {@code integer-value}.
+     *
+     * @param value the value
+     */
     record OfIntegerValue(long value) implements LogMultipleDatum {
     }
 
-    /** [5] bitstring-value. */
+    /**
+     * The alternative {@code bitstring-value}.
+     *
+     * @param value the value
+     */
     record OfBitstringValue(BACnetValue.BitString value) implements LogMultipleDatum {
     }
 
-    /** [6] null-value. */
+    /**
+     * The alternative {@code null-value}, which has no value.
+     */
     record OfNullValue() implements LogMultipleDatum {
     }
 
-    /** [7] failure. */
+    /**
+     * The alternative {@code failure}.
+     *
+     * @param value the value
+     */
     record OfFailure(BACnetError value) implements LogMultipleDatum {
     }
 
-    /** [8] any-value. */
+    /**
+     * The alternative {@code any-value}.
+     *
+     * @param value the value: a value of any datatype
+     */
     record OfAnyValue(BACnetValue value) implements LogMultipleDatum {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements LogMultipleDatum {
     }
 }

@@ -3,13 +3,13 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetXYColor.
+ * The BACnet datatype {@code BACnetXYColor}, a SEQUENCE: one component for each field.
  *
- * @param xCoordinate x-coordinate
- * @param yCoordinate y-coordinate
+ * @param xCoordinate the {@code x-coordinate} field
+ * @param yCoordinate the {@code y-coordinate} field
  */
 public record XYColor(float xCoordinate, float yCoordinate) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<XYColor> TYPE = Codecs.XY_COLOR;
 }

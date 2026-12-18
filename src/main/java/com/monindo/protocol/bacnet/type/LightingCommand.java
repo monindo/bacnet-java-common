@@ -6,20 +6,25 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetLightingCommand.
+ * The BACnet datatype {@code BACnetLightingCommand}, a SEQUENCE: one component for each field.
  *
- * @param operation operation, a BACnetLightingOperation number
- * @param targetLevel target-level
- * @param rampRate ramp-rate
- * @param stepIncrement step-increment
- * @param fadeTime fade-time
- * @param priority priority
+ * @param operation the {@code operation} field: a {@code BACnetLightingOperation} number
+ * @param targetLevel the {@code target-level} field; empty if absent
+ * @param rampRate the {@code ramp-rate} field; empty if absent
+ * @param stepIncrement the {@code step-increment} field; empty if absent
+ * @param fadeTime the {@code fade-time} field; empty if absent
+ * @param priority the {@code priority} field; empty if absent
  */
 public record LightingCommand(long operation, Optional<Float> targetLevel, Optional<Float> rampRate, Optional<Float> stepIncrement, Optional<Long> fadeTime, Optional<Long> priority) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<LightingCommand> TYPE = Codecs.LIGHTING_COMMAND;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public LightingCommand {
         Objects.requireNonNull(targetLevel, "targetLevel");
         Objects.requireNonNull(rampRate, "rampRate");

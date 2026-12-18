@@ -5,21 +5,37 @@ package com.monindo.protocol.bacnet.type;
 import com.monindo.protocol.bacnet.BACnetError;
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetReadResult, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetReadResult}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface ReadResult {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<ReadResult> TYPE = Codecs.READ_RESULT;
 
-    /** [4] property-value. */
+    /**
+     * The alternative {@code property-value}.
+     *
+     * @param value the value: a value of any datatype
+     */
     record OfPropertyValue(BACnetValue value) implements ReadResult {
     }
 
-    /** [5] property-access-error. */
+    /**
+     * The alternative {@code property-access-error}.
+     *
+     * @param value the value
+     */
     record OfPropertyAccessError(BACnetError value) implements ReadResult {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements ReadResult {
     }
 }

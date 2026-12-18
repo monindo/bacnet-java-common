@@ -8,16 +8,21 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAuthorizationScope.
+ * The BACnet datatype {@code BACnetAuthorizationScope}, a SEQUENCE: one component for each field.
  *
- * @param standard standard
- * @param extended extended
+ * @param standard the {@code standard} field
+ * @param extended the {@code extended} field: a list; empty if absent
  */
 public record AuthorizationScope(BACnetValue.BitString standard, Optional<List<BACnetValue.CharacterString>> extended) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthorizationScope> TYPE = Codecs.AUTHORIZATION_SCOPE;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public AuthorizationScope {
         Objects.requireNonNull(standard, "standard");
         extended = extended.map(List::copyOf);

@@ -5,15 +5,20 @@ package com.monindo.protocol.bacnet.type;
 import java.util.List;
 
 /**
- * BACnetAssignedLandingCalls.
+ * The BACnet datatype {@code BACnetAssignedLandingCalls}, a SEQUENCE: one component for each field.
  *
- * @param landingCalls landing-calls
+ * @param landingCalls the {@code landing-calls} field: a list
  */
 public record AssignedLandingCalls(List<AssignedLandingCall> landingCalls) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AssignedLandingCalls> TYPE = Codecs.ASSIGNED_LANDING_CALLS;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public AssignedLandingCalls {
         landingCalls = List.copyOf(landingCalls);
     }

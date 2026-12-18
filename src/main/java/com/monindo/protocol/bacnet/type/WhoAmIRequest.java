@@ -6,17 +6,22 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.Objects;
 
 /**
- * BACnetWhoAmIRequest.
+ * The BACnet datatype {@code BACnetWhoAmIRequest}, a SEQUENCE: one component for each field.
  *
- * @param vendorId vendor-id
- * @param modelName model-name
- * @param serialNumber serial-number
+ * @param vendorId the {@code vendor-id} field
+ * @param modelName the {@code model-name} field
+ * @param serialNumber the {@code serial-number} field
  */
 public record WhoAmIRequest(long vendorId, BACnetValue.CharacterString modelName, BACnetValue.CharacterString serialNumber) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<WhoAmIRequest> TYPE = Codecs.WHO_AM_I_REQUEST;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public WhoAmIRequest {
         Objects.requireNonNull(modelName, "modelName");
         Objects.requireNonNull(serialNumber, "serialNumber");

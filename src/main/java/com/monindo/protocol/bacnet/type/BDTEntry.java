@@ -7,16 +7,21 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetBDTEntry.
+ * The BACnet datatype {@code BACnetBDTEntry}, a SEQUENCE: one component for each field.
  *
- * @param bbmdAddress bbmd-address
- * @param broadcastMask broadcast-mask
+ * @param bbmdAddress the {@code bbmd-address} field
+ * @param broadcastMask the {@code broadcast-mask} field; empty if absent
  */
 public record BDTEntry(HostNPort bbmdAddress, Optional<BACnetValue.OctetString> broadcastMask) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<BDTEntry> TYPE = Codecs.BDT_ENTRY;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public BDTEntry {
         Objects.requireNonNull(bbmdAddress, "bbmdAddress");
         Objects.requireNonNull(broadcastMask, "broadcastMask");

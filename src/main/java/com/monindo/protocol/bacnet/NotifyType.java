@@ -1,23 +1,32 @@
 package com.monindo.protocol.bacnet;
 
-/** How an event is reported (BACnetNotifyType), in protocol order. */
+/**
+ * How an object reports a transition: the enumeration {@code BACnetNotifyType}. An alarm needs an acknowledgment if
+ * the object asks for it; an event does not.
+ */
 public enum NotifyType {
-    /** alarm (0). */
+    /** An alarm (0). */
     ALARM,
-    /** event (1). */
+    /** An event (1). */
     EVENT,
-    /** ack-notification (2). */
+    /** The notification that an alarm or an event was acknowledged (2). */
     ACK_NOTIFICATION;
 
-    /** The protocol value (0..2). */
+    /**
+     * The number of this notify type on the wire.
+     *
+     * @return 0 to 2
+     */
     public int value() {
         return ordinal();
     }
 
     /**
-     * The notify type of a protocol value.
+     * The notify type of a number.
      *
-     * @throws IllegalArgumentException outside 0..2
+     * @param value the number, 0 to 2
+     * @return the notify type
+     * @throws IllegalArgumentException if {@code value} is outside 0 to 2
      */
     public static NotifyType of(long value) {
         NotifyType[] all = values();

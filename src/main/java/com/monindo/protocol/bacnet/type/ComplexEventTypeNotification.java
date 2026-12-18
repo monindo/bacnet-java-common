@@ -6,15 +6,20 @@ import com.monindo.protocol.bacnet.PropertyValue;
 import java.util.List;
 
 /**
- * BACnetComplexEventTypeNotification.
+ * The BACnet datatype {@code BACnetComplexEventTypeNotification}, a SEQUENCE: one component for each field.
  *
- * @param values values
+ * @param values the {@code values} field: a list
  */
 public record ComplexEventTypeNotification(List<PropertyValue> values) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ComplexEventTypeNotification> TYPE = Codecs.COMPLEX_EVENT_TYPE_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public ComplexEventTypeNotification {
         values = List.copyOf(values);
     }

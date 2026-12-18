@@ -4,25 +4,43 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetHostAddress, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetHostAddress}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface HostAddress {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<HostAddress> TYPE = Codecs.HOST_ADDRESS;
 
-    /** [0] none. */
+    /**
+     * The alternative {@code none}, which has no value.
+     */
     record OfNone() implements HostAddress {
     }
 
-    /** [1] ip-address. */
+    /**
+     * The alternative {@code ip-address}.
+     *
+     * @param value the value
+     */
     record OfIpAddress(BACnetValue.OctetString value) implements HostAddress {
     }
 
-    /** [2] name. */
+    /**
+     * The alternative {@code name}.
+     *
+     * @param value the value
+     */
     record OfName(BACnetValue.CharacterString value) implements HostAddress {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements HostAddress {
     }
 }

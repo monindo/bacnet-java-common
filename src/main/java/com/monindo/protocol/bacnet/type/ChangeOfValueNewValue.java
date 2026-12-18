@@ -4,21 +4,37 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetChangeOfValueNewValue, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetChangeOfValueNewValue}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface ChangeOfValueNewValue {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<ChangeOfValueNewValue> TYPE = Codecs.CHANGE_OF_VALUE_NEW_VALUE;
 
-    /** [0] changed-bits. */
+    /**
+     * The alternative {@code changed-bits}.
+     *
+     * @param value the value
+     */
     record OfChangedBits(BACnetValue.BitString value) implements ChangeOfValueNewValue {
     }
 
-    /** [1] changed-value. */
+    /**
+     * The alternative {@code changed-value}.
+     *
+     * @param value the value
+     */
     record OfChangedValue(float value) implements ChangeOfValueNewValue {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements ChangeOfValueNewValue {
     }
 }

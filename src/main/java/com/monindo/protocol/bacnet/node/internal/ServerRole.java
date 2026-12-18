@@ -10,6 +10,11 @@ public interface ServerRole extends NodeRole {
     /** Whether the server serves this UDP peer. */
     boolean peerAllowed(InetSocketAddress source);
 
+    /** Whether the server has a peer filter: then a routed peer needs a requester address that it allows. */
+    default boolean filtersPeers() {
+        return false;
+    }
+
     /** A Segment-ACK of a requester, for a segmented answer being sent. */
     void segmentAck(BACnetAddress source, Apdu.SegmentAck ack);
 

@@ -4,19 +4,28 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * One entry of a GetEventInformation-ACK: an object with an active event state or an unacknowledged transition.
+ * One entry of the answer to a GetEventInformation request: an object that is not in the normal state, or that has
+ * a transition that nobody acknowledged.
  *
- * @param object                   the event-initiating object
- * @param eventState               its event state
- * @param acknowledgedTransitions  the transitions already acknowledged
- * @param eventTimeStamps          time of the last to-offnormal, to-fault and to-normal transitions (three entries)
- * @param notifyType               alarm or event
- * @param eventEnable              the transitions that are reported
- * @param eventPriorities          priority of the to-offnormal, to-fault and to-normal notifications (three entries)
+ * @param object                  the object that detects the events
+ * @param eventState              the event state of the object
+ * @param acknowledgedTransitions the transitions that were acknowledged
+ * @param eventTimeStamps         the times of the last to-offnormal, to-fault and to-normal transitions, in this order:
+ *                                three entries
+ * @param notifyType              whether the object sends alarms or events
+ * @param eventEnable             the transitions that the object reports
+ * @param eventPriorities         the priorities of the to-offnormal, to-fault and to-normal notifications, in this
+ *                                order: three entries
  */
 public record EventSummary(ObjectIdentifier object, EventState eventState, EventTransitions acknowledgedTransitions,
                            List<TimeStamp> eventTimeStamps, NotifyType notifyType, EventTransitions eventEnable,
                            List<Long> eventPriorities) {
+    /**
+     * Checks the components and copies the lists.
+     *
+     * @throws NullPointerException     if a component or an element is {@code null}
+     * @throws IllegalArgumentException if a list does not have three entries
+     */
     public EventSummary {
         Objects.requireNonNull(object, "object");
         Objects.requireNonNull(eventState, "eventState");

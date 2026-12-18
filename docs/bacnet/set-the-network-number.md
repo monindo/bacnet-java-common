@@ -13,6 +13,7 @@ BACnetNode node = BACnetNode.builder()
         .device(1234, "gateway")
         .vendor(vendorId, "My company")
         .networkNumber(5)
+        .anomalyReports(true)
         .build();
 ```
 
@@ -26,4 +27,6 @@ BACnet has no authentication. Any host on the network can announce a number. A c
 ## Limits
 
 - The node answers at most 10 times a second.
-- The node is not a router. It does not forward messages between networks.
+- The node forwards messages between networks only when it is the gateway of a
+  [virtual network](virtual-network.md) (`routeTo(..)`). It never forwards between two real networks.
+- A gateway node needs this setting: it is the number of its own network.

@@ -14,19 +14,14 @@ import java.util.concurrent.atomic.LongAdder;
 /**
  * A network inside one process, for tests: {@link DataLink}s that deliver to each other without sockets.
  *
- * <pre>{@code
- * try (InMemoryNetwork network = new InMemoryNetwork()) {
- *     BACnetNode node = BACnetNode.builder().dataLink(network.link(new byte[] {1})).device(1000, "a")
- *             .vendor(999, "example").build();
- * }
- * }</pre>
+ * {@snippet class=JavadocSnippetsTest region=in-memory-network}
  *
- * <p>Each link has a bounded receive queue and its own delivery thread. An NPDU for a full queue, for a MAC nobody
- * holds, or for a link that is not started is dropped and counted, as a real network loses a frame.
+ * <p>Each link has a bounded receive queue and its own delivery thread. The network drops and counts an NPDU for a
+ * full queue, for a MAC that no link has, or for a link that is not started, as a real network loses a frame.
  */
 public final class InMemoryNetwork implements AutoCloseable {
 
-    /** The receive queue of a link unless the constructor says otherwise. */
+    /** The default length of the receive queue of a link, 1024 NPDUs. */
     public static final int DEFAULT_QUEUE_CAPACITY = 1024;
 
     private final int queueCapacity;
@@ -34,11 +29,17 @@ public final class InMemoryNetwork implements AutoCloseable {
     private final LongAdder dropped = new LongAdder();
     private volatile boolean closed;
 
+    /** Makes a network whose links have receive queues of {@value #DEFAULT_QUEUE_CAPACITY} NPDUs. */
     public InMemoryNetwork() {
         this(DEFAULT_QUEUE_CAPACITY);
     }
 
-    /** @param queueCapacity the NPDUs a link holds before it drops, 1..65535 */
+    /**
+     * Makes a network.
+     *
+     * @param queueCapacity the number of NPDUs that the receive queue of a link holds before it drops, 1 to 65535
+     * @throws IllegalArgumentException if {@code queueCapacity} is out of range
+     */
     public InMemoryNetwork(int queueCapacity) {
         if (queueCapacity < 1 || queueCapacity > 0xFFFF) {
             throw new IllegalArgumentException("queue capacity out of range 1..65535: " + queueCapacity);
@@ -47,9 +48,12 @@ public final class InMemoryNetwork implements AutoCloseable {
     }
 
     /**
-     * A new link of this network.
+     * Makes a new link of this network.
      *
-     * @param mac the link's address, 1..8 octets, not held by another open link
+     * @param mac the MAC address of the link, 1 to 8 octets, that no other open link has
+     * @return the link; give it to a node, which starts it
+     * @throws IllegalArgumentException if another link has this MAC, or the length is out of range
+     * @throws IllegalStateException    if the network is closed
      */
     public synchronized DataLink link(byte[] mac) {
         if (closed) {
@@ -62,11 +66,16 @@ public final class InMemoryNetwork implements AutoCloseable {
         return port;
     }
 
-    /** NPDUs that were not delivered. */
+    /**
+     * The number of NPDUs that the network did not deliver.
+     *
+     * @return the number of NPDUs, since the network was made
+     */
     public long dropped() {
         return dropped.sum();
     }
 
+    /** Closes each link of the network. The network cannot make links after this call. */
     @Override
     public synchronized void close() {
         closed = true;

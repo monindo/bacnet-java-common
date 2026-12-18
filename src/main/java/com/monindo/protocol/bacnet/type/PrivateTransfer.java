@@ -7,17 +7,22 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetPrivateTransfer.
+ * The BACnet datatype {@code BACnetPrivateTransfer}, a SEQUENCE: one component for each field.
  *
- * @param vendorId vendor-id
- * @param serviceNumber service-number
- * @param parameters parameters
+ * @param vendorId the {@code vendor-id} field
+ * @param serviceNumber the {@code service-number} field
+ * @param parameters the {@code parameters} field: a value of any datatype; empty if absent
  */
 public record PrivateTransfer(long vendorId, long serviceNumber, Optional<BACnetValue> parameters) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<PrivateTransfer> TYPE = Codecs.PRIVATE_TRANSFER;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public PrivateTransfer {
         Objects.requireNonNull(parameters, "parameters");
     }

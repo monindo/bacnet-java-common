@@ -7,16 +7,21 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * BACnetReadAccessResult.
+ * The BACnet datatype {@code BACnetReadAccessResult}, a SEQUENCE: one component for each field.
  *
- * @param objectIdentifier object-identifier
- * @param listOfResults list-of-results
+ * @param objectIdentifier the {@code object-identifier} field
+ * @param listOfResults the {@code list-of-results} field: a list
  */
 public record ReadAccessResult(ObjectIdentifier objectIdentifier, List<ReadAccessResultElement> listOfResults) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ReadAccessResult> TYPE = Codecs.READ_ACCESS_RESULT;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public ReadAccessResult {
         Objects.requireNonNull(objectIdentifier, "objectIdentifier");
         listOfResults = List.copyOf(listOfResults);

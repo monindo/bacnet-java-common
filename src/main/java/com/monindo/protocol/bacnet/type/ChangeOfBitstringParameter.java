@@ -7,17 +7,22 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * BACnetChangeOfBitstringParameter.
+ * The BACnet datatype {@code BACnetChangeOfBitstringParameter}, a SEQUENCE: one component for each field.
  *
- * @param timeDelay time-delay
- * @param bitmask bitmask
- * @param listOfBitstringValues list-of-bitstring-values
+ * @param timeDelay the {@code time-delay} field
+ * @param bitmask the {@code bitmask} field
+ * @param listOfBitstringValues the {@code list-of-bitstring-values} field: a list
  */
 public record ChangeOfBitstringParameter(long timeDelay, BACnetValue.BitString bitmask, List<BACnetValue.BitString> listOfBitstringValues) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfBitstringParameter> TYPE = Codecs.CHANGE_OF_BITSTRING_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public ChangeOfBitstringParameter {
         Objects.requireNonNull(bitmask, "bitmask");
         listOfBitstringValues = List.copyOf(listOfBitstringValues);

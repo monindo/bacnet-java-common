@@ -6,25 +6,43 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import com.monindo.protocol.bacnet.ObjectIdentifier;
 import com.monindo.protocol.bacnet.ObjectType;
 
-/** BACnetObjectSelector, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetObjectSelector}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface ObjectSelector {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<ObjectSelector> TYPE = Codecs.OBJECT_SELECTOR;
 
-    /** none. */
+    /**
+     * The alternative {@code none}, which has no value.
+     */
     record OfNone() implements ObjectSelector {
     }
 
-    /** object. */
+    /**
+     * The alternative {@code object}.
+     *
+     * @param value the value
+     */
     record OfObject(ObjectIdentifier value) implements ObjectSelector {
     }
 
-    /** object-type. */
+    /**
+     * The alternative {@code object-type}.
+     *
+     * @param value the value
+     */
     record OfObjectType(ObjectType value) implements ObjectSelector {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements ObjectSelector {
     }
 }

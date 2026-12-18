@@ -5,15 +5,20 @@ package com.monindo.protocol.bacnet.type;
 import java.util.List;
 
 /**
- * BACnetLandingDoorStatus.
+ * The BACnet datatype {@code BACnetLandingDoorStatus}, a SEQUENCE: one component for each field.
  *
- * @param landingDoors landing-doors
+ * @param landingDoors the {@code landing-doors} field: a list
  */
 public record LandingDoorStatus(List<LandingDoor> landingDoors) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<LandingDoorStatus> TYPE = Codecs.LANDING_DOOR_STATUS;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public LandingDoorStatus {
         landingDoors = List.copyOf(landingDoors);
     }

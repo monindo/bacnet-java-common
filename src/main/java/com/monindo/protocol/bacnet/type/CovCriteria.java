@@ -4,21 +4,37 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetCovCriteria, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetCovCriteria}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface CovCriteria {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<CovCriteria> TYPE = Codecs.COV_CRITERIA;
 
-    /** [0] bitmask. */
+    /**
+     * The alternative {@code bitmask}.
+     *
+     * @param value the value
+     */
     record OfBitmask(BACnetValue.BitString value) implements CovCriteria {
     }
 
-    /** [1] referenced-property-increment. */
+    /**
+     * The alternative {@code referenced-property-increment}.
+     *
+     * @param value the value
+     */
     record OfReferencedPropertyIncrement(float value) implements CovCriteria {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements CovCriteria {
     }
 }

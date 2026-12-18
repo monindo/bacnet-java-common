@@ -7,18 +7,23 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetWriteGroupRequest.
+ * The BACnet datatype {@code BACnetWriteGroupRequest}, a SEQUENCE: one component for each field.
  *
- * @param groupNumber group-number
- * @param writePriority write-priority
- * @param changeList change-list
- * @param inhibitDelay inhibit-delay
+ * @param groupNumber the {@code group-number} field
+ * @param writePriority the {@code write-priority} field
+ * @param changeList the {@code change-list} field: a list
+ * @param inhibitDelay the {@code inhibit-delay} field; empty if absent
  */
 public record WriteGroupRequest(long groupNumber, long writePriority, List<GroupChannelValue> changeList, Optional<Boolean> inhibitDelay) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<WriteGroupRequest> TYPE = Codecs.WRITE_GROUP_REQUEST;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public WriteGroupRequest {
         changeList = List.copyOf(changeList);
         Objects.requireNonNull(inhibitDelay, "inhibitDelay");

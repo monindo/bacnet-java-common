@@ -8,18 +8,23 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetLifeSafetyOperationRequest.
+ * The BACnet datatype {@code BACnetLifeSafetyOperationRequest}, a SEQUENCE: one component for each field.
  *
- * @param requestingProcessIdentifier requesting-process-identifier
- * @param requestingSource requesting-source
- * @param request request, a BACnetLifeSafetyOperation number
- * @param objectIdentifier object-identifier
+ * @param requestingProcessIdentifier the {@code requesting-process-identifier} field
+ * @param requestingSource the {@code requesting-source} field
+ * @param request the {@code request} field: a {@code BACnetLifeSafetyOperation} number
+ * @param objectIdentifier the {@code object-identifier} field; empty if absent
  */
 public record LifeSafetyOperationRequest(long requestingProcessIdentifier, BACnetValue.CharacterString requestingSource, long request, Optional<ObjectIdentifier> objectIdentifier) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<LifeSafetyOperationRequest> TYPE = Codecs.LIFE_SAFETY_OPERATION_REQUEST;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public LifeSafetyOperationRequest {
         Objects.requireNonNull(requestingSource, "requestingSource");
         Objects.requireNonNull(objectIdentifier, "objectIdentifier");

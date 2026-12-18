@@ -3,13 +3,13 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetLandingDoor.
+ * The BACnet datatype {@code BACnetLandingDoor}, a SEQUENCE: one component for each field.
  *
- * @param floorNumber floor-number
- * @param doorStatus door-status, a BACnetDoorStatus number
+ * @param floorNumber the {@code floor-number} field
+ * @param doorStatus the {@code door-status} field: a {@code BACnetDoorStatus} number
  */
 public record LandingDoor(long floorNumber, long doorStatus) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<LandingDoor> TYPE = Codecs.LANDING_DOOR;
 }

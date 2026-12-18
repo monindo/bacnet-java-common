@@ -6,16 +6,21 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.List;
 
 /**
- * BACnetChangeOfCharacterStringParameter.
+ * The BACnet datatype {@code BACnetChangeOfCharacterStringParameter}, a SEQUENCE: one component for each field.
  *
- * @param timeDelay time-delay
- * @param listOfAlarmValues list-of-alarm-values
+ * @param timeDelay the {@code time-delay} field
+ * @param listOfAlarmValues the {@code list-of-alarm-values} field: a list
  */
 public record ChangeOfCharacterStringParameter(long timeDelay, List<BACnetValue.CharacterString> listOfAlarmValues) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfCharacterStringParameter> TYPE = Codecs.CHANGE_OF_CHARACTER_STRING_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public ChangeOfCharacterStringParameter {
         listOfAlarmValues = List.copyOf(listOfAlarmValues);
     }

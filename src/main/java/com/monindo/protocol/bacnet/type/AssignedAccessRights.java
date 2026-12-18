@@ -5,16 +5,21 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetAssignedAccessRights.
+ * The BACnet datatype {@code BACnetAssignedAccessRights}, a SEQUENCE: one component for each field.
  *
- * @param assignedAccessRights assigned-access-rights
- * @param enable enable
+ * @param assignedAccessRights the {@code assigned-access-rights} field
+ * @param enable the {@code enable} field
  */
 public record AssignedAccessRights(DeviceObjectReference assignedAccessRights, boolean enable) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AssignedAccessRights> TYPE = Codecs.ASSIGNED_ACCESS_RIGHTS;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AssignedAccessRights {
         Objects.requireNonNull(assignedAccessRights, "assignedAccessRights");
     }

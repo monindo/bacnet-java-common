@@ -5,15 +5,20 @@ package com.monindo.protocol.bacnet.type;
 import java.util.List;
 
 /**
- * BACnetActionList.
+ * The BACnet datatype {@code BACnetActionList}, a SEQUENCE: one component for each field.
  *
- * @param action action
+ * @param action the {@code action} field: a list
  */
 public record ActionList(List<ActionCommand> action) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ActionList> TYPE = Codecs.ACTION_LIST;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public ActionList {
         action = List.copyOf(action);
     }

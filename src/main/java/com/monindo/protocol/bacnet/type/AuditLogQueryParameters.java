@@ -4,21 +4,37 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetAuditLogQueryParameters, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetAuditLogQueryParameters}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface AuditLogQueryParameters {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<AuditLogQueryParameters> TYPE = Codecs.AUDIT_LOG_QUERY_PARAMETERS;
 
-    /** [0] by-target. */
+    /**
+     * The alternative {@code by-target}.
+     *
+     * @param value the value
+     */
     record OfByTarget(AuditQueryByTarget value) implements AuditLogQueryParameters {
     }
 
-    /** [1] by-source. */
+    /**
+     * The alternative {@code by-source}.
+     *
+     * @param value the value
+     */
     record OfBySource(AuditQueryBySource value) implements AuditLogQueryParameters {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements AuditLogQueryParameters {
     }
 }

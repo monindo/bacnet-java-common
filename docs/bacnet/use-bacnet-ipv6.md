@@ -14,6 +14,7 @@ BACnetNode node = BACnetNode.builder()
         .bindAddress(InetAddress.getByName("fd00:10::5"))
         .device(1234, "gateway")
         .vendor(vendorId, "My company")
+        .anomalyReports(true)
         .build();
 ```
 

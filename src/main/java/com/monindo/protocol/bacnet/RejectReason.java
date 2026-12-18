@@ -9,13 +9,16 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * Reason carried by a Reject PDU: the request could not be parsed and was not executed.
+ * The reason of a Reject PDU: the device could not parse the request and did not execute it.
+ * See {@link BACnetRejectException}.
  *
- * <p>Open enumeration: {@link #of(long)} accepts every value in 0..255;
- * values not listed below are kept as they are. Proprietary range: 64..255.
+ * <p>The enumeration is open. {@link #of(long)} accepts each value from 0 to 255,
+ * also a value without a constant here: a proprietary value, or a value of a later revision of
+ * the standard. The library keeps such a value as it is and never changes it to a known value.
+ * The proprietary range is 64 to 255.
  *
- * <p>Each constant names its registry provenance and confidence. Values marked
- * {@code needs verification} come from a single source and were not confirmed by a second one.
+ * <p>Two instances are equal when their numbers are equal: compare them with {@code equals}, not
+ * with {@code ==}. {@link #name()} gives the name that the standard uses, such as {@code other}.
  */
 public final class RejectReason extends OpenEnumeration {
 
@@ -26,27 +29,27 @@ public final class RejectReason extends OpenEnumeration {
     /** Last value of the proprietary range. */
     public static final long PROPRIETARY_MAX = 255L;
 
-    /** {@code other} (0). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The reject reason {@code other} (0). */
     public static final RejectReason OTHER = new RejectReason(0L, "other");
-    /** {@code buffer-overflow} (1). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The reject reason {@code buffer-overflow} (1). */
     public static final RejectReason BUFFER_OVERFLOW = new RejectReason(1L, "buffer-overflow");
-    /** {@code inconsistent-parameters} (2). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The reject reason {@code inconsistent-parameters} (2). */
     public static final RejectReason INCONSISTENT_PARAMETERS = new RejectReason(2L, "inconsistent-parameters");
-    /** {@code invalid-parameter-data-type} (3). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The reject reason {@code invalid-parameter-data-type} (3). */
     public static final RejectReason INVALID_PARAMETER_DATA_TYPE = new RejectReason(3L, "invalid-parameter-data-type");
-    /** {@code invalid-tag} (4). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The reject reason {@code invalid-tag} (4). */
     public static final RejectReason INVALID_TAG = new RejectReason(4L, "invalid-tag");
-    /** {@code missing-required-parameter} (5). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The reject reason {@code missing-required-parameter} (5). */
     public static final RejectReason MISSING_REQUIRED_PARAMETER = new RejectReason(5L, "missing-required-parameter");
-    /** {@code parameter-out-of-range} (6). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The reject reason {@code parameter-out-of-range} (6). */
     public static final RejectReason PARAMETER_OUT_OF_RANGE = new RejectReason(6L, "parameter-out-of-range");
-    /** {@code too-many-arguments} (7). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The reject reason {@code too-many-arguments} (7). */
     public static final RejectReason TOO_MANY_ARGUMENTS = new RejectReason(7L, "too-many-arguments");
-    /** {@code undefined-enumeration} (8). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The reject reason {@code undefined-enumeration} (8). */
     public static final RejectReason UNDEFINED_ENUMERATION = new RejectReason(8L, "undefined-enumeration");
-    /** {@code unrecognized-service} (9). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The reject reason {@code unrecognized-service} (9). */
     public static final RejectReason UNRECOGNIZED_SERVICE = new RejectReason(9L, "unrecognized-service");
-    /** {@code vendor-proprietary-value} (255). Source ref.plc4x, confidence n/a, cross-check absent-in-tshark. */
+    /** The reject reason {@code vendor-proprietary-value} (255). */
     public static final RejectReason VENDOR_PROPRIETARY_VALUE = new RejectReason(255L, "vendor-proprietary-value");
 
     private static final List<RejectReason> KNOWN = List.of(
@@ -77,9 +80,12 @@ public final class RejectReason extends OpenEnumeration {
     }
 
     /**
-     * The constant for {@code value}, or a new instance for a value the registry does not list.
+     * The reject reason of this number: its constant, or a new instance for a number
+     * without a constant.
      *
-     * @throws IllegalArgumentException if {@code value} is outside 0..{@link #MAX_VALUE}
+     * @param value the number, 0 to {@value #MAX_VALUE}
+     * @return the reject reason
+     * @throws IllegalArgumentException if {@code value} is outside 0 to {@value #MAX_VALUE}
      */
     public static RejectReason of(long value) {
         checkRange(value, MAX_VALUE, "RejectReason");
@@ -87,12 +93,21 @@ public final class RejectReason extends OpenEnumeration {
         return known != null ? known : new RejectReason(value, null);
     }
 
-    /** The constant registered under {@code name} (for example {@code other}). */
+    /**
+     * The constant of this name, as the standard writes it: for example {@code other}.
+     *
+     * @param name the name, in lower case with hyphens
+     * @return the constant, or empty if no constant has this name
+     */
     public static Optional<RejectReason> byName(String name) {
         return Optional.ofNullable(BY_NAME.get(name));
     }
 
-    /** Every value listed in the registry, in ascending order. */
+    /**
+     * Every reject reason that has a constant, in ascending order of number.
+     *
+     * @return an unmodifiable list
+     */
     public static List<RejectReason> known() {
         return KNOWN;
     }

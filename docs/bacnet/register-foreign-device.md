@@ -17,6 +17,7 @@ BACnetNode node = BACnetNode.builder()
         .device(1234, "gateway")
         .vendor(vendorId, "My company")
         .foreignDevice(new ForeignDevice(new InetSocketAddress("192.168.10.1", 47808), Duration.ofMinutes(5)))
+        .anomalyReports(true)
         .build();
 ```
 

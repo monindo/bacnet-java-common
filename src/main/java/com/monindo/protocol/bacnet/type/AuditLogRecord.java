@@ -5,16 +5,21 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetAuditLogRecord.
+ * The BACnet datatype {@code BACnetAuditLogRecord}, a SEQUENCE: one component for each field.
  *
- * @param timestamp timestamp
- * @param logDatum log-datum
+ * @param timestamp the {@code timestamp} field
+ * @param logDatum the {@code log-datum} field
  */
 public record AuditLogRecord(DateTime timestamp, AuditTimeDatum logDatum) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuditLogRecord> TYPE = Codecs.AUDIT_LOG_RECORD;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AuditLogRecord {
         Objects.requireNonNull(timestamp, "timestamp");
         Objects.requireNonNull(logDatum, "logDatum");

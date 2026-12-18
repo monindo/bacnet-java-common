@@ -5,18 +5,23 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetEventNotificationSubscription.
+ * The BACnet datatype {@code BACnetEventNotificationSubscription}, a SEQUENCE: one component for each field.
  *
- * @param recipient recipient
- * @param processIdentifier process-identifier
- * @param issueConfirmedNotifications issue-confirmed-notifications
- * @param timeRemaining time-remaining
+ * @param recipient the {@code recipient} field
+ * @param processIdentifier the {@code process-identifier} field
+ * @param issueConfirmedNotifications the {@code issue-confirmed-notifications} field
+ * @param timeRemaining the {@code time-remaining} field
  */
 public record EventNotificationSubscription(Recipient recipient, long processIdentifier, boolean issueConfirmedNotifications, long timeRemaining) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<EventNotificationSubscription> TYPE = Codecs.EVENT_NOTIFICATION_SUBSCRIPTION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public EventNotificationSubscription {
         Objects.requireNonNull(recipient, "recipient");
     }

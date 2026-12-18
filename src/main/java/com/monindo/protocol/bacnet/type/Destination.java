@@ -7,21 +7,26 @@ import com.monindo.protocol.bacnet.EventTransitions;
 import java.util.Objects;
 
 /**
- * BACnetDestination.
+ * The BACnet datatype {@code BACnetDestination}, a SEQUENCE: one component for each field.
  *
- * @param validDays valid-days
- * @param fromTime from-time
- * @param toTime to-time
- * @param recipient recipient
- * @param processIdentifier process-identifier
- * @param issueConfirmedNotifications issue-confirmed-notifications
- * @param transitions transitions
+ * @param validDays the {@code valid-days} field
+ * @param fromTime the {@code from-time} field
+ * @param toTime the {@code to-time} field
+ * @param recipient the {@code recipient} field
+ * @param processIdentifier the {@code process-identifier} field
+ * @param issueConfirmedNotifications the {@code issue-confirmed-notifications} field
+ * @param transitions the {@code transitions} field
  */
 public record Destination(DaysOfWeek validDays, BACnetValue.Time fromTime, BACnetValue.Time toTime, Recipient recipient, long processIdentifier, boolean issueConfirmedNotifications, EventTransitions transitions) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<Destination> TYPE = Codecs.DESTINATION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public Destination {
         Objects.requireNonNull(validDays, "validDays");
         Objects.requireNonNull(fromTime, "fromTime");

@@ -5,16 +5,21 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetHostNPort.
+ * The BACnet datatype {@code BACnetHostNPort}, a SEQUENCE: one component for each field.
  *
- * @param host host
- * @param port port
+ * @param host the {@code host} field
+ * @param port the {@code port} field
  */
 public record HostNPort(HostAddress host, long port) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<HostNPort> TYPE = Codecs.HOST_N_PORT;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public HostNPort {
         Objects.requireNonNull(host, "host");
     }

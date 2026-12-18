@@ -11,17 +11,29 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Settings of a BACnet/SC node (Annex AB): the hub it connects to, its operational credentials, its identity and the
- * connection timers. Immutable; build with {@link #builder(URI, UUID)}.
+ * The settings of a BACnet/SC node: the hub that it connects to, its operational credentials, its identity and its
+ * timers. BACnet Secure Connect (BACnet/SC) carries BACnet over WebSocket connections that TLS protects.
  *
- * <p>Secure defaults: TLS 1.3 only with mutual authentication, the trust anchor is the configured CA
- * certificates only (never the platform trust store), no host-name check, heartbeat 60 s, reconnect 10 s doubling to
- * 600 s, connect and disconnect wait 10 s, maximum BVLC 1600 and NPDU 1497. A configured value outside the range the
- * standard requires an implementation to support is refused.
+ * {@snippet class=JavadocSnippetsTest region=secure-connect}
  *
- * <p>Direct connections (Annex AB.4) are off by default: a node that does not call {@link Builder#directConnectInitiate}
- * only ever talks through its hub. With initiating enabled it resolves the address of a peer through the hub and then
- * sends unicast messages for that peer over a direct connection while one is up; the hub path is always the fallback.
+ * <p>The defaults are secure:
+ * <ul>
+ *   <li>TLS 1.3 only, with mutual authentication: each side shows a certificate.</li>
+ *   <li>The node trusts only the CA certificates of {@link Builder#credentials credentials}, never the trust store of
+ *       the platform.</li>
+ *   <li>No check of the host name, as BACnet/SC specifies. {@link Builder#peerIdentity(String)} adds one.</li>
+ *   <li>Heartbeat 60 s; reconnect after 10 s, then twice as long each time up to 600 s; connect and disconnect wait
+ *       10 s; maximum BVLC message 1600 octets and NPDU 1497 octets.</li>
+ *   <li>No direct connection: the node sends each message through its hub.</li>
+ * </ul>
+ *
+ * <p>{@link Builder#build()} refuses a value outside the range that the standard makes each node support.
+ *
+ * <p>With {@link Builder#directConnectInitiate(boolean) direct connections}, the node asks the hub for the address of
+ * a peer, then sends its unicast messages to that peer over a direct connection while the connection is up. The path
+ * through the hub stays the fallback.
+ *
+ * <p>Instances are immutable and thread-safe.
  */
 public final class SecureConnect {
 
@@ -97,107 +109,202 @@ public final class SecureConnect {
     }
 
     /**
-     * Starts the settings.
+     * Starts the settings of a node.
      *
-     * @param primaryHub the primary hub URI; only {@code wss://} is accepted
-     * @param deviceUuid the device UUID (RFC 4122): generated once, stored, never changed
+     * @param primaryHub the URI of the primary hub: {@code wss://host[:port][/path]}
+     * @param deviceUuid the UUID of the device (RFC 4122): make it once, store it, and never change it
+     * @return a builder
+     * @throws IllegalArgumentException if the URI is not a {@code wss} URI with a host
      */
     public static Builder builder(URI primaryHub, UUID deviceUuid) {
         return new Builder(primaryHub, deviceUuid);
     }
 
+    /**
+     * The URI of the primary hub.
+     *
+     * @return the {@code wss} URI
+     */
     public URI primaryHub() {
         return primaryHub;
     }
 
-    /** The failover hub URI, or {@code null}. */
+    /**
+     * The URI of the failover hub: the node uses it when the primary hub cannot be reached.
+     *
+     * @return the {@code wss} URI, or {@code null} if there is none
+     */
     public URI failoverHub() {
         return failoverHub;
     }
 
+    /**
+     * The UUID of the device.
+     *
+     * @return the UUID
+     */
     public UUID deviceUuid() {
         return deviceUuid;
     }
 
-    /** The fixed VMAC (a copy), or {@code null} for a Random-48 VMAC. */
+    /**
+     * The fixed VMAC of the node.
+     *
+     * @return a copy of the VMAC, or {@code null} if the node makes a random VMAC (Random-48) when it starts
+     */
     public byte[] vmac() {
         return vmac == null ? null : vmac.clone();
     }
 
+    /**
+     * The file of the operational certificate of the node.
+     *
+     * @return the PEM file
+     */
     public Path certificate() {
         return certificate;
     }
 
+    /**
+     * The file of the private key of the operational certificate.
+     *
+     * @return the PEM file
+     */
     public Path privateKey() {
         return privateKey;
     }
 
+    /**
+     * The files of the CA certificates that the node trusts to sign the certificates of its peers.
+     *
+     * @return the PEM files, at least one; an unmodifiable list
+     */
     public List<Path> caCertificates() {
         return caCertificates;
     }
 
-    /** The CRL file, or {@code null}. */
+    /**
+     * The file of the certificate revocation list.
+     *
+     * @return the CRL file, or {@code null} if there is none
+     */
     public Path revocationList() {
         return revocationList;
     }
 
-    /** The SAN every peer certificate must carry, or {@code null} (no name check). */
+    /**
+     * The name that the certificate of each peer must hold.
+     *
+     * @return the DNS name or IP address of the subject alternative name, or {@code null} for no check of the name
+     */
     public String peerIdentity() {
         return peerIdentity;
     }
 
+    /**
+     * The first wait before the node connects again to a hub.
+     *
+     * @return the wait, 2 s to 300 s
+     */
     public Duration minimumReconnect() {
         return minimumReconnect;
     }
 
+    /**
+     * The longest wait before the node connects again to a hub.
+     *
+     * @return the wait, 2 s to 600 s
+     */
     public Duration maximumReconnect() {
         return maximumReconnect;
     }
 
+    /**
+     * How long the node waits for the answer to a Connect-Request.
+     *
+     * @return the time, 5 s to 300 s
+     */
     public Duration connectWait() {
         return connectWait;
     }
 
+    /**
+     * How long the node waits for the answer to a Disconnect-Request.
+     *
+     * @return the time, 5 s to 300 s
+     */
     public Duration disconnectWait() {
         return disconnectWait;
     }
 
+    /**
+     * How long a connection can stay without traffic before the node sends a heartbeat.
+     *
+     * @return the time, 3 s to 300 s
+     */
     public Duration heartbeat() {
         return heartbeat;
     }
 
+    /**
+     * The longest BVLC message that the node receives.
+     *
+     * @return the length in octets, 1500 to 65535
+     */
     public int maxBvlc() {
         return maxBvlc;
     }
 
+    /**
+     * The longest NPDU that the node receives.
+     *
+     * @return the length in octets, 1497 to 65535
+     */
     public int maxNpdu() {
         return maxNpdu;
     }
 
-    /** {@code true}: the node resolves peers and opens direct connections to them (default {@code false}). */
+    /**
+     * Whether the node opens direct connections to its peers.
+     *
+     * @return {@code true} if it does; the default is {@code false}
+     */
     public boolean directConnectInitiate() {
         return directInitiate;
     }
 
-    /** The most direct connections the node opens at a time (default 8; 0 opens none). */
+    /**
+     * The largest number of direct connections that the node keeps open at a time.
+     *
+     * @return 0 to 64; the default is 8
+     */
     public int maxDirectConnections() {
         return maxDirectConnections;
     }
 
-    /** A direct connection with no NPDU in either direction for this long is closed (default 600 s). */
+    /**
+     * How long a direct connection stays open without an NPDU in either direction.
+     *
+     * @return the time, 60 s to 24 h; the default is 600 s
+     */
     public Duration directConnectIdleClose() {
         return directIdleClose;
     }
 
     /**
-     * The configured direct-connection URIs per peer, keyed by the peer's VMAC as 12 lower-case hexadecimal digits.
-     * They take precedence over the URIs a peer returns in an Address-Resolution-ACK.
+     * The URIs of direct connections that the application gave for some peers. The node tries them before the URIs
+     * that a peer gives in an Address-Resolution-ACK.
+     *
+     * @return an unmodifiable map: the key is the VMAC of the peer as 12 lower-case hexadecimal digits
      */
     public Map<String, List<URI>> directPeers() {
         return directPeers;
     }
 
-    /** Builder for {@link SecureConnect}. */
+    /**
+     * The builder of the settings. A method checks the format of its argument; {@link #build()} checks the ranges.
+     * A builder is not thread-safe.
+     */
     public static final class Builder {
         private final URI primaryHub;
         private final UUID deviceUuid;
@@ -233,13 +340,25 @@ public final class SecureConnect {
             return u;
         }
 
-        /** The failover hub URI (optional). */
+        /**
+         * Sets the failover hub: the node uses it when the primary hub cannot be reached. Default: none.
+         *
+         * @param uri the {@code wss} URI of the hub, or {@code null} for none
+         * @return this builder
+         * @throws IllegalArgumentException if the URI is not a {@code wss} URI with a host
+         */
         public Builder failoverHub(URI uri) {
             this.failoverHub = uri == null ? null : checkUri(uri);
             return this;
         }
 
-        /** A fixed VMAC (6 octets, not all zero or all one); by default a Random-48 VMAC is drawn. */
+        /**
+         * Sets a fixed VMAC. Default: a random VMAC (Random-48) that the node makes when it starts.
+         *
+         * @param vmac the VMAC, 6 octets, not all zero and not all ones; the builder keeps a copy
+         * @return this builder
+         * @throws IllegalArgumentException if the VMAC does not have 6 octets, or is all zero or all ones
+         */
         public Builder vmac(byte[] vmac) {
             checkVmac(vmac);
             this.vmac = vmac.clone();
@@ -262,7 +381,15 @@ public final class SecureConnect {
             }
         }
 
-        /** The operational certificate, its private key (PEM) and the CA certificates accepted as signers (PEM). */
+        /**
+         * Sets the credentials of the node. They are required.
+         *
+         * @param certificate    the PEM file of the operational certificate
+         * @param privateKey     the PEM file of its private key
+         * @param caCertificates the PEM files of the CA certificates that sign the certificates of the peers: at least
+         *                       one. The node trusts only these.
+         * @return this builder
+         */
         public Builder credentials(Path certificate, Path privateKey, List<Path> caCertificates) {
             this.certificate = Objects.requireNonNull(certificate, "certificate");
             this.privateKey = Objects.requireNonNull(privateKey, "privateKey");
@@ -270,77 +397,152 @@ public final class SecureConnect {
             return this;
         }
 
-        /** A CRL file applied to peer certificates (no network fetch). */
+        /**
+         * Sets a certificate revocation list. The node reads it from the file, and never from the network. Default:
+         * none.
+         *
+         * @param crl the CRL file, or {@code null} for none
+         * @return this builder
+         */
         public Builder revocationList(Path crl) {
             this.revocationList = crl;
             return this;
         }
 
-        /** Opt-in: every peer certificate must carry this DNS name or IP address as a SAN. */
+        /**
+         * Adds a check of the name: the certificate of each peer must hold this name. Default: no check, as
+         * BACnet/SC specifies.
+         *
+         * @param san a DNS name or an IP address, as a subject alternative name; {@code null} for no check
+         * @return this builder
+         */
         public Builder peerIdentity(String san) {
             this.peerIdentity = san;
             return this;
         }
 
+        /**
+         * Sets the first wait before the node connects again to a hub. Each next wait is twice as long, up to
+         * {@link #maximumReconnect(Duration)}. Default 10 s.
+         *
+         * @param d the wait, 2 s to 300 s
+         * @return this builder
+         */
         public Builder minimumReconnect(Duration d) {
             this.minimumReconnect = d;
             return this;
         }
 
+        /**
+         * Sets the longest wait before the node connects again to a hub. Default 600 s.
+         *
+         * @param d the wait, 2 s to 600 s
+         * @return this builder
+         */
         public Builder maximumReconnect(Duration d) {
             this.maximumReconnect = d;
             return this;
         }
 
+        /**
+         * Sets how long the node waits for the answer to a Connect-Request. Default 10 s.
+         *
+         * @param d the time, 5 s to 300 s
+         * @return this builder
+         */
         public Builder connectWait(Duration d) {
             this.connectWait = d;
             return this;
         }
 
+        /**
+         * Sets how long the node waits for the answer to a Disconnect-Request. Default 10 s.
+         *
+         * @param d the time, 5 s to 300 s
+         * @return this builder
+         */
         public Builder disconnectWait(Duration d) {
             this.disconnectWait = d;
             return this;
         }
 
+        /**
+         * Sets how long a connection can stay without traffic before the node sends a heartbeat. Default 60 s.
+         *
+         * @param d the time, 3 s to 300 s
+         * @return this builder
+         */
         public Builder heartbeat(Duration d) {
             this.heartbeat = d;
             return this;
         }
 
+        /**
+         * Sets the longest BVLC message that the node receives. Default 1600.
+         *
+         * @param octets the length in octets, 1500 to 65535
+         * @return this builder
+         */
         public Builder maxBvlc(int octets) {
             this.maxBvlc = octets;
             return this;
         }
 
+        /**
+         * Sets the longest NPDU that the node receives. Default 1497.
+         *
+         * @param octets the length in octets, 1497 to 65535
+         * @return this builder
+         */
         public Builder maxNpdu(int octets) {
             this.maxNpdu = octets;
             return this;
         }
 
         /**
-         * Lets the node open direct connections to its peers (Annex AB.4): after the first unicast to a peer it asks the
-         * hub for the peer's address and, when the peer accepts direct connections, connects to it. Default off.
+         * Lets the node open direct connections to its peers. After the first unicast message to a peer, the node
+         * asks the hub for the address of the peer. If the peer accepts direct connections, the node connects to it.
+         * Default: off.
+         *
+         * @param enable {@code true} to open direct connections
+         * @return this builder
          */
         public Builder directConnectInitiate(boolean enable) {
             this.directInitiate = enable;
             return this;
         }
 
-        /** The most direct connections open at a time, 0..64 (default 8; 0 disables opening them). */
+        /**
+         * Sets the largest number of direct connections that the node keeps open at a time. Default 8.
+         *
+         * @param count 0 to 64; 0 opens none
+         * @return this builder
+         */
         public Builder maxDirectConnections(int count) {
             this.maxDirectConnections = count;
             return this;
         }
 
-        /** Closes a direct connection with no NPDU for this long, 60 s to 24 h (default 600 s). */
+        /**
+         * Sets how long a direct connection stays open without an NPDU in either direction. Default 600 s.
+         *
+         * @param idle the time, 60 s to 24 h
+         * @return this builder
+         */
         public Builder directConnectIdleClose(Duration idle) {
             this.directIdleClose = idle;
             return this;
         }
 
         /**
-         * The {@code wss://} URIs of the direct-connection listener of the peer with this VMAC, tried in order before
-         * any URI the peer returns itself. At most 64 peers and 8 URIs each; another call for the same VMAC replaces it.
+         * Gives the URIs of the direct connections of one peer. The node tries them in order, before the URIs that
+         * the peer gives. Another call for the same VMAC replaces them.
+         *
+         * @param peerVmac the VMAC of the peer, 6 octets
+         * @param wssUris  the {@code wss} URIs of the peer, 1 to 8
+         * @return this builder
+         * @throws IllegalArgumentException if the VMAC or a URI is not valid, if there are 0 or more than 8 URIs, or
+         *                                  if the builder already has 64 peers
          */
         public Builder directPeer(byte[] peerVmac, List<URI> wssUris) {
             checkVmac(peerVmac);
@@ -359,6 +561,13 @@ public final class SecureConnect {
             return this;
         }
 
+        /**
+         * Makes the settings.
+         *
+         * @return the settings
+         * @throws NullPointerException     if {@link #credentials credentials} were not set
+         * @throws IllegalArgumentException if there is no CA certificate, or if a value is out of range
+         */
         public SecureConnect build() {
             return new SecureConnect(this);
         }

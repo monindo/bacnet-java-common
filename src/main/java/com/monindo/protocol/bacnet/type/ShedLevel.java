@@ -4,25 +4,45 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetShedLevel, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetShedLevel}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface ShedLevel {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<ShedLevel> TYPE = Codecs.SHED_LEVEL;
 
-    /** [0] percent. */
+    /**
+     * The alternative {@code percent}.
+     *
+     * @param value the value
+     */
     record OfPercent(long value) implements ShedLevel {
     }
 
-    /** [1] level. */
+    /**
+     * The alternative {@code level}.
+     *
+     * @param value the value
+     */
     record OfLevel(long value) implements ShedLevel {
     }
 
-    /** [2] amount. */
+    /**
+     * The alternative {@code amount}.
+     *
+     * @param value the value
+     */
     record OfAmount(float value) implements ShedLevel {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements ShedLevel {
     }
 }

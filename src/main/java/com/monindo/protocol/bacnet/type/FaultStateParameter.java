@@ -5,15 +5,20 @@ package com.monindo.protocol.bacnet.type;
 import java.util.List;
 
 /**
- * BACnetFaultStateParameter.
+ * The BACnet datatype {@code BACnetFaultStateParameter}, a SEQUENCE: one component for each field.
  *
- * @param listOfFaultValues list-of-fault-values
+ * @param listOfFaultValues the {@code list-of-fault-values} field: a list
  */
 public record FaultStateParameter(List<PropertyStates> listOfFaultValues) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<FaultStateParameter> TYPE = Codecs.FAULT_STATE_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public FaultStateParameter {
         listOfFaultValues = List.copyOf(listOfFaultValues);
     }

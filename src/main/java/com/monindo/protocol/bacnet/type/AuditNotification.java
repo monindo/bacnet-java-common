@@ -11,31 +11,36 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAuditNotification.
+ * The BACnet datatype {@code BACnetAuditNotification}, a SEQUENCE: one component for each field.
  *
- * @param sourceTimestamp source-timestamp
- * @param targetTimestamp target-timestamp
- * @param sourceDevice source-device
- * @param sourceObject source-object
- * @param operation operation, a BACnetAuditOperation number
- * @param sourceComment source-comment
- * @param targetComment target-comment
- * @param invokeId invoke-id
- * @param sourceUserId source-user-id
- * @param sourceUserRole source-user-role
- * @param targetDevice target-device
- * @param targetObject target-object
- * @param targetProperty target-property
- * @param targetPriority target-priority
- * @param targetValue target-value
- * @param currentValue current-value
- * @param result result
+ * @param sourceTimestamp the {@code source-timestamp} field; empty if absent
+ * @param targetTimestamp the {@code target-timestamp} field; empty if absent
+ * @param sourceDevice the {@code source-device} field
+ * @param sourceObject the {@code source-object} field; empty if absent
+ * @param operation the {@code operation} field: a {@code BACnetAuditOperation} number
+ * @param sourceComment the {@code source-comment} field; empty if absent
+ * @param targetComment the {@code target-comment} field; empty if absent
+ * @param invokeId the {@code invoke-id} field; empty if absent
+ * @param sourceUserId the {@code source-user-id} field; empty if absent
+ * @param sourceUserRole the {@code source-user-role} field; empty if absent
+ * @param targetDevice the {@code target-device} field
+ * @param targetObject the {@code target-object} field; empty if absent
+ * @param targetProperty the {@code target-property} field; empty if absent
+ * @param targetPriority the {@code target-priority} field; empty if absent
+ * @param targetValue the {@code target-value} field: a value of any datatype; empty if absent
+ * @param currentValue the {@code current-value} field: a value of any datatype; empty if absent
+ * @param result the {@code result} field; empty if absent
  */
 public record AuditNotification(Optional<TimeStamp> sourceTimestamp, Optional<TimeStamp> targetTimestamp, Recipient sourceDevice, Optional<ObjectIdentifier> sourceObject, long operation, Optional<BACnetValue.CharacterString> sourceComment, Optional<BACnetValue.CharacterString> targetComment, Optional<Long> invokeId, Optional<Long> sourceUserId, Optional<Long> sourceUserRole, Recipient targetDevice, Optional<ObjectIdentifier> targetObject, Optional<PropertyReference> targetProperty, Optional<Long> targetPriority, Optional<BACnetValue> targetValue, Optional<BACnetValue> currentValue, Optional<BACnetError> result) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuditNotification> TYPE = Codecs.AUDIT_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AuditNotification {
         Objects.requireNonNull(sourceTimestamp, "sourceTimestamp");
         Objects.requireNonNull(targetTimestamp, "targetTimestamp");

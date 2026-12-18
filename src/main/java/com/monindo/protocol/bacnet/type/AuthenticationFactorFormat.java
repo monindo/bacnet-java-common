@@ -6,17 +6,22 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAuthenticationFactorFormat.
+ * The BACnet datatype {@code BACnetAuthenticationFactorFormat}, a SEQUENCE: one component for each field.
  *
- * @param formatType format-type, a BACnetAuthenticationFactorType number
- * @param vendorId vendor-id
- * @param vendorFormat vendor-format
+ * @param formatType the {@code format-type} field: a {@code BACnetAuthenticationFactorType} number
+ * @param vendorId the {@code vendor-id} field; empty if absent
+ * @param vendorFormat the {@code vendor-format} field; empty if absent
  */
 public record AuthenticationFactorFormat(long formatType, Optional<Long> vendorId, Optional<Long> vendorFormat) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthenticationFactorFormat> TYPE = Codecs.AUTHENTICATION_FACTOR_FORMAT;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AuthenticationFactorFormat {
         Objects.requireNonNull(vendorId, "vendorId");
         Objects.requireNonNull(vendorFormat, "vendorFormat");

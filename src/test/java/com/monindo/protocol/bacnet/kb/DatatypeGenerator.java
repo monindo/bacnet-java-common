@@ -362,10 +362,11 @@ public final class DatatypeGenerator {
             }
             components.add(declared + " " + field);
             names.add(field);
-            docs.append(" * @param ").append(field).append(' ').append(f.get("name"))
-                    .append(datatype.startsWith("enum:") && !TYPED_ENUMS.contains(datatype.substring(5))
-                            ? ", a BACnet" + datatype.substring(5) + " number" : "")
-                    .append('\n');
+            String holds = valueDoc(datatype, false);
+            docs.append(" * @param ").append(field).append(" the {@code ").append(f.get("name")).append("} field")
+                    .append(repeated ? ": a list" + (holds.isEmpty() ? "" : " of " + valueDoc(datatype, true))
+                            : holds.isEmpty() ? "" : ": " + holds)
+                    .append(optional ? "; empty if absent\n" : "\n");
             if (repeated && !optional) {
                 checks.add(field + " = List.copyOf(" + field + ");");
             } else if (repeated) {
@@ -408,11 +409,17 @@ public final class DatatypeGenerator {
                 .append(name).append('(').append(String.join(", ", names)).append(");\n    }\n")
                 .append("\n    private static void write").append(name).append('(').append(name)
                 .append(" v, List<BACnetValue> out) {\n").append(write).append("    }\n");
-        StringBuilder body = new StringBuilder("/**\n * BACnet").append(name).append(".\n *\n").append(docs)
+        StringBuilder body = new StringBuilder("/**\n * The BACnet datatype {@code BACnet").append(name)
+                .append("}, a SEQUENCE: one component for each field.\n *\n").append(docs)
                 .append(" */\npublic record ").append(name).append('(').append(String.join(", ", components))
                 .append(") {\n\n").append(typeConstant(name));
         if (!checks.isEmpty()) {
-            body.append("\n    public ").append(name).append(" {\n");
+            boolean lists = checks.stream().anyMatch(c -> c.contains("copyOf"));
+            body.append("\n    /**\n     * Checks that no component is {@code null}")
+                    .append(lists ? ", and copies the lists" : "").append(".\n     *\n")
+                    .append("     * @throws NullPointerException if a component")
+                    .append(lists ? " or an element of a list" : "").append(" is {@code null}\n     */\n");
+            body.append("    public ").append(name).append(" {\n");
             checks.forEach(c -> body.append("        ").append(c).append('\n'));
             body.append("    }\n");
         }
@@ -420,14 +427,24 @@ public final class DatatypeGenerator {
     }
 
     private static String typeConstant(String name) {
-        return "    /** The datatype of this record. */\n    public static final Datatype<" + name + "> TYPE = Codecs."
-                + constant(name) + ";\n";
+        return "    /** The datatype: it converts the generic value of a property to this type, and back. */\n"
+                + "    public static final Datatype<" + name + "> TYPE = Codecs." + constant(name) + ";\n";
+    }
+
+    /** What a value of this datatype holds, or several of them; empty when its Java type says it all. */
+    private static String valueDoc(String datatype, boolean plural) {
+        if (datatype.startsWith("enum:") && !TYPED_ENUMS.contains(datatype.substring(5))) {
+            return (plural ? "" : "a ") + "{@code BACnet" + datatype.substring(5) + "} number" + (plural ? "s" : "");
+        }
+        return !datatype.equals("Any") ? "" : plural ? "values of any datatype" : "a value of any datatype";
     }
 
     private String choice(String name, Map<String, Object> type, StringBuilder methods) {
-        StringBuilder body = new StringBuilder("/** BACnet").append(name)
-                .append(", a CHOICE: one record for each alternative. */\npublic sealed interface ").append(name)
-                .append(" {\n\n").append(typeConstant(name).replace("public static final ", ""));
+        StringBuilder body = new StringBuilder("/**\n * The BACnet datatype {@code BACnet").append(name)
+                .append("}, a CHOICE: one record for each alternative, and\n")
+                .append(" * {@link Unknown} for an alternative that this version of the library does not know.\n")
+                .append(" * Use a {@code switch} with a pattern for each record.\n */\npublic sealed interface ")
+                .append(name).append(" {\n\n").append(typeConstant(name).replace("public static final ", ""));
         StringBuilder tagged = new StringBuilder();
         StringBuilder untagged = new StringBuilder();
         StringBuilder write = new StringBuilder();
@@ -437,8 +454,10 @@ public final class DatatypeGenerator {
             Long tag = tag(f);
             String c = codec(datatype);
             boolean unit = datatype.equals("Null");
-            body.append("\n    /** ").append(tag == null ? "" : "[" + tag + "] ").append(f.get("name"))
-                    .append(". */\n    record ").append(alternative).append('(')
+            body.append("\n    /**\n     * The alternative {@code ").append(f.get("name")).append('}')
+                    .append(unit ? ", which has no value.\n" : ".\n     *\n     * @param value the value"
+                            + (valueDoc(datatype, false).isEmpty() ? "" : ": " + valueDoc(datatype, false)) + "\n")
+                    .append("     */\n    record ").append(alternative).append('(')
                     .append(unit ? "" : java(datatype, false) + " value").append(") implements ").append(name)
                     .append(" {\n    }\n");
             String created = "new " + name + "." + alternative + "(";
@@ -459,7 +478,8 @@ public final class DatatypeGenerator {
                             : c + ".write(" + value + ", out);")
                     .append('\n');
         }
-        body.append("\n    /** An alternative that this version does not know, as it was received. */\n")
+        body.append("\n    /**\n     * An alternative that this version of the library does not know, as it was received.\n")
+                .append("     *\n     * @param value the alternative, as a generic value\n     */\n")
                 .append("    record Unknown(BACnetValue value) implements ").append(name).append(" {\n    }\n}\n");
         methods.append("\n    private static ").append(name).append(" read").append(name)
                 .append("(Fields f) throws BACnetProtocolException {\n").append(tagged).append(untagged)
@@ -516,19 +536,27 @@ public final class DatatypeGenerator {
                     """);
         }
         StringBuilder docs = new StringBuilder();
-        bits.forEach(b -> docs.append(" * @param ").append(b).append(" the bit of that name\n"));
+        List<Object> bitNames = MiniJson.array(type.get("bits"));
+        for (int i = 0; i < bits.size(); i++) {
+            docs.append(" * @param ").append(bits.get(i)).append(" bit ").append(i).append(", {@code ")
+                    .append(bitNames.get(i)).append("}\n");
+        }
         List<String> components = new ArrayList<>(bits.stream().map(b -> "boolean " + b).toList());
         String check = "";
         if (size > 0) {
-            docs.append(" * @param otherBits numbers of the other bits that are set, ").append(bits.size())
-                    .append(" to ").append(size - 1).append(": reserved or proprietary\n");
+            docs.append(" * @param otherBits the numbers of the other bits that are set, ").append(bits.size())
+                    .append(" to ").append(size - 1).append(": reserved or proprietary bits\n");
             components.add("java.util.Set<Integer> otherBits");
-            check = "    public " + name + " {\n        otherBits = java.util.Set.copyOf(otherBits);\n"
+            check = "    /**\n     * Copies the set of other bits, and checks their numbers.\n     *\n"
+                    + "     * @throws IllegalArgumentException if a number in {@code otherBits} is outside " + bits.size()
+                    + " to " + (size - 1) + "\n     */\n"
+                    + "    public " + name + " {\n        otherBits = java.util.Set.copyOf(otherBits);\n"
                     + "        if (otherBits.stream().anyMatch(i -> i < " + bits.size() + " || i >= " + size + ")) {\n"
                     + "            throw new IllegalArgumentException(\"other bits are " + bits.size() + ".."
                     + (size - 1) + ": \" + otherBits);\n        }\n    }\n\n";
         }
-        return file(name, "", "/**\n * BACnet" + name + ", a BIT STRING with named bits.\n *\n" + docs
+        return file(name, "", "/**\n * The BACnet datatype {@code BACnet" + name
+                + "}, a BIT STRING with named bits: one component for each bit.\n *\n" + docs
                 + " */\npublic record " + name + "(" + String.join(", ", components) + ") {\n\n"
                 + check + typeConstant(name) + "}\n");
     }
@@ -574,14 +602,25 @@ public final class DatatypeGenerator {
                     private PropertyDatatypes() {
                     }
 
-                    /** The datatype of the whole value of a property: a list datatype for an array or a list. */
+                    /**
+                     * The datatype of the whole value of a property: a list datatype for an array or a list.
+                     *
+                     * @param type the type of the object
+                     * @param property the property
+                     * @return the datatype, or empty if the property has no entry, such as a proprietary property
+                     */
                     public static Optional<Datatype<?>> of(ObjectType type, PropertyIdentifier property) {
                         return of(type, property, OptionalLong.empty());
                     }
 
                     /**
-                     * The datatype of what a read with this array index returns: index 0 is the size of the array.
-                     * Empty when the property is unknown, or when it takes no index.
+                     * The datatype of what a read with this array index returns: index 0 gives the size of the array.
+                     *
+                     * @param type the type of the object
+                     * @param property the property
+                     * @param arrayIndex the array index of the read, or empty for the whole value
+                     * @return the datatype; empty if the property has no entry, or if an index is given and the
+                     *         property is not an array
                      */
                     public static Optional<Datatype<?>> of(ObjectType type, PropertyIdentifier property,
                                                            OptionalLong arrayIndex) {

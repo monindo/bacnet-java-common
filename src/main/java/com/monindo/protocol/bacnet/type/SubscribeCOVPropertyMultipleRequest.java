@@ -7,19 +7,24 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetSubscribeCOVPropertyMultipleRequest.
+ * The BACnet datatype {@code BACnetSubscribeCOVPropertyMultipleRequest}, a SEQUENCE: one component for each field.
  *
- * @param subscriberProcessIdentifier subscriber-process-identifier
- * @param issueConfirmedNotifications issue-confirmed-notifications
- * @param lifetime lifetime
- * @param maxNotificationDelay max-notification-delay
- * @param listOfCovSubscriptionSpecifications list-of-cov-subscription-specifications
+ * @param subscriberProcessIdentifier the {@code subscriber-process-identifier} field
+ * @param issueConfirmedNotifications the {@code issue-confirmed-notifications} field; empty if absent
+ * @param lifetime the {@code lifetime} field; empty if absent
+ * @param maxNotificationDelay the {@code max-notification-delay} field; empty if absent
+ * @param listOfCovSubscriptionSpecifications the {@code list-of-cov-subscription-specifications} field: a list
  */
 public record SubscribeCOVPropertyMultipleRequest(long subscriberProcessIdentifier, Optional<Boolean> issueConfirmedNotifications, Optional<Long> lifetime, Optional<Long> maxNotificationDelay, List<COVSubscriptionSpecification> listOfCovSubscriptionSpecifications) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<SubscribeCOVPropertyMultipleRequest> TYPE = Codecs.SUBSCRIBE_COV_PROPERTY_MULTIPLE_REQUEST;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public SubscribeCOVPropertyMultipleRequest {
         Objects.requireNonNull(issueConfirmedNotifications, "issueConfirmedNotifications");
         Objects.requireNonNull(lifetime, "lifetime");

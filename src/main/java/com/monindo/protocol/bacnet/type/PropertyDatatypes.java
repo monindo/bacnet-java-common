@@ -28,14 +28,25 @@ public final class PropertyDatatypes {
     private PropertyDatatypes() {
     }
 
-    /** The datatype of the whole value of a property: a list datatype for an array or a list. */
+    /**
+     * The datatype of the whole value of a property: a list datatype for an array or a list.
+     *
+     * @param type the type of the object
+     * @param property the property
+     * @return the datatype, or empty if the property has no entry, such as a proprietary property
+     */
     public static Optional<Datatype<?>> of(ObjectType type, PropertyIdentifier property) {
         return of(type, property, OptionalLong.empty());
     }
 
     /**
-     * The datatype of what a read with this array index returns: index 0 is the size of the array.
-     * Empty when the property is unknown, or when it takes no index.
+     * The datatype of what a read with this array index returns: index 0 gives the size of the array.
+     *
+     * @param type the type of the object
+     * @param property the property
+     * @param arrayIndex the array index of the read, or empty for the whole value
+     * @return the datatype; empty if the property has no entry, or if an index is given and the
+     *         property is not an array
      */
     public static Optional<Datatype<?>> of(ObjectType type, PropertyIdentifier property,
                                            OptionalLong arrayIndex) {

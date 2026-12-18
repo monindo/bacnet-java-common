@@ -5,16 +5,21 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetChangeOfValueParameter.
+ * The BACnet datatype {@code BACnetChangeOfValueParameter}, a SEQUENCE: one component for each field.
  *
- * @param timeDelay time-delay
- * @param covCriteria cov-criteria
+ * @param timeDelay the {@code time-delay} field
+ * @param covCriteria the {@code cov-criteria} field
  */
 public record ChangeOfValueParameter(long timeDelay, CovCriteria covCriteria) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfValueParameter> TYPE = Codecs.CHANGE_OF_VALUE_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ChangeOfValueParameter {
         Objects.requireNonNull(covCriteria, "covCriteria");
     }

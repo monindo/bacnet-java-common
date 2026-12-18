@@ -6,18 +6,23 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * BACnetChangeOfLifeSafetyParameter.
+ * The BACnet datatype {@code BACnetChangeOfLifeSafetyParameter}, a SEQUENCE: one component for each field.
  *
- * @param timeDelay time-delay
- * @param listOfLifeSafetyAlarmValues list-of-life-safety-alarm-values, a BACnetLifeSafetyState number
- * @param listOfAlarmValues list-of-alarm-values, a BACnetLifeSafetyState number
- * @param modePropertyReference mode-property-reference
+ * @param timeDelay the {@code time-delay} field
+ * @param listOfLifeSafetyAlarmValues the {@code list-of-life-safety-alarm-values} field: a list of {@code BACnetLifeSafetyState} numbers
+ * @param listOfAlarmValues the {@code list-of-alarm-values} field: a list of {@code BACnetLifeSafetyState} numbers
+ * @param modePropertyReference the {@code mode-property-reference} field
  */
 public record ChangeOfLifeSafetyParameter(long timeDelay, List<Long> listOfLifeSafetyAlarmValues, List<Long> listOfAlarmValues, DeviceObjectPropertyReference modePropertyReference) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfLifeSafetyParameter> TYPE = Codecs.CHANGE_OF_LIFE_SAFETY_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public ChangeOfLifeSafetyParameter {
         listOfLifeSafetyAlarmValues = List.copyOf(listOfLifeSafetyAlarmValues);
         listOfAlarmValues = List.copyOf(listOfAlarmValues);

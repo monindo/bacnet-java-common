@@ -3,13 +3,13 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetLimitEnable, a BIT STRING with named bits.
+ * The BACnet datatype {@code BACnetLimitEnable}, a BIT STRING with named bits: one component for each bit.
  *
- * @param lowLimitEnable the bit of that name
- * @param highLimitEnable the bit of that name
+ * @param lowLimitEnable bit 0, {@code low-limit-enable}
+ * @param highLimitEnable bit 1, {@code high-limit-enable}
  */
 public record LimitEnable(boolean lowLimitEnable, boolean highLimitEnable) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<LimitEnable> TYPE = Codecs.LIMIT_ENABLE;
 }

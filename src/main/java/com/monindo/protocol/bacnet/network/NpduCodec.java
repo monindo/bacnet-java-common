@@ -77,6 +77,52 @@ public final class NpduCodec {
     }
 
     /**
+     * Writes a whole NPDU header, as a router forwards it: the control octet, DNET/DLEN/DADR when
+     * {@code destinationNet} &gt;= 0 ({@code destinationMac} empty for a broadcast), SNET/SLEN/SADR when
+     * {@code sourceNet} &gt;= 0, the hop count when there is a destination, and the message type (and vendor) of a
+     * network message when {@code messageType} &gt;= 0.
+     *
+     * @throws IllegalArgumentException for a MAC longer than {@value #MAX_MAC}, an empty SADR, or a hop count outside
+     *                                  0..255
+     */
+    public static void encodeHeader(ByteWriter w, boolean expectingReply, int priority, int destinationNet,
+                                    byte[] destinationMac, int sourceNet, byte[] sourceMac, int hopCount,
+                                    int messageType, int vendorId) {
+        int control = (priority & 0x03) | (expectingReply ? 0x04 : 0);
+        if (messageType >= 0) {
+            control |= 0x80;
+        }
+        if (destinationNet >= 0) {
+            control |= 0x20;
+            if (destinationMac.length > MAX_MAC || hopCount < 0 || hopCount > 255) {
+                throw new IllegalArgumentException("bad destination");
+            }
+        }
+        if (sourceNet >= 0) {
+            control |= 0x08;
+            if (sourceMac.length == 0 || sourceMac.length > MAX_MAC) {
+                throw new IllegalArgumentException("bad source");
+            }
+        }
+        w.u8(VERSION).u8(control);
+        if (destinationNet >= 0) {
+            w.u16(destinationNet).u8(destinationMac.length).bytes(destinationMac);
+        }
+        if (sourceNet >= 0) {
+            w.u16(sourceNet).u8(sourceMac.length).bytes(sourceMac);
+        }
+        if (destinationNet >= 0) {
+            w.u8(hopCount);
+        }
+        if (messageType >= 0) {
+            w.u8(messageType);
+            if (messageType >= 0x80) {
+                w.u16(vendorId);
+            }
+        }
+    }
+
+    /**
      * Writes an NPDU header for an APDU. {@code destinationNet} &lt; 0 means a local destination; otherwise
      * {@code destinationMac} (empty for a broadcast on that network) and hop count 255 are written.
      */

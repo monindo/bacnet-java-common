@@ -9,13 +9,15 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * BACnet object type (10-bit field of an object identifier).
+ * The type of a BACnet object: the 10-bit type field of an {@link ObjectIdentifier}.
  *
- * <p>Open enumeration: {@link #of(long)} accepts every value in 0..1023;
- * values not listed below are kept as they are. Proprietary range: 128..1023.
+ * <p>The enumeration is open. {@link #of(long)} accepts each value from 0 to 1023,
+ * also a value without a constant here: a proprietary value, or a value of a later revision of
+ * the standard. The library keeps such a value as it is and never changes it to a known value.
+ * The proprietary range is 128 to 1023.
  *
- * <p>Each constant names its registry provenance and confidence. Values marked
- * {@code needs verification} come from a single source and were not confirmed by a second one.
+ * <p>Two instances are equal when their numbers are equal: compare them with {@code equals}, not
+ * with {@code ==}. {@link #name()} gives the name that the standard uses, such as {@code analog-input}.
  */
 public final class ObjectType extends OpenEnumeration {
 
@@ -26,137 +28,137 @@ public final class ObjectType extends OpenEnumeration {
     /** Last value of the proprietary range. */
     public static final long PROPRIETARY_MAX = 1023L;
 
-    /** {@code analog-input} (0). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code analog-input} (0). */
     public static final ObjectType ANALOG_INPUT = new ObjectType(0L, "analog-input");
-    /** {@code analog-output} (1). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code analog-output} (1). */
     public static final ObjectType ANALOG_OUTPUT = new ObjectType(1L, "analog-output");
-    /** {@code analog-value} (2). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code analog-value} (2). */
     public static final ObjectType ANALOG_VALUE = new ObjectType(2L, "analog-value");
-    /** {@code binary-input} (3). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code binary-input} (3). */
     public static final ObjectType BINARY_INPUT = new ObjectType(3L, "binary-input");
-    /** {@code binary-output} (4). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code binary-output} (4). */
     public static final ObjectType BINARY_OUTPUT = new ObjectType(4L, "binary-output");
-    /** {@code binary-value} (5). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code binary-value} (5). */
     public static final ObjectType BINARY_VALUE = new ObjectType(5L, "binary-value");
-    /** {@code calendar} (6). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code calendar} (6). */
     public static final ObjectType CALENDAR = new ObjectType(6L, "calendar");
-    /** {@code command} (7). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code command} (7). */
     public static final ObjectType COMMAND = new ObjectType(7L, "command");
-    /** {@code device} (8). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code device} (8). */
     public static final ObjectType DEVICE = new ObjectType(8L, "device");
-    /** {@code event-enrollment} (9). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code event-enrollment} (9). */
     public static final ObjectType EVENT_ENROLLMENT = new ObjectType(9L, "event-enrollment");
-    /** {@code file} (10). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code file} (10). */
     public static final ObjectType FILE = new ObjectType(10L, "file");
-    /** {@code group} (11). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code group} (11). */
     public static final ObjectType GROUP = new ObjectType(11L, "group");
-    /** {@code loop} (12). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code loop} (12). */
     public static final ObjectType LOOP = new ObjectType(12L, "loop");
-    /** {@code multi-state-input} (13). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code multi-state-input} (13). */
     public static final ObjectType MULTI_STATE_INPUT = new ObjectType(13L, "multi-state-input");
-    /** {@code multi-state-output} (14). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code multi-state-output} (14). */
     public static final ObjectType MULTI_STATE_OUTPUT = new ObjectType(14L, "multi-state-output");
-    /** {@code notification-class} (15). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code notification-class} (15). */
     public static final ObjectType NOTIFICATION_CLASS = new ObjectType(15L, "notification-class");
-    /** {@code program} (16). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code program} (16). */
     public static final ObjectType PROGRAM = new ObjectType(16L, "program");
-    /** {@code schedule} (17). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code schedule} (17). */
     public static final ObjectType SCHEDULE = new ObjectType(17L, "schedule");
-    /** {@code averaging} (18). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code averaging} (18). */
     public static final ObjectType AVERAGING = new ObjectType(18L, "averaging");
-    /** {@code multi-state-value} (19). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code multi-state-value} (19). */
     public static final ObjectType MULTI_STATE_VALUE = new ObjectType(19L, "multi-state-value");
-    /** {@code trend-log} (20). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code trend-log} (20). */
     public static final ObjectType TREND_LOG = new ObjectType(20L, "trend-log");
-    /** {@code life-safety-point} (21). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code life-safety-point} (21). */
     public static final ObjectType LIFE_SAFETY_POINT = new ObjectType(21L, "life-safety-point");
-    /** {@code life-safety-zone} (22). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code life-safety-zone} (22). */
     public static final ObjectType LIFE_SAFETY_ZONE = new ObjectType(22L, "life-safety-zone");
-    /** {@code accumulator} (23). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code accumulator} (23). */
     public static final ObjectType ACCUMULATOR = new ObjectType(23L, "accumulator");
-    /** {@code pulse-converter} (24). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code pulse-converter} (24). */
     public static final ObjectType PULSE_CONVERTER = new ObjectType(24L, "pulse-converter");
-    /** {@code event-log} (25). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code event-log} (25). */
     public static final ObjectType EVENT_LOG = new ObjectType(25L, "event-log");
-    /** {@code global-group} (26). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code global-group} (26). */
     public static final ObjectType GLOBAL_GROUP = new ObjectType(26L, "global-group");
-    /** {@code trend-log-multiple} (27). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code trend-log-multiple} (27). */
     public static final ObjectType TREND_LOG_MULTIPLE = new ObjectType(27L, "trend-log-multiple");
-    /** {@code load-control} (28). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code load-control} (28). */
     public static final ObjectType LOAD_CONTROL = new ObjectType(28L, "load-control");
-    /** {@code structured-view} (29). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code structured-view} (29). */
     public static final ObjectType STRUCTURED_VIEW = new ObjectType(29L, "structured-view");
-    /** {@code access-door} (30). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code access-door} (30). */
     public static final ObjectType ACCESS_DOOR = new ObjectType(30L, "access-door");
-    /** {@code timer} (31). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code timer} (31). */
     public static final ObjectType TIMER = new ObjectType(31L, "timer");
-    /** {@code access-credential} (32). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code access-credential} (32). */
     public static final ObjectType ACCESS_CREDENTIAL = new ObjectType(32L, "access-credential");
-    /** {@code access-point} (33). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code access-point} (33). */
     public static final ObjectType ACCESS_POINT = new ObjectType(33L, "access-point");
-    /** {@code access-rights} (34). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code access-rights} (34). */
     public static final ObjectType ACCESS_RIGHTS = new ObjectType(34L, "access-rights");
-    /** {@code access-user} (35). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code access-user} (35). */
     public static final ObjectType ACCESS_USER = new ObjectType(35L, "access-user");
-    /** {@code access-zone} (36). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code access-zone} (36). */
     public static final ObjectType ACCESS_ZONE = new ObjectType(36L, "access-zone");
-    /** {@code credential-data-input} (37). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code credential-data-input} (37). */
     public static final ObjectType CREDENTIAL_DATA_INPUT = new ObjectType(37L, "credential-data-input");
-    /** {@code network-security} (38). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code network-security} (38). */
     public static final ObjectType NETWORK_SECURITY = new ObjectType(38L, "network-security");
-    /** {@code bitstring-value} (39). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code bitstring-value} (39). */
     public static final ObjectType BITSTRING_VALUE = new ObjectType(39L, "bitstring-value");
-    /** {@code characterstring-value} (40). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code characterstring-value} (40). */
     public static final ObjectType CHARACTERSTRING_VALUE = new ObjectType(40L, "characterstring-value");
-    /** {@code datepattern-value} (41). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code datepattern-value} (41). */
     public static final ObjectType DATEPATTERN_VALUE = new ObjectType(41L, "datepattern-value");
-    /** {@code date-value} (42). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code date-value} (42). */
     public static final ObjectType DATE_VALUE = new ObjectType(42L, "date-value");
-    /** {@code datetimepattern-value} (43). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code datetimepattern-value} (43). */
     public static final ObjectType DATETIMEPATTERN_VALUE = new ObjectType(43L, "datetimepattern-value");
-    /** {@code datetime-value} (44). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code datetime-value} (44). */
     public static final ObjectType DATETIME_VALUE = new ObjectType(44L, "datetime-value");
-    /** {@code integer-value} (45). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code integer-value} (45). */
     public static final ObjectType INTEGER_VALUE = new ObjectType(45L, "integer-value");
-    /** {@code large-analog-value} (46). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code large-analog-value} (46). */
     public static final ObjectType LARGE_ANALOG_VALUE = new ObjectType(46L, "large-analog-value");
-    /** {@code octetstring-value} (47). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code octetstring-value} (47). */
     public static final ObjectType OCTETSTRING_VALUE = new ObjectType(47L, "octetstring-value");
-    /** {@code positive-integer-value} (48). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code positive-integer-value} (48). */
     public static final ObjectType POSITIVE_INTEGER_VALUE = new ObjectType(48L, "positive-integer-value");
-    /** {@code timepattern-value} (49). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code timepattern-value} (49). */
     public static final ObjectType TIMEPATTERN_VALUE = new ObjectType(49L, "timepattern-value");
-    /** {@code time-value} (50). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code time-value} (50). */
     public static final ObjectType TIME_VALUE = new ObjectType(50L, "time-value");
-    /** {@code notification-forwarder} (51). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code notification-forwarder} (51). */
     public static final ObjectType NOTIFICATION_FORWARDER = new ObjectType(51L, "notification-forwarder");
-    /** {@code alert-enrollment} (52). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code alert-enrollment} (52). */
     public static final ObjectType ALERT_ENROLLMENT = new ObjectType(52L, "alert-enrollment");
-    /** {@code channel} (53). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code channel} (53). */
     public static final ObjectType CHANNEL = new ObjectType(53L, "channel");
-    /** {@code lighting-output} (54). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code lighting-output} (54). */
     public static final ObjectType LIGHTING_OUTPUT = new ObjectType(54L, "lighting-output");
-    /** {@code binary-lighting-output} (55). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code binary-lighting-output} (55). */
     public static final ObjectType BINARY_LIGHTING_OUTPUT = new ObjectType(55L, "binary-lighting-output");
-    /** {@code network-port} (56). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code network-port} (56). */
     public static final ObjectType NETWORK_PORT = new ObjectType(56L, "network-port");
-    /** {@code elevator-group} (57). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code elevator-group} (57). */
     public static final ObjectType ELEVATOR_GROUP = new ObjectType(57L, "elevator-group");
-    /** {@code escalator} (58). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code escalator} (58). */
     public static final ObjectType ESCALATOR = new ObjectType(58L, "escalator");
-    /** {@code lift} (59). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The object type {@code lift} (59). */
     public static final ObjectType LIFT = new ObjectType(59L, "lift");
-    /** {@code staging} (60). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The object type {@code staging} (60). */
     public static final ObjectType STAGING = new ObjectType(60L, "staging");
-    /** {@code audit-log} (61). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The object type {@code audit-log} (61). */
     public static final ObjectType AUDIT_LOG = new ObjectType(61L, "audit-log");
-    /** {@code audit-reporter} (62). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The object type {@code audit-reporter} (62). */
     public static final ObjectType AUDIT_REPORTER = new ObjectType(62L, "audit-reporter");
-    /** {@code color} (63). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The object type {@code color} (63). */
     public static final ObjectType COLOR = new ObjectType(63L, "color");
-    /** {@code color-temperature} (64). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The object type {@code color-temperature} (64). */
     public static final ObjectType COLOR_TEMPERATURE = new ObjectType(64L, "color-temperature");
-    /** {@code vendor-proprietary-value} (1023). Source ref.plc4x, confidence n/a, cross-check absent-in-tshark. */
+    /** The object type {@code vendor-proprietary-value} (1023). */
     public static final ObjectType VENDOR_PROPRIETARY_VALUE = new ObjectType(1023L, "vendor-proprietary-value");
 
     private static final List<ObjectType> KNOWN = List.of(
@@ -242,9 +244,12 @@ public final class ObjectType extends OpenEnumeration {
     }
 
     /**
-     * The constant for {@code value}, or a new instance for a value the registry does not list.
+     * The object type of this number: its constant, or a new instance for a number
+     * without a constant.
      *
-     * @throws IllegalArgumentException if {@code value} is outside 0..{@link #MAX_VALUE}
+     * @param value the number, 0 to {@value #MAX_VALUE}
+     * @return the object type
+     * @throws IllegalArgumentException if {@code value} is outside 0 to {@value #MAX_VALUE}
      */
     public static ObjectType of(long value) {
         checkRange(value, MAX_VALUE, "ObjectType");
@@ -252,12 +257,21 @@ public final class ObjectType extends OpenEnumeration {
         return known != null ? known : new ObjectType(value, null);
     }
 
-    /** The constant registered under {@code name} (for example {@code analog-input}). */
+    /**
+     * The constant of this name, as the standard writes it: for example {@code analog-input}.
+     *
+     * @param name the name, in lower case with hyphens
+     * @return the constant, or empty if no constant has this name
+     */
     public static Optional<ObjectType> byName(String name) {
         return Optional.ofNullable(BY_NAME.get(name));
     }
 
-    /** Every value listed in the registry, in ascending order. */
+    /**
+     * Every object type that has a constant, in ascending order of number.
+     *
+     * @return an unmodifiable list
+     */
     public static List<ObjectType> known() {
         return KNOWN;
     }

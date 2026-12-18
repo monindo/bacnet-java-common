@@ -6,16 +6,21 @@ import com.monindo.protocol.bacnet.BACnetError;
 import java.util.Objects;
 
 /**
- * BACnetChangeListError.
+ * The BACnet datatype {@code BACnetChangeListError}, a SEQUENCE: one component for each field.
  *
- * @param errorType error-type
- * @param firstFailedElementNumber first-failed-element-number
+ * @param errorType the {@code error-type} field
+ * @param firstFailedElementNumber the {@code first-failed-element-number} field
  */
 public record ChangeListError(BACnetError errorType, long firstFailedElementNumber) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeListError> TYPE = Codecs.CHANGE_LIST_ERROR;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ChangeListError {
         Objects.requireNonNull(errorType, "errorType");
     }

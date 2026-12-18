@@ -5,15 +5,20 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetFaultListedParameter.
+ * The BACnet datatype {@code BACnetFaultListedParameter}, a SEQUENCE: one component for each field.
  *
- * @param faultListReference fault-list-reference
+ * @param faultListReference the {@code fault-list-reference} field
  */
 public record FaultListedParameter(DeviceObjectPropertyReference faultListReference) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<FaultListedParameter> TYPE = Codecs.FAULT_LISTED_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public FaultListedParameter {
         Objects.requireNonNull(faultListReference, "faultListReference");
     }

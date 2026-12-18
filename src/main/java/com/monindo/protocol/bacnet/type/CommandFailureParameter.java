@@ -5,16 +5,21 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetCommandFailureParameter.
+ * The BACnet datatype {@code BACnetCommandFailureParameter}, a SEQUENCE: one component for each field.
  *
- * @param timeDelay time-delay
- * @param feedbackPropertyReference feedback-property-reference
+ * @param timeDelay the {@code time-delay} field
+ * @param feedbackPropertyReference the {@code feedback-property-reference} field
  */
 public record CommandFailureParameter(long timeDelay, DeviceObjectPropertyReference feedbackPropertyReference) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<CommandFailureParameter> TYPE = Codecs.COMMAND_FAILURE_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public CommandFailureParameter {
         Objects.requireNonNull(feedbackPropertyReference, "feedbackPropertyReference");
     }

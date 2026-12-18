@@ -8,16 +8,21 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAuthError.
+ * The BACnet datatype {@code BACnetAuthError}, a SEQUENCE: one component for each field.
  *
- * @param errorType error-type
- * @param errorDetails error-details
+ * @param errorType the {@code error-type} field
+ * @param errorDetails the {@code error-details} field; empty if absent
  */
 public record AuthError(BACnetError errorType, Optional<BACnetValue.CharacterString> errorDetails) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthError> TYPE = Codecs.AUTH_ERROR;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AuthError {
         Objects.requireNonNull(errorType, "errorType");
         Objects.requireNonNull(errorDetails, "errorDetails");

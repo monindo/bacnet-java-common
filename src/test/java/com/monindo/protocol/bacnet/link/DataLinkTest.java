@@ -18,11 +18,13 @@ import com.monindo.protocol.bacnet.codec.DecodeLimits;
 import com.monindo.protocol.bacnet.kb.Requirement;
 import com.monindo.protocol.bacnet.network.NpduCodec;
 import com.monindo.protocol.bacnet.node.BACnetNode;
+import com.monindo.protocol.bacnet.node.VirtualNetwork;
 import com.monindo.protocol.bacnet.node.internal.DefaultBACnetNode;
 import com.monindo.protocol.bacnet.tsm.Frames;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.util.Arrays;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -104,6 +106,37 @@ class DataLinkTest {
         assertThat(atC.poll(2, TimeUnit.SECONDS).npdu()).containsExactly(8);
         assertThat(atA).isEmpty();
         assertThat(network.dropped()).isZero();
+    }
+
+    @Test
+    @Requirement({"REQ-NET-015", "REQ-NET-005"})
+    void aGatewayOnAnApplicationsLinkRoutesToItsVirtualDevices() throws Exception {
+        HexFormat hex = HexFormat.of();
+        DataLink client = network.link(new byte[] {2});
+        BlockingQueue<Received> in = listen(client);
+        try (VirtualNetwork virtual = VirtualNetwork.builder(2001).build();
+             BACnetNode gateway = BACnetNode.builder().dataLink(network.link(new byte[] {1})).networkNumber(100)
+                     .routeTo(virtual).device(4100, "gateway").vendor(999, "test").build();
+             BACnetNode device = BACnetNode.builder().virtualNetwork(virtual).device(5001, "vd")
+                     .vendor(999, "test").build()) {
+            device.start();
+            gateway.start();
+            // ReadProperty Object_Name of device 5001, to DNET 2001 / DADR 001389 through the gateway (MAC 1)
+            client.send(hex.parseHex("012407d103001389ff" + "0005010c0c02001389194d"), address(1));
+            String answer = null;
+            Received r = in.poll(2, TimeUnit.SECONDS);
+            while (r != null && answer == null) {
+                String h = hex.formatHex(r.npdu());
+                if (h.startsWith("010807d103001389")) {
+                    answer = h;
+                    assertThat(r.source()).isEqualTo(address(1));
+                } else {
+                    r = in.poll(2, TimeUnit.SECONDS); // the gateway's start-up announcements come first
+                }
+            }
+            // the answer comes back from the virtual network: SNET 2001, SADR = the device's MAC
+            assertThat(answer).isNotNull().startsWith("010807d103001389" + "30010c");
+        }
     }
 
     @Test

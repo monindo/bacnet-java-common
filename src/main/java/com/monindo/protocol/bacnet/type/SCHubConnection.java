@@ -8,19 +8,24 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetSCHubConnection.
+ * The BACnet datatype {@code BACnetSCHubConnection}, a SEQUENCE: one component for each field.
  *
- * @param connectionState connection-state, a BACnetSCConnectionState number
- * @param connectTimestamp connect-timestamp
- * @param disconnectTimestamp disconnect-timestamp
- * @param error error
- * @param errorDetails error-details
+ * @param connectionState the {@code connection-state} field: a {@code BACnetSCConnectionState} number
+ * @param connectTimestamp the {@code connect-timestamp} field
+ * @param disconnectTimestamp the {@code disconnect-timestamp} field
+ * @param error the {@code error} field; empty if absent
+ * @param errorDetails the {@code error-details} field; empty if absent
  */
 public record SCHubConnection(long connectionState, DateTime connectTimestamp, DateTime disconnectTimestamp, Optional<BACnetError> error, Optional<BACnetValue.CharacterString> errorDetails) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<SCHubConnection> TYPE = Codecs.SC_HUB_CONNECTION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public SCHubConnection {
         Objects.requireNonNull(connectTimestamp, "connectTimestamp");
         Objects.requireNonNull(disconnectTimestamp, "disconnectTimestamp");

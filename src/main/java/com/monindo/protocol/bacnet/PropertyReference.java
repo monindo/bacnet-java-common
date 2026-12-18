@@ -4,12 +4,19 @@ import java.util.Objects;
 import java.util.OptionalLong;
 
 /**
- * A property, optionally narrowed to one array element. Array index 0 designates the array length;
- * no index means the whole property.
+ * A property, and as an option one element of it if the property is an array.
+ *
+ * <ul>
+ *   <li>Without an array index, the reference names the whole property.</li>
+ *   <li>With array index 0, it names the number of elements of the array.</li>
+ *   <li>With array index 1 or more, it names that element. The first element is 1.</li>
+ * </ul>
+ *
+ * <p>Instances are immutable. Two references are equal when the property and the array index are equal.
  */
 public final class PropertyReference {
 
-    /** Largest array index (Unsigned32). */
+    /** The largest array index, 4294967295 (an Unsigned32). */
     public static final long MAX_ARRAY_INDEX = 0xFFFF_FFFFL;
     private static final long NONE = -1;
 
@@ -21,12 +28,24 @@ public final class PropertyReference {
         this.arrayIndex = arrayIndex;
     }
 
-    /** The whole property. */
+    /**
+     * The whole property.
+     *
+     * @param property the property
+     * @return the reference, without an array index
+     */
     public static PropertyReference of(PropertyIdentifier property) {
         return new PropertyReference(property, NONE);
     }
 
-    /** One array element ({@code index} 0 = array length). */
+    /**
+     * One element of an array property.
+     *
+     * @param property the property
+     * @param index    the array index: 0 for the number of elements, 1 or more for an element
+     * @return the reference
+     * @throws IllegalArgumentException if {@code index} is outside 0 to {@value #MAX_ARRAY_INDEX}
+     */
     public static PropertyReference of(PropertyIdentifier property, long index) {
         if (index < 0 || index > MAX_ARRAY_INDEX) {
             throw new IllegalArgumentException("array index out of range 0.." + MAX_ARRAY_INDEX + ": " + index);
@@ -34,10 +53,20 @@ public final class PropertyReference {
         return new PropertyReference(property, index);
     }
 
+    /**
+     * The property.
+     *
+     * @return the property
+     */
     public PropertyIdentifier property() {
         return property;
     }
 
+    /**
+     * The array index.
+     *
+     * @return the index, 0 to {@value #MAX_ARRAY_INDEX}, or empty for the whole property
+     */
     public OptionalLong arrayIndex() {
         return arrayIndex == NONE ? OptionalLong.empty() : OptionalLong.of(arrayIndex);
     }

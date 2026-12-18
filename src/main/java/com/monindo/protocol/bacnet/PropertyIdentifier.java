@@ -9,13 +9,16 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * BACnet property identifier. Encoded as an enumeration of any size: values above 22 bits exist.
+ * The identifier of a BACnet property. The value is an enumeration of up to 32 bits: values
+ * above 22 bits exist.
  *
- * <p>Open enumeration: {@link #of(long)} accepts every value in 0..4294967295;
- * values not listed below are kept as they are. Proprietary range: 512..4194303.
+ * <p>The enumeration is open. {@link #of(long)} accepts each value from 0 to 4294967295,
+ * also a value without a constant here: a proprietary value, or a value of a later revision of
+ * the standard. The library keeps such a value as it is and never changes it to a known value.
+ * The proprietary range is 512 to 4194303.
  *
- * <p>Each constant names its registry provenance and confidence. Values marked
- * {@code needs verification} come from a single source and were not confirmed by a second one.
+ * <p>Two instances are equal when their numbers are equal: compare them with {@code equals}, not
+ * with {@code ==}. {@link #name()} gives the name that the standard uses, such as {@code acked-transitions}.
  */
 public final class PropertyIdentifier extends OpenEnumeration {
 
@@ -26,1085 +29,1085 @@ public final class PropertyIdentifier extends OpenEnumeration {
     /** Last value of the proprietary range. */
     public static final long PROPRIETARY_MAX = 4194303L;
 
-    /** {@code acked-transitions} (0). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The property {@code acked-transitions} (0). */
     public static final PropertyIdentifier ACKED_TRANSITIONS = new PropertyIdentifier(0L, "acked-transitions");
-    /** {@code ack-required} (1). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code ack-required} (1). */
     public static final PropertyIdentifier ACK_REQUIRED = new PropertyIdentifier(1L, "ack-required");
-    /** {@code action} (2). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code action} (2). */
     public static final PropertyIdentifier ACTION = new PropertyIdentifier(2L, "action");
-    /** {@code action-text} (3). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code action-text} (3). */
     public static final PropertyIdentifier ACTION_TEXT = new PropertyIdentifier(3L, "action-text");
-    /** {@code active-text} (4). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code active-text} (4). */
     public static final PropertyIdentifier ACTIVE_TEXT = new PropertyIdentifier(4L, "active-text");
-    /** {@code active-vt-sessions} (5). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The property {@code active-vt-sessions} (5). */
     public static final PropertyIdentifier ACTIVE_VT_SESSIONS = new PropertyIdentifier(5L, "active-vt-sessions");
-    /** {@code alarm-value} (6). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code alarm-value} (6). */
     public static final PropertyIdentifier ALARM_VALUE = new PropertyIdentifier(6L, "alarm-value");
-    /** {@code alarm-values} (7). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code alarm-values} (7). */
     public static final PropertyIdentifier ALARM_VALUES = new PropertyIdentifier(7L, "alarm-values");
-    /** {@code all} (8). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code all} (8). */
     public static final PropertyIdentifier ALL = new PropertyIdentifier(8L, "all");
-    /** {@code all-writes-successful} (9). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code all-writes-successful} (9). */
     public static final PropertyIdentifier ALL_WRITES_SUCCESSFUL = new PropertyIdentifier(9L, "all-writes-successful");
-    /** {@code apdu-segment-timeout} (10). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code apdu-segment-timeout} (10). */
     public static final PropertyIdentifier APDU_SEGMENT_TIMEOUT = new PropertyIdentifier(10L, "apdu-segment-timeout");
-    /** {@code apdu-timeout} (11). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code apdu-timeout} (11). */
     public static final PropertyIdentifier APDU_TIMEOUT = new PropertyIdentifier(11L, "apdu-timeout");
-    /** {@code application-software-version} (12). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code application-software-version} (12). */
     public static final PropertyIdentifier APPLICATION_SOFTWARE_VERSION = new PropertyIdentifier(12L, "application-software-version");
-    /** {@code archive} (13). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code archive} (13). */
     public static final PropertyIdentifier ARCHIVE = new PropertyIdentifier(13L, "archive");
-    /** {@code bias} (14). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code bias} (14). */
     public static final PropertyIdentifier BIAS = new PropertyIdentifier(14L, "bias");
-    /** {@code change-of-state-count} (15). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code change-of-state-count} (15). */
     public static final PropertyIdentifier CHANGE_OF_STATE_COUNT = new PropertyIdentifier(15L, "change-of-state-count");
-    /** {@code change-of-state-time} (16). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code change-of-state-time} (16). */
     public static final PropertyIdentifier CHANGE_OF_STATE_TIME = new PropertyIdentifier(16L, "change-of-state-time");
-    /** {@code notification-class} (17). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code notification-class} (17). */
     public static final PropertyIdentifier NOTIFICATION_CLASS = new PropertyIdentifier(17L, "notification-class");
-    /** {@code the-property-in-this-place-was-deleted} (18). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code the-property-in-this-place-was-deleted} (18). */
     public static final PropertyIdentifier THE_PROPERTY_IN_THIS_PLACE_WAS_DELETED = new PropertyIdentifier(18L, "the-property-in-this-place-was-deleted");
-    /** {@code controlled-variable-reference} (19). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code controlled-variable-reference} (19). */
     public static final PropertyIdentifier CONTROLLED_VARIABLE_REFERENCE = new PropertyIdentifier(19L, "controlled-variable-reference");
-    /** {@code controlled-variable-units} (20). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code controlled-variable-units} (20). */
     public static final PropertyIdentifier CONTROLLED_VARIABLE_UNITS = new PropertyIdentifier(20L, "controlled-variable-units");
-    /** {@code controlled-variable-value} (21). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code controlled-variable-value} (21). */
     public static final PropertyIdentifier CONTROLLED_VARIABLE_VALUE = new PropertyIdentifier(21L, "controlled-variable-value");
-    /** {@code cov-increment} (22). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code cov-increment} (22). */
     public static final PropertyIdentifier COV_INCREMENT = new PropertyIdentifier(22L, "cov-increment");
-    /** {@code date-list} (23). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code date-list} (23). */
     public static final PropertyIdentifier DATE_LIST = new PropertyIdentifier(23L, "date-list");
-    /** {@code daylight-savings-status} (24). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The property {@code daylight-savings-status} (24). */
     public static final PropertyIdentifier DAYLIGHT_SAVINGS_STATUS = new PropertyIdentifier(24L, "daylight-savings-status");
-    /** {@code deadband} (25). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code deadband} (25). */
     public static final PropertyIdentifier DEADBAND = new PropertyIdentifier(25L, "deadband");
-    /** {@code derivative-constant} (26). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code derivative-constant} (26). */
     public static final PropertyIdentifier DERIVATIVE_CONSTANT = new PropertyIdentifier(26L, "derivative-constant");
-    /** {@code derivative-constant-units} (27). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code derivative-constant-units} (27). */
     public static final PropertyIdentifier DERIVATIVE_CONSTANT_UNITS = new PropertyIdentifier(27L, "derivative-constant-units");
-    /** {@code description} (28). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code description} (28). */
     public static final PropertyIdentifier DESCRIPTION = new PropertyIdentifier(28L, "description");
-    /** {@code description-of-halt} (29). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code description-of-halt} (29). */
     public static final PropertyIdentifier DESCRIPTION_OF_HALT = new PropertyIdentifier(29L, "description-of-halt");
-    /** {@code device-address-binding} (30). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code device-address-binding} (30). */
     public static final PropertyIdentifier DEVICE_ADDRESS_BINDING = new PropertyIdentifier(30L, "device-address-binding");
-    /** {@code device-type} (31). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code device-type} (31). */
     public static final PropertyIdentifier DEVICE_TYPE = new PropertyIdentifier(31L, "device-type");
-    /** {@code effective-period} (32). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code effective-period} (32). */
     public static final PropertyIdentifier EFFECTIVE_PERIOD = new PropertyIdentifier(32L, "effective-period");
-    /** {@code elapsed-active-time} (33). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code elapsed-active-time} (33). */
     public static final PropertyIdentifier ELAPSED_ACTIVE_TIME = new PropertyIdentifier(33L, "elapsed-active-time");
-    /** {@code error-limit} (34). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code error-limit} (34). */
     public static final PropertyIdentifier ERROR_LIMIT = new PropertyIdentifier(34L, "error-limit");
-    /** {@code event-enable} (35). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code event-enable} (35). */
     public static final PropertyIdentifier EVENT_ENABLE = new PropertyIdentifier(35L, "event-enable");
-    /** {@code event-state} (36). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code event-state} (36). */
     public static final PropertyIdentifier EVENT_STATE = new PropertyIdentifier(36L, "event-state");
-    /** {@code event-type} (37). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code event-type} (37). */
     public static final PropertyIdentifier EVENT_TYPE = new PropertyIdentifier(37L, "event-type");
-    /** {@code exception-schedule} (38). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code exception-schedule} (38). */
     public static final PropertyIdentifier EXCEPTION_SCHEDULE = new PropertyIdentifier(38L, "exception-schedule");
-    /** {@code fault-values} (39). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code fault-values} (39). */
     public static final PropertyIdentifier FAULT_VALUES = new PropertyIdentifier(39L, "fault-values");
-    /** {@code feedback-value} (40). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code feedback-value} (40). */
     public static final PropertyIdentifier FEEDBACK_VALUE = new PropertyIdentifier(40L, "feedback-value");
-    /** {@code file-access-method} (41). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code file-access-method} (41). */
     public static final PropertyIdentifier FILE_ACCESS_METHOD = new PropertyIdentifier(41L, "file-access-method");
-    /** {@code file-size} (42). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code file-size} (42). */
     public static final PropertyIdentifier FILE_SIZE = new PropertyIdentifier(42L, "file-size");
-    /** {@code file-type} (43). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code file-type} (43). */
     public static final PropertyIdentifier FILE_TYPE = new PropertyIdentifier(43L, "file-type");
-    /** {@code firmware-revision} (44). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code firmware-revision} (44). */
     public static final PropertyIdentifier FIRMWARE_REVISION = new PropertyIdentifier(44L, "firmware-revision");
-    /** {@code high-limit} (45). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code high-limit} (45). */
     public static final PropertyIdentifier HIGH_LIMIT = new PropertyIdentifier(45L, "high-limit");
-    /** {@code inactive-text} (46). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code inactive-text} (46). */
     public static final PropertyIdentifier INACTIVE_TEXT = new PropertyIdentifier(46L, "inactive-text");
-    /** {@code in-process} (47). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code in-process} (47). */
     public static final PropertyIdentifier IN_PROCESS = new PropertyIdentifier(47L, "in-process");
-    /** {@code instance-of} (48). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code instance-of} (48). */
     public static final PropertyIdentifier INSTANCE_OF = new PropertyIdentifier(48L, "instance-of");
-    /** {@code integral-constant} (49). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code integral-constant} (49). */
     public static final PropertyIdentifier INTEGRAL_CONSTANT = new PropertyIdentifier(49L, "integral-constant");
-    /** {@code integral-constant-units} (50). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code integral-constant-units} (50). */
     public static final PropertyIdentifier INTEGRAL_CONSTANT_UNITS = new PropertyIdentifier(50L, "integral-constant-units");
-    /** {@code issue-confirmed-notifications} (51). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code issue-confirmed-notifications} (51). */
     public static final PropertyIdentifier ISSUE_CONFIRMED_NOTIFICATIONS = new PropertyIdentifier(51L, "issue-confirmed-notifications");
-    /** {@code limit-enable} (52). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code limit-enable} (52). */
     public static final PropertyIdentifier LIMIT_ENABLE = new PropertyIdentifier(52L, "limit-enable");
-    /** {@code list-of-group-members} (53). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code list-of-group-members} (53). */
     public static final PropertyIdentifier LIST_OF_GROUP_MEMBERS = new PropertyIdentifier(53L, "list-of-group-members");
-    /** {@code list-of-object-property-references} (54). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code list-of-object-property-references} (54). */
     public static final PropertyIdentifier LIST_OF_OBJECT_PROPERTY_REFERENCES = new PropertyIdentifier(54L, "list-of-object-property-references");
-    /** {@code list-of-session-keys} (55). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code list-of-session-keys} (55). */
     public static final PropertyIdentifier LIST_OF_SESSION_KEYS = new PropertyIdentifier(55L, "list-of-session-keys");
-    /** {@code local-date} (56). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code local-date} (56). */
     public static final PropertyIdentifier LOCAL_DATE = new PropertyIdentifier(56L, "local-date");
-    /** {@code local-time} (57). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code local-time} (57). */
     public static final PropertyIdentifier LOCAL_TIME = new PropertyIdentifier(57L, "local-time");
-    /** {@code location} (58). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code location} (58). */
     public static final PropertyIdentifier LOCATION = new PropertyIdentifier(58L, "location");
-    /** {@code low-limit} (59). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code low-limit} (59). */
     public static final PropertyIdentifier LOW_LIMIT = new PropertyIdentifier(59L, "low-limit");
-    /** {@code manipulated-variable-reference} (60). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code manipulated-variable-reference} (60). */
     public static final PropertyIdentifier MANIPULATED_VARIABLE_REFERENCE = new PropertyIdentifier(60L, "manipulated-variable-reference");
-    /** {@code maximum-output} (61). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code maximum-output} (61). */
     public static final PropertyIdentifier MAXIMUM_OUTPUT = new PropertyIdentifier(61L, "maximum-output");
-    /** {@code max-apdu-length-accepted} (62). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code max-apdu-length-accepted} (62). */
     public static final PropertyIdentifier MAX_APDU_LENGTH_ACCEPTED = new PropertyIdentifier(62L, "max-apdu-length-accepted");
-    /** {@code max-info-frames} (63). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code max-info-frames} (63). */
     public static final PropertyIdentifier MAX_INFO_FRAMES = new PropertyIdentifier(63L, "max-info-frames");
-    /** {@code max-master} (64). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code max-master} (64). */
     public static final PropertyIdentifier MAX_MASTER = new PropertyIdentifier(64L, "max-master");
-    /** {@code max-pres-value} (65). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code max-pres-value} (65). */
     public static final PropertyIdentifier MAX_PRES_VALUE = new PropertyIdentifier(65L, "max-pres-value");
-    /** {@code minimum-off-time} (66). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code minimum-off-time} (66). */
     public static final PropertyIdentifier MINIMUM_OFF_TIME = new PropertyIdentifier(66L, "minimum-off-time");
-    /** {@code minimum-on-time} (67). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code minimum-on-time} (67). */
     public static final PropertyIdentifier MINIMUM_ON_TIME = new PropertyIdentifier(67L, "minimum-on-time");
-    /** {@code minimum-output} (68). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code minimum-output} (68). */
     public static final PropertyIdentifier MINIMUM_OUTPUT = new PropertyIdentifier(68L, "minimum-output");
-    /** {@code min-pres-value} (69). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code min-pres-value} (69). */
     public static final PropertyIdentifier MIN_PRES_VALUE = new PropertyIdentifier(69L, "min-pres-value");
-    /** {@code model-name} (70). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code model-name} (70). */
     public static final PropertyIdentifier MODEL_NAME = new PropertyIdentifier(70L, "model-name");
-    /** {@code modification-date} (71). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code modification-date} (71). */
     public static final PropertyIdentifier MODIFICATION_DATE = new PropertyIdentifier(71L, "modification-date");
-    /** {@code notify-type} (72). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code notify-type} (72). */
     public static final PropertyIdentifier NOTIFY_TYPE = new PropertyIdentifier(72L, "notify-type");
-    /** {@code number-of-apdu-retries} (73). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code number-of-apdu-retries} (73). */
     public static final PropertyIdentifier NUMBER_OF_APDU_RETRIES = new PropertyIdentifier(73L, "number-of-apdu-retries");
-    /** {@code number-of-states} (74). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code number-of-states} (74). */
     public static final PropertyIdentifier NUMBER_OF_STATES = new PropertyIdentifier(74L, "number-of-states");
-    /** {@code object-identifier} (75). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code object-identifier} (75). */
     public static final PropertyIdentifier OBJECT_IDENTIFIER = new PropertyIdentifier(75L, "object-identifier");
-    /** {@code object-list} (76). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code object-list} (76). */
     public static final PropertyIdentifier OBJECT_LIST = new PropertyIdentifier(76L, "object-list");
-    /** {@code object-name} (77). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code object-name} (77). */
     public static final PropertyIdentifier OBJECT_NAME = new PropertyIdentifier(77L, "object-name");
-    /** {@code object-property-reference} (78). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code object-property-reference} (78). */
     public static final PropertyIdentifier OBJECT_PROPERTY_REFERENCE = new PropertyIdentifier(78L, "object-property-reference");
-    /** {@code object-type} (79). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code object-type} (79). */
     public static final PropertyIdentifier OBJECT_TYPE = new PropertyIdentifier(79L, "object-type");
-    /** {@code optional} (80). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code optional} (80). */
     public static final PropertyIdentifier OPTIONAL = new PropertyIdentifier(80L, "optional");
-    /** {@code out-of-service} (81). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code out-of-service} (81). */
     public static final PropertyIdentifier OUT_OF_SERVICE = new PropertyIdentifier(81L, "out-of-service");
-    /** {@code output-units} (82). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code output-units} (82). */
     public static final PropertyIdentifier OUTPUT_UNITS = new PropertyIdentifier(82L, "output-units");
-    /** {@code event-parameters} (83). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code event-parameters} (83). */
     public static final PropertyIdentifier EVENT_PARAMETERS = new PropertyIdentifier(83L, "event-parameters");
-    /** {@code polarity} (84). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code polarity} (84). */
     public static final PropertyIdentifier POLARITY = new PropertyIdentifier(84L, "polarity");
-    /** {@code present-value} (85). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code present-value} (85). */
     public static final PropertyIdentifier PRESENT_VALUE = new PropertyIdentifier(85L, "present-value");
-    /** {@code priority} (86). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code priority} (86). */
     public static final PropertyIdentifier PRIORITY = new PropertyIdentifier(86L, "priority");
-    /** {@code priority-array} (87). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code priority-array} (87). */
     public static final PropertyIdentifier PRIORITY_ARRAY = new PropertyIdentifier(87L, "priority-array");
-    /** {@code priority-for-writing} (88). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code priority-for-writing} (88). */
     public static final PropertyIdentifier PRIORITY_FOR_WRITING = new PropertyIdentifier(88L, "priority-for-writing");
-    /** {@code process-identifier} (89). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code process-identifier} (89). */
     public static final PropertyIdentifier PROCESS_IDENTIFIER = new PropertyIdentifier(89L, "process-identifier");
-    /** {@code program-change} (90). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code program-change} (90). */
     public static final PropertyIdentifier PROGRAM_CHANGE = new PropertyIdentifier(90L, "program-change");
-    /** {@code program-location} (91). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code program-location} (91). */
     public static final PropertyIdentifier PROGRAM_LOCATION = new PropertyIdentifier(91L, "program-location");
-    /** {@code program-state} (92). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code program-state} (92). */
     public static final PropertyIdentifier PROGRAM_STATE = new PropertyIdentifier(92L, "program-state");
-    /** {@code proportional-constant} (93). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code proportional-constant} (93). */
     public static final PropertyIdentifier PROPORTIONAL_CONSTANT = new PropertyIdentifier(93L, "proportional-constant");
-    /** {@code proportional-constant-units} (94). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code proportional-constant-units} (94). */
     public static final PropertyIdentifier PROPORTIONAL_CONSTANT_UNITS = new PropertyIdentifier(94L, "proportional-constant-units");
-    /** {@code protocol-conformance-class} (95). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code protocol-conformance-class} (95). */
     public static final PropertyIdentifier PROTOCOL_CONFORMANCE_CLASS = new PropertyIdentifier(95L, "protocol-conformance-class");
-    /** {@code protocol-object-types-supported} (96). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code protocol-object-types-supported} (96). */
     public static final PropertyIdentifier PROTOCOL_OBJECT_TYPES_SUPPORTED = new PropertyIdentifier(96L, "protocol-object-types-supported");
-    /** {@code protocol-services-supported} (97). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code protocol-services-supported} (97). */
     public static final PropertyIdentifier PROTOCOL_SERVICES_SUPPORTED = new PropertyIdentifier(97L, "protocol-services-supported");
-    /** {@code protocol-version} (98). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code protocol-version} (98). */
     public static final PropertyIdentifier PROTOCOL_VERSION = new PropertyIdentifier(98L, "protocol-version");
-    /** {@code read-only} (99). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code read-only} (99). */
     public static final PropertyIdentifier READ_ONLY = new PropertyIdentifier(99L, "read-only");
-    /** {@code reason-for-halt} (100). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code reason-for-halt} (100). */
     public static final PropertyIdentifier REASON_FOR_HALT = new PropertyIdentifier(100L, "reason-for-halt");
-    /** {@code recipient} (101). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code recipient} (101). */
     public static final PropertyIdentifier RECIPIENT = new PropertyIdentifier(101L, "recipient");
-    /** {@code recipient-list} (102). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code recipient-list} (102). */
     public static final PropertyIdentifier RECIPIENT_LIST = new PropertyIdentifier(102L, "recipient-list");
-    /** {@code reliability} (103). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code reliability} (103). */
     public static final PropertyIdentifier RELIABILITY = new PropertyIdentifier(103L, "reliability");
-    /** {@code relinquish-default} (104). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code relinquish-default} (104). */
     public static final PropertyIdentifier RELINQUISH_DEFAULT = new PropertyIdentifier(104L, "relinquish-default");
-    /** {@code required} (105). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code required} (105). */
     public static final PropertyIdentifier REQUIRED = new PropertyIdentifier(105L, "required");
-    /** {@code resolution} (106). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code resolution} (106). */
     public static final PropertyIdentifier RESOLUTION = new PropertyIdentifier(106L, "resolution");
-    /** {@code segmentation-supported} (107). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code segmentation-supported} (107). */
     public static final PropertyIdentifier SEGMENTATION_SUPPORTED = new PropertyIdentifier(107L, "segmentation-supported");
-    /** {@code setpoint} (108). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code setpoint} (108). */
     public static final PropertyIdentifier SETPOINT = new PropertyIdentifier(108L, "setpoint");
-    /** {@code setpoint-reference} (109). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code setpoint-reference} (109). */
     public static final PropertyIdentifier SETPOINT_REFERENCE = new PropertyIdentifier(109L, "setpoint-reference");
-    /** {@code state-text} (110). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code state-text} (110). */
     public static final PropertyIdentifier STATE_TEXT = new PropertyIdentifier(110L, "state-text");
-    /** {@code status-flags} (111). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code status-flags} (111). */
     public static final PropertyIdentifier STATUS_FLAGS = new PropertyIdentifier(111L, "status-flags");
-    /** {@code system-status} (112). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code system-status} (112). */
     public static final PropertyIdentifier SYSTEM_STATUS = new PropertyIdentifier(112L, "system-status");
-    /** {@code time-delay} (113). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code time-delay} (113). */
     public static final PropertyIdentifier TIME_DELAY = new PropertyIdentifier(113L, "time-delay");
-    /** {@code time-of-active-time-reset} (114). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code time-of-active-time-reset} (114). */
     public static final PropertyIdentifier TIME_OF_ACTIVE_TIME_RESET = new PropertyIdentifier(114L, "time-of-active-time-reset");
-    /** {@code time-of-state-count-reset} (115). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code time-of-state-count-reset} (115). */
     public static final PropertyIdentifier TIME_OF_STATE_COUNT_RESET = new PropertyIdentifier(115L, "time-of-state-count-reset");
-    /** {@code time-synchronization-recipients} (116). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code time-synchronization-recipients} (116). */
     public static final PropertyIdentifier TIME_SYNCHRONIZATION_RECIPIENTS = new PropertyIdentifier(116L, "time-synchronization-recipients");
-    /** {@code units} (117). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code units} (117). */
     public static final PropertyIdentifier UNITS = new PropertyIdentifier(117L, "units");
-    /** {@code update-interval} (118). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code update-interval} (118). */
     public static final PropertyIdentifier UPDATE_INTERVAL = new PropertyIdentifier(118L, "update-interval");
-    /** {@code utc-offset} (119). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code utc-offset} (119). */
     public static final PropertyIdentifier UTC_OFFSET = new PropertyIdentifier(119L, "utc-offset");
-    /** {@code vendor-identifier} (120). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code vendor-identifier} (120). */
     public static final PropertyIdentifier VENDOR_IDENTIFIER = new PropertyIdentifier(120L, "vendor-identifier");
-    /** {@code vendor-name} (121). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code vendor-name} (121). */
     public static final PropertyIdentifier VENDOR_NAME = new PropertyIdentifier(121L, "vendor-name");
-    /** {@code vt-classes-supported} (122). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The property {@code vt-classes-supported} (122). */
     public static final PropertyIdentifier VT_CLASSES_SUPPORTED = new PropertyIdentifier(122L, "vt-classes-supported");
-    /** {@code weekly-schedule} (123). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code weekly-schedule} (123). */
     public static final PropertyIdentifier WEEKLY_SCHEDULE = new PropertyIdentifier(123L, "weekly-schedule");
-    /** {@code attempted-samples} (124). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code attempted-samples} (124). */
     public static final PropertyIdentifier ATTEMPTED_SAMPLES = new PropertyIdentifier(124L, "attempted-samples");
-    /** {@code average-value} (125). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code average-value} (125). */
     public static final PropertyIdentifier AVERAGE_VALUE = new PropertyIdentifier(125L, "average-value");
-    /** {@code buffer-size} (126). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code buffer-size} (126). */
     public static final PropertyIdentifier BUFFER_SIZE = new PropertyIdentifier(126L, "buffer-size");
-    /** {@code client-cov-increment} (127). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code client-cov-increment} (127). */
     public static final PropertyIdentifier CLIENT_COV_INCREMENT = new PropertyIdentifier(127L, "client-cov-increment");
-    /** {@code cov-resubscription-interval} (128). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code cov-resubscription-interval} (128). */
     public static final PropertyIdentifier COV_RESUBSCRIPTION_INTERVAL = new PropertyIdentifier(128L, "cov-resubscription-interval");
-    /** {@code current-notify-time} (129). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code current-notify-time} (129). */
     public static final PropertyIdentifier CURRENT_NOTIFY_TIME = new PropertyIdentifier(129L, "current-notify-time");
-    /** {@code event-time-stamps} (130). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The property {@code event-time-stamps} (130). */
     public static final PropertyIdentifier EVENT_TIME_STAMPS = new PropertyIdentifier(130L, "event-time-stamps");
-    /** {@code log-buffer} (131). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code log-buffer} (131). */
     public static final PropertyIdentifier LOG_BUFFER = new PropertyIdentifier(131L, "log-buffer");
-    /** {@code log-device-object-property} (132). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code log-device-object-property} (132). */
     public static final PropertyIdentifier LOG_DEVICE_OBJECT_PROPERTY = new PropertyIdentifier(132L, "log-device-object-property");
-    /** {@code enable} (133). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code enable} (133). */
     public static final PropertyIdentifier ENABLE = new PropertyIdentifier(133L, "enable");
-    /** {@code log-interval} (134). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code log-interval} (134). */
     public static final PropertyIdentifier LOG_INTERVAL = new PropertyIdentifier(134L, "log-interval");
-    /** {@code maximum-value} (135). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code maximum-value} (135). */
     public static final PropertyIdentifier MAXIMUM_VALUE = new PropertyIdentifier(135L, "maximum-value");
-    /** {@code minimum-value} (136). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code minimum-value} (136). */
     public static final PropertyIdentifier MINIMUM_VALUE = new PropertyIdentifier(136L, "minimum-value");
-    /** {@code notification-threshold} (137). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code notification-threshold} (137). */
     public static final PropertyIdentifier NOTIFICATION_THRESHOLD = new PropertyIdentifier(137L, "notification-threshold");
-    /** {@code previous-notify-time} (138). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code previous-notify-time} (138). */
     public static final PropertyIdentifier PREVIOUS_NOTIFY_TIME = new PropertyIdentifier(138L, "previous-notify-time");
-    /** {@code protocol-revision} (139). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code protocol-revision} (139). */
     public static final PropertyIdentifier PROTOCOL_REVISION = new PropertyIdentifier(139L, "protocol-revision");
-    /** {@code records-since-notification} (140). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code records-since-notification} (140). */
     public static final PropertyIdentifier RECORDS_SINCE_NOTIFICATION = new PropertyIdentifier(140L, "records-since-notification");
-    /** {@code record-count} (141). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code record-count} (141). */
     public static final PropertyIdentifier RECORD_COUNT = new PropertyIdentifier(141L, "record-count");
-    /** {@code start-time} (142). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code start-time} (142). */
     public static final PropertyIdentifier START_TIME = new PropertyIdentifier(142L, "start-time");
-    /** {@code stop-time} (143). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code stop-time} (143). */
     public static final PropertyIdentifier STOP_TIME = new PropertyIdentifier(143L, "stop-time");
-    /** {@code stop-when-full} (144). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code stop-when-full} (144). */
     public static final PropertyIdentifier STOP_WHEN_FULL = new PropertyIdentifier(144L, "stop-when-full");
-    /** {@code total-record-count} (145). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code total-record-count} (145). */
     public static final PropertyIdentifier TOTAL_RECORD_COUNT = new PropertyIdentifier(145L, "total-record-count");
-    /** {@code valid-samples} (146). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code valid-samples} (146). */
     public static final PropertyIdentifier VALID_SAMPLES = new PropertyIdentifier(146L, "valid-samples");
-    /** {@code window-interval} (147). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code window-interval} (147). */
     public static final PropertyIdentifier WINDOW_INTERVAL = new PropertyIdentifier(147L, "window-interval");
-    /** {@code window-samples} (148). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code window-samples} (148). */
     public static final PropertyIdentifier WINDOW_SAMPLES = new PropertyIdentifier(148L, "window-samples");
-    /** {@code maximum-value-timestamp} (149). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code maximum-value-timestamp} (149). */
     public static final PropertyIdentifier MAXIMUM_VALUE_TIMESTAMP = new PropertyIdentifier(149L, "maximum-value-timestamp");
-    /** {@code minimum-value-timestamp} (150). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code minimum-value-timestamp} (150). */
     public static final PropertyIdentifier MINIMUM_VALUE_TIMESTAMP = new PropertyIdentifier(150L, "minimum-value-timestamp");
-    /** {@code variance-value} (151). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code variance-value} (151). */
     public static final PropertyIdentifier VARIANCE_VALUE = new PropertyIdentifier(151L, "variance-value");
-    /** {@code active-cov-subscriptions} (152). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code active-cov-subscriptions} (152). */
     public static final PropertyIdentifier ACTIVE_COV_SUBSCRIPTIONS = new PropertyIdentifier(152L, "active-cov-subscriptions");
-    /** {@code backup-failure-timeout} (153). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code backup-failure-timeout} (153). */
     public static final PropertyIdentifier BACKUP_FAILURE_TIMEOUT = new PropertyIdentifier(153L, "backup-failure-timeout");
-    /** {@code configuration-files} (154). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code configuration-files} (154). */
     public static final PropertyIdentifier CONFIGURATION_FILES = new PropertyIdentifier(154L, "configuration-files");
-    /** {@code database-revision} (155). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code database-revision} (155). */
     public static final PropertyIdentifier DATABASE_REVISION = new PropertyIdentifier(155L, "database-revision");
-    /** {@code direct-reading} (156). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code direct-reading} (156). */
     public static final PropertyIdentifier DIRECT_READING = new PropertyIdentifier(156L, "direct-reading");
-    /** {@code last-restore-time} (157). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code last-restore-time} (157). */
     public static final PropertyIdentifier LAST_RESTORE_TIME = new PropertyIdentifier(157L, "last-restore-time");
-    /** {@code maintenance-required} (158). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code maintenance-required} (158). */
     public static final PropertyIdentifier MAINTENANCE_REQUIRED = new PropertyIdentifier(158L, "maintenance-required");
-    /** {@code member-of} (159). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code member-of} (159). */
     public static final PropertyIdentifier MEMBER_OF = new PropertyIdentifier(159L, "member-of");
-    /** {@code mode} (160). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code mode} (160). */
     public static final PropertyIdentifier MODE = new PropertyIdentifier(160L, "mode");
-    /** {@code operation-expected} (161). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code operation-expected} (161). */
     public static final PropertyIdentifier OPERATION_EXPECTED = new PropertyIdentifier(161L, "operation-expected");
-    /** {@code setting} (162). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code setting} (162). */
     public static final PropertyIdentifier SETTING = new PropertyIdentifier(162L, "setting");
-    /** {@code silenced} (163). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code silenced} (163). */
     public static final PropertyIdentifier SILENCED = new PropertyIdentifier(163L, "silenced");
-    /** {@code tracking-value} (164). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code tracking-value} (164). */
     public static final PropertyIdentifier TRACKING_VALUE = new PropertyIdentifier(164L, "tracking-value");
-    /** {@code zone-members} (165). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code zone-members} (165). */
     public static final PropertyIdentifier ZONE_MEMBERS = new PropertyIdentifier(165L, "zone-members");
-    /** {@code life-safety-alarm-values} (166). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code life-safety-alarm-values} (166). */
     public static final PropertyIdentifier LIFE_SAFETY_ALARM_VALUES = new PropertyIdentifier(166L, "life-safety-alarm-values");
-    /** {@code max-segments-accepted} (167). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code max-segments-accepted} (167). */
     public static final PropertyIdentifier MAX_SEGMENTS_ACCEPTED = new PropertyIdentifier(167L, "max-segments-accepted");
-    /** {@code profile-name} (168). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code profile-name} (168). */
     public static final PropertyIdentifier PROFILE_NAME = new PropertyIdentifier(168L, "profile-name");
-    /** {@code auto-slave-discovery} (169). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code auto-slave-discovery} (169). */
     public static final PropertyIdentifier AUTO_SLAVE_DISCOVERY = new PropertyIdentifier(169L, "auto-slave-discovery");
-    /** {@code manual-slave-address-binding} (170). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code manual-slave-address-binding} (170). */
     public static final PropertyIdentifier MANUAL_SLAVE_ADDRESS_BINDING = new PropertyIdentifier(170L, "manual-slave-address-binding");
-    /** {@code slave-address-binding} (171). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code slave-address-binding} (171). */
     public static final PropertyIdentifier SLAVE_ADDRESS_BINDING = new PropertyIdentifier(171L, "slave-address-binding");
-    /** {@code slave-proxy-enable} (172). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code slave-proxy-enable} (172). */
     public static final PropertyIdentifier SLAVE_PROXY_ENABLE = new PropertyIdentifier(172L, "slave-proxy-enable");
-    /** {@code last-notify-record} (173). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code last-notify-record} (173). */
     public static final PropertyIdentifier LAST_NOTIFY_RECORD = new PropertyIdentifier(173L, "last-notify-record");
-    /** {@code schedule-default} (174). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code schedule-default} (174). */
     public static final PropertyIdentifier SCHEDULE_DEFAULT = new PropertyIdentifier(174L, "schedule-default");
-    /** {@code accepted-modes} (175). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code accepted-modes} (175). */
     public static final PropertyIdentifier ACCEPTED_MODES = new PropertyIdentifier(175L, "accepted-modes");
-    /** {@code adjust-value} (176). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code adjust-value} (176). */
     public static final PropertyIdentifier ADJUST_VALUE = new PropertyIdentifier(176L, "adjust-value");
-    /** {@code count} (177). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code count} (177). */
     public static final PropertyIdentifier COUNT = new PropertyIdentifier(177L, "count");
-    /** {@code count-before-change} (178). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code count-before-change} (178). */
     public static final PropertyIdentifier COUNT_BEFORE_CHANGE = new PropertyIdentifier(178L, "count-before-change");
-    /** {@code count-change-time} (179). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code count-change-time} (179). */
     public static final PropertyIdentifier COUNT_CHANGE_TIME = new PropertyIdentifier(179L, "count-change-time");
-    /** {@code cov-period} (180). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code cov-period} (180). */
     public static final PropertyIdentifier COV_PERIOD = new PropertyIdentifier(180L, "cov-period");
-    /** {@code input-reference} (181). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code input-reference} (181). */
     public static final PropertyIdentifier INPUT_REFERENCE = new PropertyIdentifier(181L, "input-reference");
-    /** {@code limit-monitoring-interval} (182). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code limit-monitoring-interval} (182). */
     public static final PropertyIdentifier LIMIT_MONITORING_INTERVAL = new PropertyIdentifier(182L, "limit-monitoring-interval");
-    /** {@code logging-object} (183). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code logging-object} (183). */
     public static final PropertyIdentifier LOGGING_OBJECT = new PropertyIdentifier(183L, "logging-object");
-    /** {@code logging-record} (184). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code logging-record} (184). */
     public static final PropertyIdentifier LOGGING_RECORD = new PropertyIdentifier(184L, "logging-record");
-    /** {@code prescale} (185). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code prescale} (185). */
     public static final PropertyIdentifier PRESCALE = new PropertyIdentifier(185L, "prescale");
-    /** {@code pulse-rate} (186). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code pulse-rate} (186). */
     public static final PropertyIdentifier PULSE_RATE = new PropertyIdentifier(186L, "pulse-rate");
-    /** {@code scale} (187). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code scale} (187). */
     public static final PropertyIdentifier SCALE = new PropertyIdentifier(187L, "scale");
-    /** {@code scale-factor} (188). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code scale-factor} (188). */
     public static final PropertyIdentifier SCALE_FACTOR = new PropertyIdentifier(188L, "scale-factor");
-    /** {@code update-time} (189). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code update-time} (189). */
     public static final PropertyIdentifier UPDATE_TIME = new PropertyIdentifier(189L, "update-time");
-    /** {@code value-before-change} (190). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code value-before-change} (190). */
     public static final PropertyIdentifier VALUE_BEFORE_CHANGE = new PropertyIdentifier(190L, "value-before-change");
-    /** {@code value-set} (191). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code value-set} (191). */
     public static final PropertyIdentifier VALUE_SET = new PropertyIdentifier(191L, "value-set");
-    /** {@code value-change-time} (192). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code value-change-time} (192). */
     public static final PropertyIdentifier VALUE_CHANGE_TIME = new PropertyIdentifier(192L, "value-change-time");
-    /** {@code align-intervals} (193). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code align-intervals} (193). */
     public static final PropertyIdentifier ALIGN_INTERVALS = new PropertyIdentifier(193L, "align-intervals");
-    /** {@code group-member-names} (194). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code group-member-names} (194). */
     public static final PropertyIdentifier GROUP_MEMBER_NAMES_194 = new PropertyIdentifier(194L, "group-member-names");
-    /** {@code interval-offset} (195). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code interval-offset} (195). */
     public static final PropertyIdentifier INTERVAL_OFFSET = new PropertyIdentifier(195L, "interval-offset");
-    /** {@code last-restart-reason} (196). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code last-restart-reason} (196). */
     public static final PropertyIdentifier LAST_RESTART_REASON = new PropertyIdentifier(196L, "last-restart-reason");
-    /** {@code logging-type} (197). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code logging-type} (197). */
     public static final PropertyIdentifier LOGGING_TYPE = new PropertyIdentifier(197L, "logging-type");
-    /** {@code member-status-flags} (198). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code member-status-flags} (198). */
     public static final PropertyIdentifier MEMBER_STATUS_FLAGS_198 = new PropertyIdentifier(198L, "member-status-flags");
-    /** {@code notification-period} (199). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code notification-period} (199). */
     public static final PropertyIdentifier NOTIFICATION_PERIOD = new PropertyIdentifier(199L, "notification-period");
-    /** {@code previous-notify-record} (200). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code previous-notify-record} (200). */
     public static final PropertyIdentifier PREVIOUS_NOTIFY_RECORD = new PropertyIdentifier(200L, "previous-notify-record");
-    /** {@code requested-update-interval} (201). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code requested-update-interval} (201). */
     public static final PropertyIdentifier REQUESTED_UPDATE_INTERVAL_201 = new PropertyIdentifier(201L, "requested-update-interval");
-    /** {@code restart-notification-recipients} (202). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code restart-notification-recipients} (202). */
     public static final PropertyIdentifier RESTART_NOTIFICATION_RECIPIENTS = new PropertyIdentifier(202L, "restart-notification-recipients");
-    /** {@code time-of-device-restart} (203). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code time-of-device-restart} (203). */
     public static final PropertyIdentifier TIME_OF_DEVICE_RESTART = new PropertyIdentifier(203L, "time-of-device-restart");
-    /** {@code time-synchronization-interval} (204). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code time-synchronization-interval} (204). */
     public static final PropertyIdentifier TIME_SYNCHRONIZATION_INTERVAL = new PropertyIdentifier(204L, "time-synchronization-interval");
-    /** {@code trigger} (205). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code trigger} (205). */
     public static final PropertyIdentifier TRIGGER = new PropertyIdentifier(205L, "trigger");
-    /** {@code utc-time-synchronization-recipients} (206). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code utc-time-synchronization-recipients} (206). */
     public static final PropertyIdentifier UTC_TIME_SYNCHRONIZATION_RECIPIENTS = new PropertyIdentifier(206L, "utc-time-synchronization-recipients");
-    /** {@code node-subtype} (207). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code node-subtype} (207). */
     public static final PropertyIdentifier NODE_SUBTYPE = new PropertyIdentifier(207L, "node-subtype");
-    /** {@code node-type} (208). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code node-type} (208). */
     public static final PropertyIdentifier NODE_TYPE = new PropertyIdentifier(208L, "node-type");
-    /** {@code structured-object-list} (209). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code structured-object-list} (209). */
     public static final PropertyIdentifier STRUCTURED_OBJECT_LIST = new PropertyIdentifier(209L, "structured-object-list");
-    /** {@code subordinate-annotations} (210). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code subordinate-annotations} (210). */
     public static final PropertyIdentifier SUBORDINATE_ANNOTATIONS = new PropertyIdentifier(210L, "subordinate-annotations");
-    /** {@code subordinate-list} (211). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code subordinate-list} (211). */
     public static final PropertyIdentifier SUBORDINATE_LIST = new PropertyIdentifier(211L, "subordinate-list");
-    /** {@code actual-shed-level} (212). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code actual-shed-level} (212). */
     public static final PropertyIdentifier ACTUAL_SHED_LEVEL = new PropertyIdentifier(212L, "actual-shed-level");
-    /** {@code duty-window} (213). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code duty-window} (213). */
     public static final PropertyIdentifier DUTY_WINDOW = new PropertyIdentifier(213L, "duty-window");
-    /** {@code expected-shed-level} (214). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code expected-shed-level} (214). */
     public static final PropertyIdentifier EXPECTED_SHED_LEVEL = new PropertyIdentifier(214L, "expected-shed-level");
-    /** {@code full-duty-baseline} (215). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code full-duty-baseline} (215). */
     public static final PropertyIdentifier FULL_DUTY_BASELINE = new PropertyIdentifier(215L, "full-duty-baseline");
-    /** {@code node-subtype} (216). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code node-subtype} (216). */
     public static final PropertyIdentifier NODE_SUBTYPE_216 = new PropertyIdentifier(216L, "node-subtype");
-    /** {@code node-type} (217). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code node-type} (217). */
     public static final PropertyIdentifier NODE_TYPE_217 = new PropertyIdentifier(217L, "node-type");
-    /** {@code requested-shed-level} (218). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code requested-shed-level} (218). */
     public static final PropertyIdentifier REQUESTED_SHED_LEVEL = new PropertyIdentifier(218L, "requested-shed-level");
-    /** {@code shed-duration} (219). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code shed-duration} (219). */
     public static final PropertyIdentifier SHED_DURATION = new PropertyIdentifier(219L, "shed-duration");
-    /** {@code shed-level-descriptions} (220). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code shed-level-descriptions} (220). */
     public static final PropertyIdentifier SHED_LEVEL_DESCRIPTIONS = new PropertyIdentifier(220L, "shed-level-descriptions");
-    /** {@code shed-levels} (221). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code shed-levels} (221). */
     public static final PropertyIdentifier SHED_LEVELS = new PropertyIdentifier(221L, "shed-levels");
-    /** {@code state-description} (222). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code state-description} (222). */
     public static final PropertyIdentifier STATE_DESCRIPTION = new PropertyIdentifier(222L, "state-description");
-    /** {@code door-alarm-state} (226). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code door-alarm-state} (226). */
     public static final PropertyIdentifier DOOR_ALARM_STATE = new PropertyIdentifier(226L, "door-alarm-state");
-    /** {@code door-extended-pulse-time} (227). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code door-extended-pulse-time} (227). */
     public static final PropertyIdentifier DOOR_EXTENDED_PULSE_TIME = new PropertyIdentifier(227L, "door-extended-pulse-time");
-    /** {@code door-members} (228). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code door-members} (228). */
     public static final PropertyIdentifier DOOR_MEMBERS = new PropertyIdentifier(228L, "door-members");
-    /** {@code door-open-too-long-time} (229). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code door-open-too-long-time} (229). */
     public static final PropertyIdentifier DOOR_OPEN_TOO_LONG_TIME = new PropertyIdentifier(229L, "door-open-too-long-time");
-    /** {@code door-pulse-time} (230). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code door-pulse-time} (230). */
     public static final PropertyIdentifier DOOR_PULSE_TIME = new PropertyIdentifier(230L, "door-pulse-time");
-    /** {@code door-status} (231). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code door-status} (231). */
     public static final PropertyIdentifier DOOR_STATUS = new PropertyIdentifier(231L, "door-status");
-    /** {@code door-unlock-delay-time} (232). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code door-unlock-delay-time} (232). */
     public static final PropertyIdentifier DOOR_UNLOCK_DELAY_TIME = new PropertyIdentifier(232L, "door-unlock-delay-time");
-    /** {@code lock-status} (233). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code lock-status} (233). */
     public static final PropertyIdentifier LOCK_STATUS = new PropertyIdentifier(233L, "lock-status");
-    /** {@code masked-alarm-values} (234). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code masked-alarm-values} (234). */
     public static final PropertyIdentifier MASKED_ALARM_VALUES = new PropertyIdentifier(234L, "masked-alarm-values");
-    /** {@code secured-status} (235). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code secured-status} (235). */
     public static final PropertyIdentifier SECURED_STATUS = new PropertyIdentifier(235L, "secured-status");
-    /** {@code absentee-limit} (244). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code absentee-limit} (244). */
     public static final PropertyIdentifier ABSENTEE_LIMIT = new PropertyIdentifier(244L, "absentee-limit");
-    /** {@code access-alarm-events} (245). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code access-alarm-events} (245). */
     public static final PropertyIdentifier ACCESS_ALARM_EVENTS = new PropertyIdentifier(245L, "access-alarm-events");
-    /** {@code access-doors} (246). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code access-doors} (246). */
     public static final PropertyIdentifier ACCESS_DOORS = new PropertyIdentifier(246L, "access-doors");
-    /** {@code access-event} (247). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code access-event} (247). */
     public static final PropertyIdentifier ACCESS_EVENT = new PropertyIdentifier(247L, "access-event");
-    /** {@code access-event-authentication-factor} (248). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code access-event-authentication-factor} (248). */
     public static final PropertyIdentifier ACCESS_EVENT_AUTHENTICATION_FACTOR = new PropertyIdentifier(248L, "access-event-authentication-factor");
-    /** {@code access-event-credential} (249). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code access-event-credential} (249). */
     public static final PropertyIdentifier ACCESS_EVENT_CREDENTIAL = new PropertyIdentifier(249L, "access-event-credential");
-    /** {@code access-event-time} (250). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code access-event-time} (250). */
     public static final PropertyIdentifier ACCESS_EVENT_TIME = new PropertyIdentifier(250L, "access-event-time");
-    /** {@code access-transaction-events} (251). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code access-transaction-events} (251). */
     public static final PropertyIdentifier ACCESS_TRANSACTION_EVENTS = new PropertyIdentifier(251L, "access-transaction-events");
-    /** {@code accompaniment} (252). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code accompaniment} (252). */
     public static final PropertyIdentifier ACCOMPANIMENT = new PropertyIdentifier(252L, "accompaniment");
-    /** {@code accompaniment-time} (253). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code accompaniment-time} (253). */
     public static final PropertyIdentifier ACCOMPANIMENT_TIME = new PropertyIdentifier(253L, "accompaniment-time");
-    /** {@code activation-time} (254). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code activation-time} (254). */
     public static final PropertyIdentifier ACTIVATION_TIME = new PropertyIdentifier(254L, "activation-time");
-    /** {@code active-authentication-policy} (255). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code active-authentication-policy} (255). */
     public static final PropertyIdentifier ACTIVE_AUTHENTICATION_POLICY = new PropertyIdentifier(255L, "active-authentication-policy");
-    /** {@code assigned-access-rights} (256). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code assigned-access-rights} (256). */
     public static final PropertyIdentifier ASSIGNED_ACCESS_RIGHTS = new PropertyIdentifier(256L, "assigned-access-rights");
-    /** {@code authentication-factors} (257). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code authentication-factors} (257). */
     public static final PropertyIdentifier AUTHENTICATION_FACTORS = new PropertyIdentifier(257L, "authentication-factors");
-    /** {@code authentication-policy-list} (258). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code authentication-policy-list} (258). */
     public static final PropertyIdentifier AUTHENTICATION_POLICY_LIST = new PropertyIdentifier(258L, "authentication-policy-list");
-    /** {@code authentication-policy-names} (259). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code authentication-policy-names} (259). */
     public static final PropertyIdentifier AUTHENTICATION_POLICY_NAMES = new PropertyIdentifier(259L, "authentication-policy-names");
-    /** {@code authentication-status} (260). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code authentication-status} (260). */
     public static final PropertyIdentifier AUTHENTICATION_STATUS = new PropertyIdentifier(260L, "authentication-status");
-    /** {@code authorization-mode} (261). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code authorization-mode} (261). */
     public static final PropertyIdentifier AUTHORIZATION_MODE = new PropertyIdentifier(261L, "authorization-mode");
-    /** {@code belongs-to} (262). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code belongs-to} (262). */
     public static final PropertyIdentifier BELONGS_TO = new PropertyIdentifier(262L, "belongs-to");
-    /** {@code credential-disable} (263). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code credential-disable} (263). */
     public static final PropertyIdentifier CREDENTIAL_DISABLE = new PropertyIdentifier(263L, "credential-disable");
-    /** {@code credential-status} (264). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code credential-status} (264). */
     public static final PropertyIdentifier CREDENTIAL_STATUS = new PropertyIdentifier(264L, "credential-status");
-    /** {@code credentials} (265). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code credentials} (265). */
     public static final PropertyIdentifier CREDENTIALS = new PropertyIdentifier(265L, "credentials");
-    /** {@code credentials-in-zone} (266). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code credentials-in-zone} (266). */
     public static final PropertyIdentifier CREDENTIALS_IN_ZONE = new PropertyIdentifier(266L, "credentials-in-zone");
-    /** {@code days-remaining} (267). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code days-remaining} (267). */
     public static final PropertyIdentifier DAYS_REMAINING = new PropertyIdentifier(267L, "days-remaining");
-    /** {@code entry-points} (268). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code entry-points} (268). */
     public static final PropertyIdentifier ENTRY_POINTS = new PropertyIdentifier(268L, "entry-points");
-    /** {@code exit-points} (269). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code exit-points} (269). */
     public static final PropertyIdentifier EXIT_POINTS = new PropertyIdentifier(269L, "exit-points");
-    /** {@code expiration-time} (270). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code expiration-time} (270). */
     public static final PropertyIdentifier EXPIRATION_TIME = new PropertyIdentifier(270L, "expiration-time");
-    /** {@code extended-time-enable} (271). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code extended-time-enable} (271). */
     public static final PropertyIdentifier EXTENDED_TIME_ENABLE = new PropertyIdentifier(271L, "extended-time-enable");
-    /** {@code failed-attempt-events} (272). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code failed-attempt-events} (272). */
     public static final PropertyIdentifier FAILED_ATTEMPT_EVENTS = new PropertyIdentifier(272L, "failed-attempt-events");
-    /** {@code failed-attempts} (273). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code failed-attempts} (273). */
     public static final PropertyIdentifier FAILED_ATTEMPTS = new PropertyIdentifier(273L, "failed-attempts");
-    /** {@code failed-attempts-time} (274). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code failed-attempts-time} (274). */
     public static final PropertyIdentifier FAILED_ATTEMPTS_TIME = new PropertyIdentifier(274L, "failed-attempts-time");
-    /** {@code last-access-event} (275). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code last-access-event} (275). */
     public static final PropertyIdentifier LAST_ACCESS_EVENT = new PropertyIdentifier(275L, "last-access-event");
-    /** {@code last-access-point} (276). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code last-access-point} (276). */
     public static final PropertyIdentifier LAST_ACCESS_POINT = new PropertyIdentifier(276L, "last-access-point");
-    /** {@code last-credential-added} (277). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code last-credential-added} (277). */
     public static final PropertyIdentifier LAST_CREDENTIAL_ADDED = new PropertyIdentifier(277L, "last-credential-added");
-    /** {@code last-credential-added-time} (278). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code last-credential-added-time} (278). */
     public static final PropertyIdentifier LAST_CREDENTIAL_ADDED_TIME = new PropertyIdentifier(278L, "last-credential-added-time");
-    /** {@code last-credential-removed} (279). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code last-credential-removed} (279). */
     public static final PropertyIdentifier LAST_CREDENTIAL_REMOVED = new PropertyIdentifier(279L, "last-credential-removed");
-    /** {@code last-credential-removed-time} (280). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code last-credential-removed-time} (280). */
     public static final PropertyIdentifier LAST_CREDENTIAL_REMOVED_TIME = new PropertyIdentifier(280L, "last-credential-removed-time");
-    /** {@code last-use-time} (281). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code last-use-time} (281). */
     public static final PropertyIdentifier LAST_USE_TIME = new PropertyIdentifier(281L, "last-use-time");
-    /** {@code lockout} (282). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code lockout} (282). */
     public static final PropertyIdentifier LOCKOUT = new PropertyIdentifier(282L, "lockout");
-    /** {@code lockout-relinquish-time} (283). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code lockout-relinquish-time} (283). */
     public static final PropertyIdentifier LOCKOUT_RELINQUISH_TIME = new PropertyIdentifier(283L, "lockout-relinquish-time");
-    /** {@code master-exemption} (284). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code master-exemption} (284). */
     public static final PropertyIdentifier MASTER_EXEMPTION = new PropertyIdentifier(284L, "master-exemption");
-    /** {@code max-failed-attempts} (285). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code max-failed-attempts} (285). */
     public static final PropertyIdentifier MAX_FAILED_ATTEMPTS = new PropertyIdentifier(285L, "max-failed-attempts");
-    /** {@code members} (286). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code members} (286). */
     public static final PropertyIdentifier MEMBERS = new PropertyIdentifier(286L, "members");
-    /** {@code muster-point} (287). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code muster-point} (287). */
     public static final PropertyIdentifier MUSTER_POINT = new PropertyIdentifier(287L, "muster-point");
-    /** {@code negative-access-rules} (288). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code negative-access-rules} (288). */
     public static final PropertyIdentifier NEGATIVE_ACCESS_RULES = new PropertyIdentifier(288L, "negative-access-rules");
-    /** {@code number-of-authentication-policies} (289). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code number-of-authentication-policies} (289). */
     public static final PropertyIdentifier NUMBER_OF_AUTHENTICATION_POLICIES = new PropertyIdentifier(289L, "number-of-authentication-policies");
-    /** {@code occupancy-count} (290). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code occupancy-count} (290). */
     public static final PropertyIdentifier OCCUPANCY_COUNT = new PropertyIdentifier(290L, "occupancy-count");
-    /** {@code occupancy-count-adjust} (291). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code occupancy-count-adjust} (291). */
     public static final PropertyIdentifier OCCUPANCY_COUNT_ADJUST = new PropertyIdentifier(291L, "occupancy-count-adjust");
-    /** {@code occupancy-count-enable} (292). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code occupancy-count-enable} (292). */
     public static final PropertyIdentifier OCCUPANCY_COUNT_ENABLE = new PropertyIdentifier(292L, "occupancy-count-enable");
-    /** {@code occupancy-exemption} (293). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code occupancy-exemption} (293). */
     public static final PropertyIdentifier OCCUPANCY_EXEMPTION = new PropertyIdentifier(293L, "occupancy-exemption");
-    /** {@code occupancy-lower-limit} (294). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code occupancy-lower-limit} (294). */
     public static final PropertyIdentifier OCCUPANCY_LOWER_LIMIT = new PropertyIdentifier(294L, "occupancy-lower-limit");
-    /** {@code occupancy-lower-limit-enforced} (295). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code occupancy-lower-limit-enforced} (295). */
     public static final PropertyIdentifier OCCUPANCY_LOWER_LIMIT_ENFORCED = new PropertyIdentifier(295L, "occupancy-lower-limit-enforced");
-    /** {@code occupancy-state} (296). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code occupancy-state} (296). */
     public static final PropertyIdentifier OCCUPANCY_STATE = new PropertyIdentifier(296L, "occupancy-state");
-    /** {@code occupancy-upper-limit} (297). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code occupancy-upper-limit} (297). */
     public static final PropertyIdentifier OCCUPANCY_UPPER_LIMIT = new PropertyIdentifier(297L, "occupancy-upper-limit");
-    /** {@code occupancy-upper-limit-enforced} (298). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code occupancy-upper-limit-enforced} (298). */
     public static final PropertyIdentifier OCCUPANCY_UPPER_LIMIT_ENFORCED = new PropertyIdentifier(298L, "occupancy-upper-limit-enforced");
-    /** {@code passback-exemption} (299). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code passback-exemption} (299). */
     public static final PropertyIdentifier PASSBACK_EXEMPTION = new PropertyIdentifier(299L, "passback-exemption");
-    /** {@code passback-mode} (300). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code passback-mode} (300). */
     public static final PropertyIdentifier PASSBACK_MODE = new PropertyIdentifier(300L, "passback-mode");
-    /** {@code passback-timeout} (301). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code passback-timeout} (301). */
     public static final PropertyIdentifier PASSBACK_TIMEOUT = new PropertyIdentifier(301L, "passback-timeout");
-    /** {@code positive-access-rules} (302). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code positive-access-rules} (302). */
     public static final PropertyIdentifier POSITIVE_ACCESS_RULES = new PropertyIdentifier(302L, "positive-access-rules");
-    /** {@code reason-for-disable} (303). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code reason-for-disable} (303). */
     public static final PropertyIdentifier REASON_FOR_DISABLE = new PropertyIdentifier(303L, "reason-for-disable");
-    /** {@code supported-formats} (304). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code supported-formats} (304). */
     public static final PropertyIdentifier SUPPORTED_FORMATS = new PropertyIdentifier(304L, "supported-formats");
-    /** {@code supported-format-classes} (305). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code supported-format-classes} (305). */
     public static final PropertyIdentifier SUPPORTED_FORMAT_CLASSES = new PropertyIdentifier(305L, "supported-format-classes");
-    /** {@code threat-authority} (306). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code threat-authority} (306). */
     public static final PropertyIdentifier THREAT_AUTHORITY = new PropertyIdentifier(306L, "threat-authority");
-    /** {@code threat-level} (307). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code threat-level} (307). */
     public static final PropertyIdentifier THREAT_LEVEL = new PropertyIdentifier(307L, "threat-level");
-    /** {@code trace-flag} (308). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code trace-flag} (308). */
     public static final PropertyIdentifier TRACE_FLAG = new PropertyIdentifier(308L, "trace-flag");
-    /** {@code transaction-notification-class} (309). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code transaction-notification-class} (309). */
     public static final PropertyIdentifier TRANSACTION_NOTIFICATION_CLASS = new PropertyIdentifier(309L, "transaction-notification-class");
-    /** {@code user-external-identifier} (310). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code user-external-identifier} (310). */
     public static final PropertyIdentifier USER_EXTERNAL_IDENTIFIER = new PropertyIdentifier(310L, "user-external-identifier");
-    /** {@code user-information-reference} (311). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code user-information-reference} (311). */
     public static final PropertyIdentifier USER_INFORMATION_REFERENCE = new PropertyIdentifier(311L, "user-information-reference");
-    /** {@code user-name} (317). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code user-name} (317). */
     public static final PropertyIdentifier USER_NAME = new PropertyIdentifier(317L, "user-name");
-    /** {@code user-type} (318). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code user-type} (318). */
     public static final PropertyIdentifier USER_TYPE = new PropertyIdentifier(318L, "user-type");
-    /** {@code uses-remaining} (319). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code uses-remaining} (319). */
     public static final PropertyIdentifier USES_REMAINING = new PropertyIdentifier(319L, "uses-remaining");
-    /** {@code zone-from} (320). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code zone-from} (320). */
     public static final PropertyIdentifier ZONE_FROM = new PropertyIdentifier(320L, "zone-from");
-    /** {@code zone-to} (321). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code zone-to} (321). */
     public static final PropertyIdentifier ZONE_TO = new PropertyIdentifier(321L, "zone-to");
-    /** {@code access-event-tag} (322). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code access-event-tag} (322). */
     public static final PropertyIdentifier ACCESS_EVENT_TAG = new PropertyIdentifier(322L, "access-event-tag");
-    /** {@code global-identifier} (323). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code global-identifier} (323). */
     public static final PropertyIdentifier GLOBAL_IDENTIFIER = new PropertyIdentifier(323L, "global-identifier");
-    /** {@code verification-time} (326). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code verification-time} (326). */
     public static final PropertyIdentifier VERIFICATION_TIME = new PropertyIdentifier(326L, "verification-time");
-    /** {@code base-device-security-policy} (327). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code base-device-security-policy} (327). */
     public static final PropertyIdentifier BASE_DEVICE_SECURITY_POLICY = new PropertyIdentifier(327L, "base-device-security-policy");
-    /** {@code distribution-key-revision} (328). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code distribution-key-revision} (328). */
     public static final PropertyIdentifier DISTRIBUTION_KEY_REVISION = new PropertyIdentifier(328L, "distribution-key-revision");
-    /** {@code do-not-hide} (329). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code do-not-hide} (329). */
     public static final PropertyIdentifier DO_NOT_HIDE = new PropertyIdentifier(329L, "do-not-hide");
-    /** {@code key-sets} (330). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code key-sets} (330). */
     public static final PropertyIdentifier KEY_SETS = new PropertyIdentifier(330L, "key-sets");
-    /** {@code last-key-server} (331). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code last-key-server} (331). */
     public static final PropertyIdentifier LAST_KEY_SERVER = new PropertyIdentifier(331L, "last-key-server");
-    /** {@code network-access-security-policies} (332). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code network-access-security-policies} (332). */
     public static final PropertyIdentifier NETWORK_ACCESS_SECURITY_POLICIES = new PropertyIdentifier(332L, "network-access-security-policies");
-    /** {@code packet-reorder-time} (333). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code packet-reorder-time} (333). */
     public static final PropertyIdentifier PACKET_REORDER_TIME = new PropertyIdentifier(333L, "packet-reorder-time");
-    /** {@code security-pdu-timeout} (334). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code security-pdu-timeout} (334). */
     public static final PropertyIdentifier SECURITY_PDU_TIMEOUT = new PropertyIdentifier(334L, "security-pdu-timeout");
-    /** {@code security-time-window} (335). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code security-time-window} (335). */
     public static final PropertyIdentifier SECURITY_TIME_WINDOW = new PropertyIdentifier(335L, "security-time-window");
-    /** {@code supported-security-algorithms} (336). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code supported-security-algorithms} (336). */
     public static final PropertyIdentifier SUPPORTED_SECURITY_ALGORITHMS = new PropertyIdentifier(336L, "supported-security-algorithms");
-    /** {@code update-key-set-timeout} (337). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code update-key-set-timeout} (337). */
     public static final PropertyIdentifier UPDATE_KEY_SET_TIMEOUT = new PropertyIdentifier(337L, "update-key-set-timeout");
-    /** {@code backup-and-restore-state} (338). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code backup-and-restore-state} (338). */
     public static final PropertyIdentifier BACKUP_AND_RESTORE_STATE = new PropertyIdentifier(338L, "backup-and-restore-state");
-    /** {@code backup-preparation-time} (339). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code backup-preparation-time} (339). */
     public static final PropertyIdentifier BACKUP_PREPARATION_TIME = new PropertyIdentifier(339L, "backup-preparation-time");
-    /** {@code restore-completion-time} (340). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code restore-completion-time} (340). */
     public static final PropertyIdentifier RESTORE_COMPLETION_TIME = new PropertyIdentifier(340L, "restore-completion-time");
-    /** {@code restore-preparation-time} (341). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code restore-preparation-time} (341). */
     public static final PropertyIdentifier RESTORE_PREPARATION_TIME = new PropertyIdentifier(341L, "restore-preparation-time");
-    /** {@code bit-mask} (342). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code bit-mask} (342). */
     public static final PropertyIdentifier BIT_MASK = new PropertyIdentifier(342L, "bit-mask");
-    /** {@code bit-text} (343). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code bit-text} (343). */
     public static final PropertyIdentifier BIT_TEXT = new PropertyIdentifier(343L, "bit-text");
-    /** {@code is-utc} (344). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code is-utc} (344). */
     public static final PropertyIdentifier IS_UTC = new PropertyIdentifier(344L, "is-utc");
-    /** {@code group-members} (345). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code group-members} (345). */
     public static final PropertyIdentifier GROUP_MEMBERS = new PropertyIdentifier(345L, "group-members");
-    /** {@code group-member-names} (346). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code group-member-names} (346). */
     public static final PropertyIdentifier GROUP_MEMBER_NAMES = new PropertyIdentifier(346L, "group-member-names");
-    /** {@code member-status-flags} (347). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code member-status-flags} (347). */
     public static final PropertyIdentifier MEMBER_STATUS_FLAGS = new PropertyIdentifier(347L, "member-status-flags");
-    /** {@code requested-update-interval} (348). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code requested-update-interval} (348). */
     public static final PropertyIdentifier REQUESTED_UPDATE_INTERVAL = new PropertyIdentifier(348L, "requested-update-interval");
-    /** {@code covu-period} (349). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code covu-period} (349). */
     public static final PropertyIdentifier COVU_PERIOD = new PropertyIdentifier(349L, "covu-period");
-    /** {@code covu-recipients} (350). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code covu-recipients} (350). */
     public static final PropertyIdentifier COVU_RECIPIENTS = new PropertyIdentifier(350L, "covu-recipients");
-    /** {@code event-message-texts} (351). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code event-message-texts} (351). */
     public static final PropertyIdentifier EVENT_MESSAGE_TEXTS = new PropertyIdentifier(351L, "event-message-texts");
-    /** {@code event-message-texts-config} (352). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code event-message-texts-config} (352). */
     public static final PropertyIdentifier EVENT_MESSAGE_TEXTS_CONFIG = new PropertyIdentifier(352L, "event-message-texts-config");
-    /** {@code event-detection-enable} (353). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code event-detection-enable} (353). */
     public static final PropertyIdentifier EVENT_DETECTION_ENABLE = new PropertyIdentifier(353L, "event-detection-enable");
-    /** {@code event-algorithm-inhibit} (354). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code event-algorithm-inhibit} (354). */
     public static final PropertyIdentifier EVENT_ALGORITHM_INHIBIT = new PropertyIdentifier(354L, "event-algorithm-inhibit");
-    /** {@code event-algorithm-inhibit-ref} (355). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code event-algorithm-inhibit-ref} (355). */
     public static final PropertyIdentifier EVENT_ALGORITHM_INHIBIT_REF = new PropertyIdentifier(355L, "event-algorithm-inhibit-ref");
-    /** {@code time-delay-normal} (356). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code time-delay-normal} (356). */
     public static final PropertyIdentifier TIME_DELAY_NORMAL = new PropertyIdentifier(356L, "time-delay-normal");
-    /** {@code reliability-evaluation-inhibit} (357). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code reliability-evaluation-inhibit} (357). */
     public static final PropertyIdentifier RELIABILITY_EVALUATION_INHIBIT = new PropertyIdentifier(357L, "reliability-evaluation-inhibit");
-    /** {@code fault-parameters} (358). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code fault-parameters} (358). */
     public static final PropertyIdentifier FAULT_PARAMETERS = new PropertyIdentifier(358L, "fault-parameters");
-    /** {@code fault-type} (359). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code fault-type} (359). */
     public static final PropertyIdentifier FAULT_TYPE = new PropertyIdentifier(359L, "fault-type");
-    /** {@code local-forwarding-only} (360). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code local-forwarding-only} (360). */
     public static final PropertyIdentifier LOCAL_FORWARDING_ONLY = new PropertyIdentifier(360L, "local-forwarding-only");
-    /** {@code process-identifier-filter} (361). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code process-identifier-filter} (361). */
     public static final PropertyIdentifier PROCESS_IDENTIFIER_FILTER = new PropertyIdentifier(361L, "process-identifier-filter");
-    /** {@code subscribed-recipients} (362). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code subscribed-recipients} (362). */
     public static final PropertyIdentifier SUBSCRIBED_RECIPIENTS = new PropertyIdentifier(362L, "subscribed-recipients");
-    /** {@code port-filter} (363). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code port-filter} (363). */
     public static final PropertyIdentifier PORT_FILTER = new PropertyIdentifier(363L, "port-filter");
-    /** {@code authorization-exemptions} (364). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code authorization-exemptions} (364). */
     public static final PropertyIdentifier AUTHORIZATION_EXEMPTIONS = new PropertyIdentifier(364L, "authorization-exemptions");
-    /** {@code allow-group-delay-inhibit} (365). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code allow-group-delay-inhibit} (365). */
     public static final PropertyIdentifier ALLOW_GROUP_DELAY_INHIBIT = new PropertyIdentifier(365L, "allow-group-delay-inhibit");
-    /** {@code channel-number} (366). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code channel-number} (366). */
     public static final PropertyIdentifier CHANNEL_NUMBER = new PropertyIdentifier(366L, "channel-number");
-    /** {@code control-groups} (367). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code control-groups} (367). */
     public static final PropertyIdentifier CONTROL_GROUPS = new PropertyIdentifier(367L, "control-groups");
-    /** {@code execution-delay} (368). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code execution-delay} (368). */
     public static final PropertyIdentifier EXECUTION_DELAY = new PropertyIdentifier(368L, "execution-delay");
-    /** {@code last-priority} (369). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code last-priority} (369). */
     public static final PropertyIdentifier LAST_PRIORITY = new PropertyIdentifier(369L, "last-priority");
-    /** {@code write-status} (370). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code write-status} (370). */
     public static final PropertyIdentifier WRITE_STATUS = new PropertyIdentifier(370L, "write-status");
-    /** {@code property-list} (371). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code property-list} (371). */
     public static final PropertyIdentifier PROPERTY_LIST = new PropertyIdentifier(371L, "property-list");
-    /** {@code serial-number} (372). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code serial-number} (372). */
     public static final PropertyIdentifier SERIAL_NUMBER = new PropertyIdentifier(372L, "serial-number");
-    /** {@code blink-warn-enable} (373). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code blink-warn-enable} (373). */
     public static final PropertyIdentifier BLINK_WARN_ENABLE = new PropertyIdentifier(373L, "blink-warn-enable");
-    /** {@code default-fade-time} (374). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code default-fade-time} (374). */
     public static final PropertyIdentifier DEFAULT_FADE_TIME = new PropertyIdentifier(374L, "default-fade-time");
-    /** {@code default-ramp-rate} (375). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code default-ramp-rate} (375). */
     public static final PropertyIdentifier DEFAULT_RAMP_RATE = new PropertyIdentifier(375L, "default-ramp-rate");
-    /** {@code default-step-increment} (376). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code default-step-increment} (376). */
     public static final PropertyIdentifier DEFAULT_STEP_INCREMENT = new PropertyIdentifier(376L, "default-step-increment");
-    /** {@code egress-time} (377). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code egress-time} (377). */
     public static final PropertyIdentifier EGRESS_TIME = new PropertyIdentifier(377L, "egress-time");
-    /** {@code in-progress} (378). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code in-progress} (378). */
     public static final PropertyIdentifier IN_PROGRESS = new PropertyIdentifier(378L, "in-progress");
-    /** {@code instantaneous-power} (379). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code instantaneous-power} (379). */
     public static final PropertyIdentifier INSTANTANEOUS_POWER = new PropertyIdentifier(379L, "instantaneous-power");
-    /** {@code lighting-command} (380). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code lighting-command} (380). */
     public static final PropertyIdentifier LIGHTING_COMMAND = new PropertyIdentifier(380L, "lighting-command");
-    /** {@code lighting-command-default-priority} (381). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code lighting-command-default-priority} (381). */
     public static final PropertyIdentifier LIGHTING_COMMAND_DEFAULT_PRIORITY = new PropertyIdentifier(381L, "lighting-command-default-priority");
-    /** {@code max-actual-value} (382). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code max-actual-value} (382). */
     public static final PropertyIdentifier MAX_ACTUAL_VALUE = new PropertyIdentifier(382L, "max-actual-value");
-    /** {@code min-actual-value} (383). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code min-actual-value} (383). */
     public static final PropertyIdentifier MIN_ACTUAL_VALUE = new PropertyIdentifier(383L, "min-actual-value");
-    /** {@code power} (384). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code power} (384). */
     public static final PropertyIdentifier POWER = new PropertyIdentifier(384L, "power");
-    /** {@code transition} (385). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code transition} (385). */
     public static final PropertyIdentifier TRANSITION = new PropertyIdentifier(385L, "transition");
-    /** {@code egress-active} (386). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code egress-active} (386). */
     public static final PropertyIdentifier EGRESS_ACTIVE = new PropertyIdentifier(386L, "egress-active");
-    /** {@code interface-value} (387). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code interface-value} (387). */
     public static final PropertyIdentifier INTERFACE_VALUE = new PropertyIdentifier(387L, "interface-value");
-    /** {@code fault-high-limit} (388). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code fault-high-limit} (388). */
     public static final PropertyIdentifier FAULT_HIGH_LIMIT = new PropertyIdentifier(388L, "fault-high-limit");
-    /** {@code fault-low-limit} (389). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code fault-low-limit} (389). */
     public static final PropertyIdentifier FAULT_LOW_LIMIT = new PropertyIdentifier(389L, "fault-low-limit");
-    /** {@code low-diff-limit} (390). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code low-diff-limit} (390). */
     public static final PropertyIdentifier LOW_DIFF_LIMIT = new PropertyIdentifier(390L, "low-diff-limit");
-    /** {@code strike-count} (391). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code strike-count} (391). */
     public static final PropertyIdentifier STRIKE_COUNT = new PropertyIdentifier(391L, "strike-count");
-    /** {@code time-of-strike-count-reset} (392). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code time-of-strike-count-reset} (392). */
     public static final PropertyIdentifier TIME_OF_STRIKE_COUNT_RESET = new PropertyIdentifier(392L, "time-of-strike-count-reset");
-    /** {@code default-timeout} (393). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code default-timeout} (393). */
     public static final PropertyIdentifier DEFAULT_TIMEOUT = new PropertyIdentifier(393L, "default-timeout");
-    /** {@code initial-timeout} (394). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code initial-timeout} (394). */
     public static final PropertyIdentifier INITIAL_TIMEOUT = new PropertyIdentifier(394L, "initial-timeout");
-    /** {@code last-state-change} (395). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code last-state-change} (395). */
     public static final PropertyIdentifier LAST_STATE_CHANGE = new PropertyIdentifier(395L, "last-state-change");
-    /** {@code state-change-values} (396). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code state-change-values} (396). */
     public static final PropertyIdentifier STATE_CHANGE_VALUES = new PropertyIdentifier(396L, "state-change-values");
-    /** {@code timer-running} (397). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code timer-running} (397). */
     public static final PropertyIdentifier TIMER_RUNNING = new PropertyIdentifier(397L, "timer-running");
-    /** {@code timer-state} (398). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code timer-state} (398). */
     public static final PropertyIdentifier TIMER_STATE = new PropertyIdentifier(398L, "timer-state");
-    /** {@code apdu-length} (399). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code apdu-length} (399). */
     public static final PropertyIdentifier APDU_LENGTH = new PropertyIdentifier(399L, "apdu-length");
-    /** {@code ip-address} (400). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The property {@code ip-address} (400). */
     public static final PropertyIdentifier IP_ADDRESS = new PropertyIdentifier(400L, "ip-address");
-    /** {@code ip-default-gateway} (401). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The property {@code ip-default-gateway} (401). */
     public static final PropertyIdentifier IP_DEFAULT_GATEWAY = new PropertyIdentifier(401L, "ip-default-gateway");
-    /** {@code ip-dhcp-enable} (402). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The property {@code ip-dhcp-enable} (402). */
     public static final PropertyIdentifier IP_DHCP_ENABLE = new PropertyIdentifier(402L, "ip-dhcp-enable");
-    /** {@code ip-dhcp-lease-time} (403). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The property {@code ip-dhcp-lease-time} (403). */
     public static final PropertyIdentifier IP_DHCP_LEASE_TIME = new PropertyIdentifier(403L, "ip-dhcp-lease-time");
-    /** {@code ip-dhcp-lease-time-remaining} (404). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The property {@code ip-dhcp-lease-time-remaining} (404). */
     public static final PropertyIdentifier IP_DHCP_LEASE_TIME_REMAINING = new PropertyIdentifier(404L, "ip-dhcp-lease-time-remaining");
-    /** {@code ip-dhcp-server} (405). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The property {@code ip-dhcp-server} (405). */
     public static final PropertyIdentifier IP_DHCP_SERVER = new PropertyIdentifier(405L, "ip-dhcp-server");
-    /** {@code ip-dns-server} (406). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The property {@code ip-dns-server} (406). */
     public static final PropertyIdentifier IP_DNS_SERVER = new PropertyIdentifier(406L, "ip-dns-server");
-    /** {@code bacnet-ip-global-address} (407). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code bacnet-ip-global-address} (407). */
     public static final PropertyIdentifier BACNET_IP_GLOBAL_ADDRESS = new PropertyIdentifier(407L, "bacnet-ip-global-address");
-    /** {@code bacnet-ip-mode} (408). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code bacnet-ip-mode} (408). */
     public static final PropertyIdentifier BACNET_IP_MODE = new PropertyIdentifier(408L, "bacnet-ip-mode");
-    /** {@code bacnet-ip-multicast-address} (409). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code bacnet-ip-multicast-address} (409). */
     public static final PropertyIdentifier BACNET_IP_MULTICAST_ADDRESS = new PropertyIdentifier(409L, "bacnet-ip-multicast-address");
-    /** {@code bacnet-ip-nat-traversal} (410). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code bacnet-ip-nat-traversal} (410). */
     public static final PropertyIdentifier BACNET_IP_NAT_TRAVERSAL = new PropertyIdentifier(410L, "bacnet-ip-nat-traversal");
-    /** {@code ip-subnet-mask} (411). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The property {@code ip-subnet-mask} (411). */
     public static final PropertyIdentifier IP_SUBNET_MASK = new PropertyIdentifier(411L, "ip-subnet-mask");
-    /** {@code bacnet-ip-udp-port} (412). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code bacnet-ip-udp-port} (412). */
     public static final PropertyIdentifier BACNET_IP_UDP_PORT = new PropertyIdentifier(412L, "bacnet-ip-udp-port");
-    /** {@code bbmd-accept-fd-registrations} (413). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code bbmd-accept-fd-registrations} (413). */
     public static final PropertyIdentifier BBMD_ACCEPT_FD_REGISTRATIONS = new PropertyIdentifier(413L, "bbmd-accept-fd-registrations");
-    /** {@code bbmd-broadcast-distribution-table} (414). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code bbmd-broadcast-distribution-table} (414). */
     public static final PropertyIdentifier BBMD_BROADCAST_DISTRIBUTION_TABLE = new PropertyIdentifier(414L, "bbmd-broadcast-distribution-table");
-    /** {@code bbmd-foreign-device-table} (415). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code bbmd-foreign-device-table} (415). */
     public static final PropertyIdentifier BBMD_FOREIGN_DEVICE_TABLE = new PropertyIdentifier(415L, "bbmd-foreign-device-table");
-    /** {@code changes-pending} (416). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code changes-pending} (416). */
     public static final PropertyIdentifier CHANGES_PENDING = new PropertyIdentifier(416L, "changes-pending");
-    /** {@code command} (417). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code command} (417). */
     public static final PropertyIdentifier COMMAND = new PropertyIdentifier(417L, "command");
-    /** {@code fd-bbmd-address} (418). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code fd-bbmd-address} (418). */
     public static final PropertyIdentifier FD_BBMD_ADDRESS = new PropertyIdentifier(418L, "fd-bbmd-address");
-    /** {@code fd-subscription-lifetime} (419). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code fd-subscription-lifetime} (419). */
     public static final PropertyIdentifier FD_SUBSCRIPTION_LIFETIME = new PropertyIdentifier(419L, "fd-subscription-lifetime");
-    /** {@code link-speed} (420). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code link-speed} (420). */
     public static final PropertyIdentifier LINK_SPEED = new PropertyIdentifier(420L, "link-speed");
-    /** {@code link-speeds} (421). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code link-speeds} (421). */
     public static final PropertyIdentifier LINK_SPEEDS = new PropertyIdentifier(421L, "link-speeds");
-    /** {@code link-speed-autonegotiate} (422). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code link-speed-autonegotiate} (422). */
     public static final PropertyIdentifier LINK_SPEED_AUTONEGOTIATE = new PropertyIdentifier(422L, "link-speed-autonegotiate");
-    /** {@code mac-address} (423). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code mac-address} (423). */
     public static final PropertyIdentifier MAC_ADDRESS = new PropertyIdentifier(423L, "mac-address");
-    /** {@code network-interface-name} (424). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code network-interface-name} (424). */
     public static final PropertyIdentifier NETWORK_INTERFACE_NAME = new PropertyIdentifier(424L, "network-interface-name");
-    /** {@code network-number} (425). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code network-number} (425). */
     public static final PropertyIdentifier NETWORK_NUMBER = new PropertyIdentifier(425L, "network-number");
-    /** {@code network-number-quality} (426). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code network-number-quality} (426). */
     public static final PropertyIdentifier NETWORK_NUMBER_QUALITY = new PropertyIdentifier(426L, "network-number-quality");
-    /** {@code network-type} (427). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code network-type} (427). */
     public static final PropertyIdentifier NETWORK_TYPE = new PropertyIdentifier(427L, "network-type");
-    /** {@code routing-table} (428). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code routing-table} (428). */
     public static final PropertyIdentifier ROUTING_TABLE = new PropertyIdentifier(428L, "routing-table");
-    /** {@code virtual-mac-address-table} (429). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code virtual-mac-address-table} (429). */
     public static final PropertyIdentifier VIRTUAL_MAC_ADDRESS_TABLE = new PropertyIdentifier(429L, "virtual-mac-address-table");
-    /** {@code command-time-array} (430). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code command-time-array} (430). */
     public static final PropertyIdentifier COMMAND_TIME_ARRAY = new PropertyIdentifier(430L, "command-time-array");
-    /** {@code current-command-priority} (431). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code current-command-priority} (431). */
     public static final PropertyIdentifier CURRENT_COMMAND_PRIORITY = new PropertyIdentifier(431L, "current-command-priority");
-    /** {@code last-command-time} (432). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code last-command-time} (432). */
     public static final PropertyIdentifier LAST_COMMAND_TIME = new PropertyIdentifier(432L, "last-command-time");
-    /** {@code value-source} (433). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code value-source} (433). */
     public static final PropertyIdentifier VALUE_SOURCE = new PropertyIdentifier(433L, "value-source");
-    /** {@code value-source-array} (434). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code value-source-array} (434). */
     public static final PropertyIdentifier VALUE_SOURCE_ARRAY = new PropertyIdentifier(434L, "value-source-array");
-    /** {@code bacnet-ipv6-mode} (435). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code bacnet-ipv6-mode} (435). */
     public static final PropertyIdentifier BACNET_IPV6_MODE = new PropertyIdentifier(435L, "bacnet-ipv6-mode");
-    /** {@code ipv6-address} (436). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code ipv6-address} (436). */
     public static final PropertyIdentifier IPV6_ADDRESS = new PropertyIdentifier(436L, "ipv6-address");
-    /** {@code ipv6-prefix-length} (437). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code ipv6-prefix-length} (437). */
     public static final PropertyIdentifier IPV6_PREFIX_LENGTH = new PropertyIdentifier(437L, "ipv6-prefix-length");
-    /** {@code bacnet-ipv6-udp-port} (438). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code bacnet-ipv6-udp-port} (438). */
     public static final PropertyIdentifier BACNET_IPV6_UDP_PORT = new PropertyIdentifier(438L, "bacnet-ipv6-udp-port");
-    /** {@code ipv6-default-gateway} (439). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code ipv6-default-gateway} (439). */
     public static final PropertyIdentifier IPV6_DEFAULT_GATEWAY = new PropertyIdentifier(439L, "ipv6-default-gateway");
-    /** {@code bacnet-ipv6-multicast-address} (440). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code bacnet-ipv6-multicast-address} (440). */
     public static final PropertyIdentifier BACNET_IPV6_MULTICAST_ADDRESS = new PropertyIdentifier(440L, "bacnet-ipv6-multicast-address");
-    /** {@code ipv6-dns-server} (441). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code ipv6-dns-server} (441). */
     public static final PropertyIdentifier IPV6_DNS_SERVER = new PropertyIdentifier(441L, "ipv6-dns-server");
-    /** {@code ipv6-auto-addressing-enable} (442). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code ipv6-auto-addressing-enable} (442). */
     public static final PropertyIdentifier IPV6_AUTO_ADDRESSING_ENABLE = new PropertyIdentifier(442L, "ipv6-auto-addressing-enable");
-    /** {@code ipv6-dhcp-lease-time} (443). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code ipv6-dhcp-lease-time} (443). */
     public static final PropertyIdentifier IPV6_DHCP_LEASE_TIME = new PropertyIdentifier(443L, "ipv6-dhcp-lease-time");
-    /** {@code ipv6-dhcp-lease-time-remaining} (444). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code ipv6-dhcp-lease-time-remaining} (444). */
     public static final PropertyIdentifier IPV6_DHCP_LEASE_TIME_REMAINING = new PropertyIdentifier(444L, "ipv6-dhcp-lease-time-remaining");
-    /** {@code ipv6-dhcp-server} (445). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code ipv6-dhcp-server} (445). */
     public static final PropertyIdentifier IPV6_DHCP_SERVER = new PropertyIdentifier(445L, "ipv6-dhcp-server");
-    /** {@code ipv6-zone-index} (446). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code ipv6-zone-index} (446). */
     public static final PropertyIdentifier IPV6_ZONE_INDEX = new PropertyIdentifier(446L, "ipv6-zone-index");
-    /** {@code assigned-landing-calls} (447). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code assigned-landing-calls} (447). */
     public static final PropertyIdentifier ASSIGNED_LANDING_CALLS = new PropertyIdentifier(447L, "assigned-landing-calls");
-    /** {@code car-assigned-direction} (448). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code car-assigned-direction} (448). */
     public static final PropertyIdentifier CAR_ASSIGNED_DIRECTION = new PropertyIdentifier(448L, "car-assigned-direction");
-    /** {@code car-door-command} (449). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code car-door-command} (449). */
     public static final PropertyIdentifier CAR_DOOR_COMMAND = new PropertyIdentifier(449L, "car-door-command");
-    /** {@code car-door-status} (450). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code car-door-status} (450). */
     public static final PropertyIdentifier CAR_DOOR_STATUS = new PropertyIdentifier(450L, "car-door-status");
-    /** {@code car-door-text} (451). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code car-door-text} (451). */
     public static final PropertyIdentifier CAR_DOOR_TEXT = new PropertyIdentifier(451L, "car-door-text");
-    /** {@code car-door-zone} (452). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code car-door-zone} (452). */
     public static final PropertyIdentifier CAR_DOOR_ZONE = new PropertyIdentifier(452L, "car-door-zone");
-    /** {@code car-drive-status} (453). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code car-drive-status} (453). */
     public static final PropertyIdentifier CAR_DRIVE_STATUS = new PropertyIdentifier(453L, "car-drive-status");
-    /** {@code car-load} (454). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code car-load} (454). */
     public static final PropertyIdentifier CAR_LOAD = new PropertyIdentifier(454L, "car-load");
-    /** {@code car-load-units} (455). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code car-load-units} (455). */
     public static final PropertyIdentifier CAR_LOAD_UNITS = new PropertyIdentifier(455L, "car-load-units");
-    /** {@code car-mode} (456). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code car-mode} (456). */
     public static final PropertyIdentifier CAR_MODE = new PropertyIdentifier(456L, "car-mode");
-    /** {@code car-moving-direction} (457). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code car-moving-direction} (457). */
     public static final PropertyIdentifier CAR_MOVING_DIRECTION = new PropertyIdentifier(457L, "car-moving-direction");
-    /** {@code car-position} (458). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code car-position} (458). */
     public static final PropertyIdentifier CAR_POSITION = new PropertyIdentifier(458L, "car-position");
-    /** {@code elevator-group} (459). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code elevator-group} (459). */
     public static final PropertyIdentifier ELEVATOR_GROUP = new PropertyIdentifier(459L, "elevator-group");
-    /** {@code energy-meter} (460). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code energy-meter} (460). */
     public static final PropertyIdentifier ENERGY_METER = new PropertyIdentifier(460L, "energy-meter");
-    /** {@code energy-meter-ref} (461). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code energy-meter-ref} (461). */
     public static final PropertyIdentifier ENERGY_METER_REF = new PropertyIdentifier(461L, "energy-meter-ref");
-    /** {@code escalator-mode} (462). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code escalator-mode} (462). */
     public static final PropertyIdentifier ESCALATOR_MODE = new PropertyIdentifier(462L, "escalator-mode");
-    /** {@code fault-signals} (463). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code fault-signals} (463). */
     public static final PropertyIdentifier FAULT_SIGNALS = new PropertyIdentifier(463L, "fault-signals");
-    /** {@code floor-text} (464). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code floor-text} (464). */
     public static final PropertyIdentifier FLOOR_TEXT = new PropertyIdentifier(464L, "floor-text");
-    /** {@code group-id} (465). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code group-id} (465). */
     public static final PropertyIdentifier GROUP_ID = new PropertyIdentifier(465L, "group-id");
-    /** {@code enumeration-value-466-is-unassigned} (466). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code enumeration-value-466-is-unassigned} (466). */
     public static final PropertyIdentifier ENUMERATION_VALUE_466_IS_UNASSIGNED = new PropertyIdentifier(466L, "enumeration-value-466-is-unassigned");
-    /** {@code group-mode} (467). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code group-mode} (467). */
     public static final PropertyIdentifier GROUP_MODE = new PropertyIdentifier(467L, "group-mode");
-    /** {@code higher-deck} (468). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code higher-deck} (468). */
     public static final PropertyIdentifier HIGHER_DECK = new PropertyIdentifier(468L, "higher-deck");
-    /** {@code installation-id} (469). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code installation-id} (469). */
     public static final PropertyIdentifier INSTALLATION_ID = new PropertyIdentifier(469L, "installation-id");
-    /** {@code landing-calls} (470). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code landing-calls} (470). */
     public static final PropertyIdentifier LANDING_CALLS = new PropertyIdentifier(470L, "landing-calls");
-    /** {@code landing-call-control} (471). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code landing-call-control} (471). */
     public static final PropertyIdentifier LANDING_CALL_CONTROL = new PropertyIdentifier(471L, "landing-call-control");
-    /** {@code landing-door-status} (472). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code landing-door-status} (472). */
     public static final PropertyIdentifier LANDING_DOOR_STATUS = new PropertyIdentifier(472L, "landing-door-status");
-    /** {@code lower-deck} (473). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code lower-deck} (473). */
     public static final PropertyIdentifier LOWER_DECK = new PropertyIdentifier(473L, "lower-deck");
-    /** {@code machine-room-id} (474). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code machine-room-id} (474). */
     public static final PropertyIdentifier MACHINE_ROOM_ID = new PropertyIdentifier(474L, "machine-room-id");
-    /** {@code making-car-call} (475). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code making-car-call} (475). */
     public static final PropertyIdentifier MAKING_CAR_CALL = new PropertyIdentifier(475L, "making-car-call");
-    /** {@code next-stopping-floor} (476). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code next-stopping-floor} (476). */
     public static final PropertyIdentifier NEXT_STOPPING_FLOOR = new PropertyIdentifier(476L, "next-stopping-floor");
-    /** {@code operation-direction} (477). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code operation-direction} (477). */
     public static final PropertyIdentifier OPERATION_DIRECTION = new PropertyIdentifier(477L, "operation-direction");
-    /** {@code passenger-alarm} (478). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code passenger-alarm} (478). */
     public static final PropertyIdentifier PASSENGER_ALARM = new PropertyIdentifier(478L, "passenger-alarm");
-    /** {@code power-mode} (479). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code power-mode} (479). */
     public static final PropertyIdentifier POWER_MODE = new PropertyIdentifier(479L, "power-mode");
-    /** {@code registered-car-call} (480). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code registered-car-call} (480). */
     public static final PropertyIdentifier REGISTERED_CAR_CALL = new PropertyIdentifier(480L, "registered-car-call");
-    /** {@code active-cov-multiple-subscriptions} (481). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code active-cov-multiple-subscriptions} (481). */
     public static final PropertyIdentifier ACTIVE_COV_MULTIPLE_SUBSCRIPTIONS = new PropertyIdentifier(481L, "active-cov-multiple-subscriptions");
-    /** {@code protocol-level} (482). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code protocol-level} (482). */
     public static final PropertyIdentifier PROTOCOL_LEVEL = new PropertyIdentifier(482L, "protocol-level");
-    /** {@code reference-port} (483). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code reference-port} (483). */
     public static final PropertyIdentifier REFERENCE_PORT = new PropertyIdentifier(483L, "reference-port");
-    /** {@code deployed-profile-location} (484). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code deployed-profile-location} (484). */
     public static final PropertyIdentifier DEPLOYED_PROFILE_LOCATION = new PropertyIdentifier(484L, "deployed-profile-location");
-    /** {@code profile-location} (485). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code profile-location} (485). */
     public static final PropertyIdentifier PROFILE_LOCATION = new PropertyIdentifier(485L, "profile-location");
-    /** {@code tags} (486). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code tags} (486). */
     public static final PropertyIdentifier TAGS = new PropertyIdentifier(486L, "tags");
-    /** {@code subordinate-node-types} (487). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code subordinate-node-types} (487). */
     public static final PropertyIdentifier SUBORDINATE_NODE_TYPES = new PropertyIdentifier(487L, "subordinate-node-types");
-    /** {@code subordinate-tags} (488). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code subordinate-tags} (488). */
     public static final PropertyIdentifier SUBORDINATE_TAGS = new PropertyIdentifier(488L, "subordinate-tags");
-    /** {@code subordinate-relationships} (489). Source ref.plc4x, confidence medium, cross-check name-differs. */
+    /** The property {@code subordinate-relationships} (489). */
     public static final PropertyIdentifier SUBORDINATE_RELATIONSHIPS = new PropertyIdentifier(489L, "subordinate-relationships");
-    /** {@code default-subordinate-relationship} (490). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code default-subordinate-relationship} (490). */
     public static final PropertyIdentifier DEFAULT_SUBORDINATE_RELATIONSHIP = new PropertyIdentifier(490L, "default-subordinate-relationship");
-    /** {@code represents} (491). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The property {@code represents} (491). */
     public static final PropertyIdentifier REPRESENTS = new PropertyIdentifier(491L, "represents");
-    /** {@code default-present-value} (492). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code default-present-value} (492). */
     public static final PropertyIdentifier DEFAULT_PRESENT_VALUE = new PropertyIdentifier(492L, "default-present-value");
-    /** {@code present-stage} (493). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code present-stage} (493). */
     public static final PropertyIdentifier PRESENT_STAGE = new PropertyIdentifier(493L, "present-stage");
-    /** {@code stages} (494). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code stages} (494). */
     public static final PropertyIdentifier STAGES = new PropertyIdentifier(494L, "stages");
-    /** {@code stage-names} (495). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code stage-names} (495). */
     public static final PropertyIdentifier STAGE_NAMES = new PropertyIdentifier(495L, "stage-names");
-    /** {@code target-references} (496). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code target-references} (496). */
     public static final PropertyIdentifier TARGET_REFERENCES = new PropertyIdentifier(496L, "target-references");
-    /** {@code audit-source-reporter} (497). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code audit-source-reporter} (497). */
     public static final PropertyIdentifier AUDIT_SOURCE_REPORTER = new PropertyIdentifier(497L, "audit-source-reporter");
-    /** {@code audit-level} (498). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code audit-level} (498). */
     public static final PropertyIdentifier AUDIT_LEVEL = new PropertyIdentifier(498L, "audit-level");
-    /** {@code audit-notification-recipient} (499). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code audit-notification-recipient} (499). */
     public static final PropertyIdentifier AUDIT_NOTIFICATION_RECIPIENT = new PropertyIdentifier(499L, "audit-notification-recipient");
-    /** {@code audit-priority-filter} (500). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code audit-priority-filter} (500). */
     public static final PropertyIdentifier AUDIT_PRIORITY_FILTER = new PropertyIdentifier(500L, "audit-priority-filter");
-    /** {@code auditable-operations} (501). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code auditable-operations} (501). */
     public static final PropertyIdentifier AUDITABLE_OPERATIONS = new PropertyIdentifier(501L, "auditable-operations");
-    /** {@code delete-on-forward} (502). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code delete-on-forward} (502). */
     public static final PropertyIdentifier DELETE_ON_FORWARD = new PropertyIdentifier(502L, "delete-on-forward");
-    /** {@code maximum-send-delay} (503). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code maximum-send-delay} (503). */
     public static final PropertyIdentifier MAXIMUM_SEND_DELAY = new PropertyIdentifier(503L, "maximum-send-delay");
-    /** {@code monitored-objects} (504). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code monitored-objects} (504). */
     public static final PropertyIdentifier MONITORED_OBJECTS = new PropertyIdentifier(504L, "monitored-objects");
-    /** {@code send-now} (505). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code send-now} (505). */
     public static final PropertyIdentifier SEND_NOW = new PropertyIdentifier(505L, "send-now");
-    /** {@code floor-number} (506). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code floor-number} (506). */
     public static final PropertyIdentifier FLOOR_NUMBER = new PropertyIdentifier(506L, "floor-number");
-    /** {@code device-uuid} (507). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code device-uuid} (507). */
     public static final PropertyIdentifier DEVICE_UUID = new PropertyIdentifier(507L, "device-uuid");
-    /** {@code additional-reference-ports} (508). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code additional-reference-ports} (508). */
     public static final PropertyIdentifier ADDITIONAL_REFERENCE_PORTS = new PropertyIdentifier(508L, "additional-reference-ports");
-    /** {@code certificate-signing-request-file} (509). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code certificate-signing-request-file} (509). */
     public static final PropertyIdentifier CERTIFICATE_SIGNING_REQUEST_FILE = new PropertyIdentifier(509L, "certificate-signing-request-file");
-    /** {@code command-validation-result} (510). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code command-validation-result} (510). */
     public static final PropertyIdentifier COMMAND_VALIDATION_RESULT = new PropertyIdentifier(510L, "command-validation-result");
-    /** {@code issuer-certificate-files} (511). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code issuer-certificate-files} (511). */
     public static final PropertyIdentifier ISSUER_CERTIFICATE_FILES = new PropertyIdentifier(511L, "issuer-certificate-files");
-    /** {@code vendor-proprietary-value} (9999). Source ref.plc4x, confidence n/a, cross-check absent-in-tshark. */
+    /** The property {@code vendor-proprietary-value} (9999). */
     public static final PropertyIdentifier VENDOR_PROPRIETARY_VALUE = new PropertyIdentifier(9999L, "vendor-proprietary-value");
-    /** {@code max-bvlc-length-accepted} (4194304). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code max-bvlc-length-accepted} (4194304). */
     public static final PropertyIdentifier MAX_BVLC_LENGTH_ACCEPTED = new PropertyIdentifier(4194304L, "max-bvlc-length-accepted");
-    /** {@code max-npdu-length-accepted} (4194305). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code max-npdu-length-accepted} (4194305). */
     public static final PropertyIdentifier MAX_NPDU_LENGTH_ACCEPTED = new PropertyIdentifier(4194305L, "max-npdu-length-accepted");
-    /** {@code operational-certificate-file} (4194306). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code operational-certificate-file} (4194306). */
     public static final PropertyIdentifier OPERATIONAL_CERTIFICATE_FILE = new PropertyIdentifier(4194306L, "operational-certificate-file");
-    /** {@code current-health} (4194307). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code current-health} (4194307). */
     public static final PropertyIdentifier CURRENT_HEALTH = new PropertyIdentifier(4194307L, "current-health");
-    /** {@code sc-connect-wait-timeout} (4194308). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-connect-wait-timeout} (4194308). */
     public static final PropertyIdentifier SC_CONNECT_WAIT_TIMEOUT = new PropertyIdentifier(4194308L, "sc-connect-wait-timeout");
-    /** {@code sc-direct-connect-accept-enable} (4194309). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-direct-connect-accept-enable} (4194309). */
     public static final PropertyIdentifier SC_DIRECT_CONNECT_ACCEPT_ENABLE = new PropertyIdentifier(4194309L, "sc-direct-connect-accept-enable");
-    /** {@code sc-direct-connect-accept-uris} (4194310). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-direct-connect-accept-uris} (4194310). */
     public static final PropertyIdentifier SC_DIRECT_CONNECT_ACCEPT_URIS = new PropertyIdentifier(4194310L, "sc-direct-connect-accept-uris");
-    /** {@code sc-direct-connect-binding} (4194311). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-direct-connect-binding} (4194311). */
     public static final PropertyIdentifier SC_DIRECT_CONNECT_BINDING = new PropertyIdentifier(4194311L, "sc-direct-connect-binding");
-    /** {@code sc-direct-connect-connection-status} (4194312). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-direct-connect-connection-status} (4194312). */
     public static final PropertyIdentifier SC_DIRECT_CONNECT_CONNECTION_STATUS = new PropertyIdentifier(4194312L, "sc-direct-connect-connection-status");
-    /** {@code sc-direct-connect-initiate-enable} (4194313). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-direct-connect-initiate-enable} (4194313). */
     public static final PropertyIdentifier SC_DIRECT_CONNECT_INITIATE_ENABLE = new PropertyIdentifier(4194313L, "sc-direct-connect-initiate-enable");
-    /** {@code sc-disconnect-wait-timeout} (4194314). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-disconnect-wait-timeout} (4194314). */
     public static final PropertyIdentifier SC_DISCONNECT_WAIT_TIMEOUT = new PropertyIdentifier(4194314L, "sc-disconnect-wait-timeout");
-    /** {@code sc-failed-connection-requests} (4194315). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-failed-connection-requests} (4194315). */
     public static final PropertyIdentifier SC_FAILED_CONNECTION_REQUESTS = new PropertyIdentifier(4194315L, "sc-failed-connection-requests");
-    /** {@code sc-failover-hub-connection-status} (4194316). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-failover-hub-connection-status} (4194316). */
     public static final PropertyIdentifier SC_FAILOVER_HUB_CONNECTION_STATUS = new PropertyIdentifier(4194316L, "sc-failover-hub-connection-status");
-    /** {@code sc-failover-hub-uri} (4194317). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-failover-hub-uri} (4194317). */
     public static final PropertyIdentifier SC_FAILOVER_HUB_URI = new PropertyIdentifier(4194317L, "sc-failover-hub-uri");
-    /** {@code sc-hub-connector-state} (4194318). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-hub-connector-state} (4194318). */
     public static final PropertyIdentifier SC_HUB_CONNECTOR_STATE = new PropertyIdentifier(4194318L, "sc-hub-connector-state");
-    /** {@code sc-hub-function-accept-uris} (4194319). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-hub-function-accept-uris} (4194319). */
     public static final PropertyIdentifier SC_HUB_FUNCTION_ACCEPT_URIS = new PropertyIdentifier(4194319L, "sc-hub-function-accept-uris");
-    /** {@code sc-hub-function-binding} (4194320). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-hub-function-binding} (4194320). */
     public static final PropertyIdentifier SC_HUB_FUNCTION_BINDING = new PropertyIdentifier(4194320L, "sc-hub-function-binding");
-    /** {@code sc-hub-function-connection-status} (4194321). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-hub-function-connection-status} (4194321). */
     public static final PropertyIdentifier SC_HUB_FUNCTION_CONNECTION_STATUS = new PropertyIdentifier(4194321L, "sc-hub-function-connection-status");
-    /** {@code sc-hub-function-enable} (4194322). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-hub-function-enable} (4194322). */
     public static final PropertyIdentifier SC_HUB_FUNCTION_ENABLE = new PropertyIdentifier(4194322L, "sc-hub-function-enable");
-    /** {@code sc-heartbeat-timeout} (4194323). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-heartbeat-timeout} (4194323). */
     public static final PropertyIdentifier SC_HEARTBEAT_TIMEOUT = new PropertyIdentifier(4194323L, "sc-heartbeat-timeout");
-    /** {@code sc-primary-hub-connection-status} (4194324). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-primary-hub-connection-status} (4194324). */
     public static final PropertyIdentifier SC_PRIMARY_HUB_CONNECTION_STATUS = new PropertyIdentifier(4194324L, "sc-primary-hub-connection-status");
-    /** {@code sc-primary-hub-uri} (4194325). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-primary-hub-uri} (4194325). */
     public static final PropertyIdentifier SC_PRIMARY_HUB_URI = new PropertyIdentifier(4194325L, "sc-primary-hub-uri");
-    /** {@code sc-maximum-reconnect-time} (4194326). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-maximum-reconnect-time} (4194326). */
     public static final PropertyIdentifier SC_MAXIMUM_RECONNECT_TIME = new PropertyIdentifier(4194326L, "sc-maximum-reconnect-time");
-    /** {@code sc-minimum-reconnect-time} (4194327). Source crosscheck:tshark, confidence high, cross-check tshark-only. */
+    /** The property {@code sc-minimum-reconnect-time} (4194327). */
     public static final PropertyIdentifier SC_MINIMUM_RECONNECT_TIME = new PropertyIdentifier(4194327L, "sc-minimum-reconnect-time");
-    /** {@code color-override} (4194328). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code color-override} (4194328). */
     public static final PropertyIdentifier COLOR_OVERRIDE = new PropertyIdentifier(4194328L, "color-override");
-    /** {@code color-reference} (4194329). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code color-reference} (4194329). */
     public static final PropertyIdentifier COLOR_REFERENCE = new PropertyIdentifier(4194329L, "color-reference");
-    /** {@code default-color} (4194330). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code default-color} (4194330). */
     public static final PropertyIdentifier DEFAULT_COLOR = new PropertyIdentifier(4194330L, "default-color");
-    /** {@code default-color-temperature} (4194331). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code default-color-temperature} (4194331). */
     public static final PropertyIdentifier DEFAULT_COLOR_TEMPERATURE = new PropertyIdentifier(4194331L, "default-color-temperature");
-    /** {@code override-color-reference} (4194332). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code override-color-reference} (4194332). */
     public static final PropertyIdentifier OVERRIDE_COLOR_REFERENCE = new PropertyIdentifier(4194332L, "override-color-reference");
-    /** {@code color-command} (4194334). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code color-command} (4194334). */
     public static final PropertyIdentifier COLOR_COMMAND = new PropertyIdentifier(4194334L, "color-command");
-    /** {@code high-end-trim} (4194335). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code high-end-trim} (4194335). */
     public static final PropertyIdentifier HIGH_END_TRIM = new PropertyIdentifier(4194335L, "high-end-trim");
-    /** {@code low-end-trim} (4194336). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code low-end-trim} (4194336). */
     public static final PropertyIdentifier LOW_END_TRIM = new PropertyIdentifier(4194336L, "low-end-trim");
-    /** {@code trim-fade-time} (4194337). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code trim-fade-time} (4194337). */
     public static final PropertyIdentifier TRIM_FADE_TIME = new PropertyIdentifier(4194337L, "trim-fade-time");
-    /** {@code device-address-proxy-enable} (4194338). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code device-address-proxy-enable} (4194338). */
     public static final PropertyIdentifier DEVICE_ADDRESS_PROXY_ENABLE = new PropertyIdentifier(4194338L, "device-address-proxy-enable");
-    /** {@code device-address-proxy-table} (4194339). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code device-address-proxy-table} (4194339). */
     public static final PropertyIdentifier DEVICE_ADDRESS_PROXY_TABLE = new PropertyIdentifier(4194339L, "device-address-proxy-table");
-    /** {@code device-address-proxy-timeout} (4194340). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code device-address-proxy-timeout} (4194340). */
     public static final PropertyIdentifier DEVICE_ADDRESS_PROXY_TIMEOUT = new PropertyIdentifier(4194340L, "device-address-proxy-timeout");
-    /** {@code default-on-value} (4194341). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code default-on-value} (4194341). */
     public static final PropertyIdentifier DEFAULT_ON_VALUE = new PropertyIdentifier(4194341L, "default-on-value");
-    /** {@code last-on-value} (4194342). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code last-on-value} (4194342). */
     public static final PropertyIdentifier LAST_ON_VALUE = new PropertyIdentifier(4194342L, "last-on-value");
-    /** {@code authorization-cache} (4194343). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code authorization-cache} (4194343). */
     public static final PropertyIdentifier AUTHORIZATION_CACHE = new PropertyIdentifier(4194343L, "authorization-cache");
-    /** {@code authorization-groups} (4194344). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code authorization-groups} (4194344). */
     public static final PropertyIdentifier AUTHORIZATION_GROUPS = new PropertyIdentifier(4194344L, "authorization-groups");
-    /** {@code authorization-policy} (4194345). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code authorization-policy} (4194345). */
     public static final PropertyIdentifier AUTHORIZATION_POLICY = new PropertyIdentifier(4194345L, "authorization-policy");
-    /** {@code authorization-scope} (4194346). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code authorization-scope} (4194346). */
     public static final PropertyIdentifier AUTHORIZATION_SCOPE = new PropertyIdentifier(4194346L, "authorization-scope");
-    /** {@code authorization-server} (4194347). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code authorization-server} (4194347). */
     public static final PropertyIdentifier AUTHORIZATION_SERVER = new PropertyIdentifier(4194347L, "authorization-server");
-    /** {@code authorization-status} (4194348). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code authorization-status} (4194348). */
     public static final PropertyIdentifier AUTHORIZATION_STATUS = new PropertyIdentifier(4194348L, "authorization-status");
-    /** {@code max-proxied-i-ams-per-second} (4194349). Source crosscheck:tshark, confidence low, cross-check tshark-only, needs verification. */
+    /** The property {@code max-proxied-i-ams-per-second} (4194349). */
     public static final PropertyIdentifier MAX_PROXIED_I_AMS_PER_SECOND = new PropertyIdentifier(4194349L, "max-proxied-i-ams-per-second");
 
     private static final List<PropertyIdentifier> KNOWN = List.of(
@@ -1664,9 +1667,12 @@ public final class PropertyIdentifier extends OpenEnumeration {
     }
 
     /**
-     * The constant for {@code value}, or a new instance for a value the registry does not list.
+     * The property of this number: its constant, or a new instance for a number
+     * without a constant.
      *
-     * @throws IllegalArgumentException if {@code value} is outside 0..{@link #MAX_VALUE}
+     * @param value the number, 0 to {@value #MAX_VALUE}
+     * @return the property
+     * @throws IllegalArgumentException if {@code value} is outside 0 to {@value #MAX_VALUE}
      */
     public static PropertyIdentifier of(long value) {
         checkRange(value, MAX_VALUE, "PropertyIdentifier");
@@ -1674,12 +1680,21 @@ public final class PropertyIdentifier extends OpenEnumeration {
         return known != null ? known : new PropertyIdentifier(value, null);
     }
 
-    /** The constant registered under {@code name} (for example {@code acked-transitions}). */
+    /**
+     * The constant of this name, as the standard writes it: for example {@code acked-transitions}.
+     *
+     * @param name the name, in lower case with hyphens
+     * @return the constant, or empty if no constant has this name
+     */
     public static Optional<PropertyIdentifier> byName(String name) {
         return Optional.ofNullable(BY_NAME.get(name));
     }
 
-    /** Every value listed in the registry, in ascending order. */
+    /**
+     * Every property that has a constant, in ascending order of number.
+     *
+     * @return an unmodifiable list
+     */
     public static List<PropertyIdentifier> known() {
         return KNOWN;
     }

@@ -5,17 +5,22 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetUnsignedRangeNotification.
+ * The BACnet datatype {@code BACnetUnsignedRangeNotification}, a SEQUENCE: one component for each field.
  *
- * @param exceedingValue exceeding-value
- * @param statusFlags status-flags
- * @param exceededLimit exceeded-limit
+ * @param exceedingValue the {@code exceeding-value} field
+ * @param statusFlags the {@code status-flags} field
+ * @param exceededLimit the {@code exceeded-limit} field
  */
 public record UnsignedRangeNotification(long exceedingValue, StatusFlags statusFlags, long exceededLimit) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<UnsignedRangeNotification> TYPE = Codecs.UNSIGNED_RANGE_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public UnsignedRangeNotification {
         Objects.requireNonNull(statusFlags, "statusFlags");
     }

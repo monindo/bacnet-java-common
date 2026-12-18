@@ -4,21 +4,35 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetProcessIdSelection, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetProcessIdSelection}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface ProcessIdSelection {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<ProcessIdSelection> TYPE = Codecs.PROCESS_ID_SELECTION;
 
-    /** process-identifier. */
+    /**
+     * The alternative {@code process-identifier}.
+     *
+     * @param value the value
+     */
     record OfProcessIdentifier(long value) implements ProcessIdSelection {
     }
 
-    /** null-value. */
+    /**
+     * The alternative {@code null-value}, which has no value.
+     */
     record OfNullValue() implements ProcessIdSelection {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements ProcessIdSelection {
     }
 }

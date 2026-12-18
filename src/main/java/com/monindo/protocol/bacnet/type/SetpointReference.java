@@ -6,15 +6,20 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetSetpointReference.
+ * The BACnet datatype {@code BACnetSetpointReference}, a SEQUENCE: one component for each field.
  *
- * @param setpointReference setpoint-reference
+ * @param setpointReference the {@code setpoint-reference} field; empty if absent
  */
 public record SetpointReference(Optional<ObjectPropertyReference> setpointReference) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<SetpointReference> TYPE = Codecs.SETPOINT_REFERENCE;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public SetpointReference {
         Objects.requireNonNull(setpointReference, "setpointReference");
     }

@@ -3,14 +3,14 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetResultFlags, a BIT STRING with named bits.
+ * The BACnet datatype {@code BACnetResultFlags}, a BIT STRING with named bits: one component for each bit.
  *
- * @param firstItem the bit of that name
- * @param lastItem the bit of that name
- * @param moreItems the bit of that name
+ * @param firstItem bit 0, {@code first-item}
+ * @param lastItem bit 1, {@code last-item}
+ * @param moreItems bit 2, {@code more-items}
  */
 public record ResultFlags(boolean firstItem, boolean lastItem, boolean moreItems) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ResultFlags> TYPE = Codecs.RESULT_FLAGS;
 }

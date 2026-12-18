@@ -8,18 +8,23 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetPrivateTransferError.
+ * The BACnet datatype {@code BACnetPrivateTransferError}, a SEQUENCE: one component for each field.
  *
- * @param errorType error-type
- * @param vendorId vendor-id
- * @param serviceNumber service-number
- * @param errorParameters error-parameters
+ * @param errorType the {@code error-type} field
+ * @param vendorId the {@code vendor-id} field
+ * @param serviceNumber the {@code service-number} field
+ * @param errorParameters the {@code error-parameters} field: a value of any datatype; empty if absent
  */
 public record PrivateTransferError(BACnetError errorType, long vendorId, long serviceNumber, Optional<BACnetValue> errorParameters) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<PrivateTransferError> TYPE = Codecs.PRIVATE_TRANSFER_ERROR;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public PrivateTransferError {
         Objects.requireNonNull(errorType, "errorType");
         Objects.requireNonNull(errorParameters, "errorParameters");

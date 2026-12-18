@@ -6,17 +6,22 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.Objects;
 
 /**
- * BACnetStageLimitValue.
+ * The BACnet datatype {@code BACnetStageLimitValue}, a SEQUENCE: one component for each field.
  *
- * @param limit limit
- * @param values values
- * @param deadband deadband
+ * @param limit the {@code limit} field
+ * @param values the {@code values} field
+ * @param deadband the {@code deadband} field
  */
 public record StageLimitValue(float limit, BACnetValue.BitString values, float deadband) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<StageLimitValue> TYPE = Codecs.STAGE_LIMIT_VALUE;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public StageLimitValue {
         Objects.requireNonNull(values, "values");
     }

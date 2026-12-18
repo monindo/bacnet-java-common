@@ -8,19 +8,24 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetCOVNotificationMultipleRequest.
+ * The BACnet datatype {@code BACnetCOVNotificationMultipleRequest}, a SEQUENCE: one component for each field.
  *
- * @param subscriberProcessIdentifier subscriber-process-identifier
- * @param initiatingDeviceIdentifier initiating-device-identifier
- * @param timeRemaining time-remaining
- * @param timestamp timestamp
- * @param listOfCovNotifications list-of-cov-notifications
+ * @param subscriberProcessIdentifier the {@code subscriber-process-identifier} field
+ * @param initiatingDeviceIdentifier the {@code initiating-device-identifier} field
+ * @param timeRemaining the {@code time-remaining} field
+ * @param timestamp the {@code timestamp} field; empty if absent
+ * @param listOfCovNotifications the {@code list-of-cov-notifications} field: a list
  */
 public record COVNotificationMultipleRequest(long subscriberProcessIdentifier, ObjectIdentifier initiatingDeviceIdentifier, long timeRemaining, Optional<DateTime> timestamp, List<COVNotification> listOfCovNotifications) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<COVNotificationMultipleRequest> TYPE = Codecs.COV_NOTIFICATION_MULTIPLE_REQUEST;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public COVNotificationMultipleRequest {
         Objects.requireNonNull(initiatingDeviceIdentifier, "initiatingDeviceIdentifier");
         Objects.requireNonNull(timestamp, "timestamp");

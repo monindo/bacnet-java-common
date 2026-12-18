@@ -4,21 +4,35 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetOptionalPriorityFilter, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetOptionalPriorityFilter}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface OptionalPriorityFilter {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<OptionalPriorityFilter> TYPE = Codecs.OPTIONAL_PRIORITY_FILTER;
 
-    /** null. */
+    /**
+     * The alternative {@code null}, which has no value.
+     */
     record OfNull() implements OptionalPriorityFilter {
     }
 
-    /** filter. */
+    /**
+     * The alternative {@code filter}.
+     *
+     * @param value the value
+     */
     record OfFilter(PriorityFilter value) implements OptionalPriorityFilter {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements OptionalPriorityFilter {
     }
 }

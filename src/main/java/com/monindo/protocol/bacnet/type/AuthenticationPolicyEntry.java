@@ -5,16 +5,21 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetAuthenticationPolicyEntry.
+ * The BACnet datatype {@code BACnetAuthenticationPolicyEntry}, a SEQUENCE: one component for each field.
  *
- * @param credentialDataInput credential-data-input
- * @param index index
+ * @param credentialDataInput the {@code credential-data-input} field
+ * @param index the {@code index} field
  */
 public record AuthenticationPolicyEntry(DeviceObjectReference credentialDataInput, long index) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthenticationPolicyEntry> TYPE = Codecs.AUTHENTICATION_POLICY_ENTRY;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AuthenticationPolicyEntry {
         Objects.requireNonNull(credentialDataInput, "credentialDataInput");
     }

@@ -8,14 +8,26 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * The JSON form of BACnet values, for storage and for exchange with other programs. It is the form of this library,
- * not the JSON format of BACnet web services.
+ * Writes BACnet values as JSON, and reads them back: for storage, and for exchange with other programs. The form is
+ * the form of this library, not the JSON format of BACnet web services.
  *
- * <p>The reader accepts only what the writer produces (member order and white space are free) and treats its input as
- * untrusted: it is bounded by {@link JsonLimits} and fails only with {@link JsonFormatException}.
+ * <p>There are two forms:
+ * <ul>
+ *   <li>The generic form of a {@link BACnetValue}: {@link #write(BACnetValue)} and
+ *       {@link #readValue(String, JsonLimits)}. It keeps the tags, so it holds each value.</li>
+ *   <li>The typed form of a value of a {@link Datatype}: {@link #write(Datatype, Object)} and
+ *       {@link #read(Datatype, String, JsonLimits)}. A record becomes an object with the names of its
+ *       components.</li>
+ * </ul>
  *
- * <p>The output holds every part of the value. For datatypes such as {@code SessionKey} and {@code SecurityKeySet}
- * that includes key material: protect the output as you protect the keys.
+ * {@snippet class=JavadocSnippetsTest region=json}
+ *
+ * <p>The reader accepts only what the writer makes; the order of the members and the white space are free. The
+ * reader does not trust its input: {@link JsonLimits} bounds it, and it fails only with a
+ * {@link JsonFormatException}.
+ *
+ * <p>The output holds each part of the value. For datatypes such as {@code SessionKey} and {@code SecurityKeySet},
+ * that includes keys: protect the output as you protect the keys.
  */
 public final class BACnetJson {
 
@@ -23,29 +35,54 @@ public final class BACnetJson {
     }
 
     /**
-     * The generic, tagged form of {@code value}.
+     * Writes the generic form of a value, with its tags.
      *
-     * @throws IllegalArgumentException when the value nests too deep to be read back with the default limits
+     * @param value the value
+     * @return the JSON text
+     * @throws IllegalArgumentException if the value is nested too deep to be read back with
+     *                                  {@link JsonLimits#DEFAULT}
      */
     public static String write(BACnetValue value) {
         return JsonPrinter.print(JsonForms.ANY.write(Objects.requireNonNull(value, "value")));
     }
 
-    /** The value of a generic form. */
+    /**
+     * Reads the generic form of a value.
+     *
+     * @param json   the JSON text that {@link #write(BACnetValue)} made
+     * @param limits the limits of the reader, such as {@link JsonLimits#DEFAULT}
+     * @return the value
+     * @throws JsonFormatException if the text is not valid JSON, is not a generic form, or exceeds a limit
+     */
     public static BACnetValue readValue(String json, JsonLimits limits) throws JsonFormatException {
         return JsonForms.ANY.read(JsonParser.parse(json, limits), new JsonReading());
     }
 
     /**
-     * The form of a typed value: records become objects with the names of their components. For a datatype that the
-     * application implements, this is the generic form of {@code type.encode(value)}.
+     * Writes the typed form of a value: a record becomes an object with the names of its components. For a datatype
+     * that the application implements, the method writes the generic form of {@code type.encode(value)}.
+     *
+     * @param <T>   the Java type of the value
+     * @param type  the datatype, such as {@link com.monindo.protocol.bacnet.type.DateTime#TYPE}
+     * @param value the value
+     * @return the JSON text
      */
     public static <T> String write(Datatype<T> type, T value) {
         Objects.requireNonNull(value, "value");
         return JsonPrinter.print(form(type).write(value));
     }
 
-    /** The typed value of a form written for {@code type}. */
+    /**
+     * Reads the typed form of a value.
+     *
+     * @param <T>    the Java type of the value
+     * @param type   the datatype that the text was written for
+     * @param json   the JSON text that {@link #write(Datatype, Object)} made
+     * @param limits the limits of the reader, such as {@link JsonLimits#DEFAULT}
+     * @return the value
+     * @throws JsonFormatException if the text is not valid JSON, does not have the form of the datatype, or exceeds a
+     *                             limit
+     */
     public static <T> T read(Datatype<T> type, String json, JsonLimits limits) throws JsonFormatException {
         return form(type).read(JsonParser.parse(json, limits), new JsonReading());
     }

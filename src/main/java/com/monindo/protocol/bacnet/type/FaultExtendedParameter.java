@@ -5,17 +5,22 @@ package com.monindo.protocol.bacnet.type;
 import java.util.List;
 
 /**
- * BACnetFaultExtendedParameter.
+ * The BACnet datatype {@code BACnetFaultExtendedParameter}, a SEQUENCE: one component for each field.
  *
- * @param vendorId vendor-id
- * @param extendedFaultType extended-fault-type
- * @param parameters parameters
+ * @param vendorId the {@code vendor-id} field
+ * @param extendedFaultType the {@code extended-fault-type} field
+ * @param parameters the {@code parameters} field: a list
  */
 public record FaultExtendedParameter(long vendorId, long extendedFaultType, List<ExtendedParameter> parameters) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<FaultExtendedParameter> TYPE = Codecs.FAULT_EXTENDED_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public FaultExtendedParameter {
         parameters = List.copyOf(parameters);
     }

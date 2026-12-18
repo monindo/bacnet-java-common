@@ -5,81 +5,153 @@ package com.monindo.protocol.bacnet.type;
 import com.monindo.protocol.bacnet.BACnetValue;
 import com.monindo.protocol.bacnet.ObjectIdentifier;
 
-/** BACnetTimerStateChangeValue, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetTimerStateChangeValue}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface TimerStateChangeValue {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<TimerStateChangeValue> TYPE = Codecs.TIMER_STATE_CHANGE_VALUE;
 
-    /** null. */
+    /**
+     * The alternative {@code null}, which has no value.
+     */
     record OfNull() implements TimerStateChangeValue {
     }
 
-    /** boolean. */
+    /**
+     * The alternative {@code boolean}.
+     *
+     * @param value the value
+     */
     record OfBoolean(boolean value) implements TimerStateChangeValue {
     }
 
-    /** unsigned. */
+    /**
+     * The alternative {@code unsigned}.
+     *
+     * @param value the value
+     */
     record OfUnsigned(long value) implements TimerStateChangeValue {
     }
 
-    /** integer. */
+    /**
+     * The alternative {@code integer}.
+     *
+     * @param value the value
+     */
     record OfInteger(long value) implements TimerStateChangeValue {
     }
 
-    /** real. */
+    /**
+     * The alternative {@code real}.
+     *
+     * @param value the value
+     */
     record OfReal(float value) implements TimerStateChangeValue {
     }
 
-    /** double. */
+    /**
+     * The alternative {@code double}.
+     *
+     * @param value the value
+     */
     record OfDouble(double value) implements TimerStateChangeValue {
     }
 
-    /** octet-string. */
+    /**
+     * The alternative {@code octet-string}.
+     *
+     * @param value the value
+     */
     record OfOctetString(BACnetValue.OctetString value) implements TimerStateChangeValue {
     }
 
-    /** character-string. */
+    /**
+     * The alternative {@code character-string}.
+     *
+     * @param value the value
+     */
     record OfCharacterString(BACnetValue.CharacterString value) implements TimerStateChangeValue {
     }
 
-    /** bit-string. */
+    /**
+     * The alternative {@code bit-string}.
+     *
+     * @param value the value
+     */
     record OfBitString(BACnetValue.BitString value) implements TimerStateChangeValue {
     }
 
-    /** enumerated. */
+    /**
+     * The alternative {@code enumerated}.
+     *
+     * @param value the value
+     */
     record OfEnumerated(long value) implements TimerStateChangeValue {
     }
 
-    /** date. */
+    /**
+     * The alternative {@code date}.
+     *
+     * @param value the value
+     */
     record OfDate(BACnetValue.Date value) implements TimerStateChangeValue {
     }
 
-    /** time. */
+    /**
+     * The alternative {@code time}.
+     *
+     * @param value the value
+     */
     record OfTime(BACnetValue.Time value) implements TimerStateChangeValue {
     }
 
-    /** object-identifier. */
+    /**
+     * The alternative {@code object-identifier}.
+     *
+     * @param value the value
+     */
     record OfObjectIdentifier(ObjectIdentifier value) implements TimerStateChangeValue {
     }
 
-    /** [0] no-value. */
+    /**
+     * The alternative {@code no-value}, which has no value.
+     */
     record OfNoValue() implements TimerStateChangeValue {
     }
 
-    /** [1] constructed-value. */
+    /**
+     * The alternative {@code constructed-value}.
+     *
+     * @param value the value: a value of any datatype
+     */
     record OfConstructedValue(BACnetValue value) implements TimerStateChangeValue {
     }
 
-    /** [2] date-time. */
+    /**
+     * The alternative {@code date-time}.
+     *
+     * @param value the value
+     */
     record OfDateTime(DateTime value) implements TimerStateChangeValue {
     }
 
-    /** [3] lighting-command. */
+    /**
+     * The alternative {@code lighting-command}.
+     *
+     * @param value the value
+     */
     record OfLightingCommand(LightingCommand value) implements TimerStateChangeValue {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements TimerStateChangeValue {
     }
 }

@@ -6,16 +6,21 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.Objects;
 
 /**
- * BACnetSessionKey.
+ * The BACnet datatype {@code BACnetSessionKey}, a SEQUENCE: one component for each field.
  *
- * @param sessionKey session-key
- * @param peerAddress peer-address
+ * @param sessionKey the {@code session-key} field
+ * @param peerAddress the {@code peer-address} field
  */
 public record SessionKey(BACnetValue.OctetString sessionKey, Address peerAddress) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<SessionKey> TYPE = Codecs.SESSION_KEY;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public SessionKey {
         Objects.requireNonNull(sessionKey, "sessionKey");
         Objects.requireNonNull(peerAddress, "peerAddress");

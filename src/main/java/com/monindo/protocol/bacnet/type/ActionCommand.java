@@ -9,23 +9,28 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetActionCommand.
+ * The BACnet datatype {@code BACnetActionCommand}, a SEQUENCE: one component for each field.
  *
- * @param deviceIdentifier device-identifier
- * @param objectIdentifier object-identifier
- * @param propertyIdentifier property-identifier
- * @param propertyArrayIndex property-array-index
- * @param propertyValue property-value
- * @param priority priority
- * @param postDelay post-delay
- * @param quitOnFailure quit-on-failure
- * @param writeSuccessful write-successful
+ * @param deviceIdentifier the {@code device-identifier} field; empty if absent
+ * @param objectIdentifier the {@code object-identifier} field
+ * @param propertyIdentifier the {@code property-identifier} field
+ * @param propertyArrayIndex the {@code property-array-index} field; empty if absent
+ * @param propertyValue the {@code property-value} field: a value of any datatype
+ * @param priority the {@code priority} field; empty if absent
+ * @param postDelay the {@code post-delay} field; empty if absent
+ * @param quitOnFailure the {@code quit-on-failure} field
+ * @param writeSuccessful the {@code write-successful} field
  */
 public record ActionCommand(Optional<ObjectIdentifier> deviceIdentifier, ObjectIdentifier objectIdentifier, PropertyIdentifier propertyIdentifier, Optional<Long> propertyArrayIndex, BACnetValue propertyValue, Optional<Long> priority, Optional<Long> postDelay, boolean quitOnFailure, boolean writeSuccessful) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ActionCommand> TYPE = Codecs.ACTION_COMMAND;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ActionCommand {
         Objects.requireNonNull(deviceIdentifier, "deviceIdentifier");
         Objects.requireNonNull(objectIdentifier, "objectIdentifier");

@@ -5,19 +5,24 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetAuthenticationPeer.
+ * The BACnet datatype {@code BACnetAuthenticationPeer}, a SEQUENCE: one component for each field.
  *
- * @param host host
- * @param device device
- * @param authAware auth-aware
- * @param router router
- * @param hub hub
+ * @param host the {@code host} field
+ * @param device the {@code device} field
+ * @param authAware the {@code auth-aware} field
+ * @param router the {@code router} field
+ * @param hub the {@code hub} field
  */
 public record AuthenticationPeer(HostNPort host, long device, boolean authAware, boolean router, boolean hub) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthenticationPeer> TYPE = Codecs.AUTHENTICATION_PEER;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AuthenticationPeer {
         Objects.requireNonNull(host, "host");
     }

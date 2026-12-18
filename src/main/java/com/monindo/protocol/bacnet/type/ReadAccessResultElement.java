@@ -7,17 +7,22 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetReadAccessResultElement.
+ * The BACnet datatype {@code BACnetReadAccessResultElement}, a SEQUENCE: one component for each field.
  *
- * @param propertyIdentifier property-identifier
- * @param propertyArrayIndex property-array-index
- * @param readResult read-result
+ * @param propertyIdentifier the {@code property-identifier} field
+ * @param propertyArrayIndex the {@code property-array-index} field; empty if absent
+ * @param readResult the {@code read-result} field
  */
 public record ReadAccessResultElement(PropertyIdentifier propertyIdentifier, Optional<Long> propertyArrayIndex, ReadResult readResult) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ReadAccessResultElement> TYPE = Codecs.READ_ACCESS_RESULT_ELEMENT;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ReadAccessResultElement {
         Objects.requireNonNull(propertyIdentifier, "propertyIdentifier");
         Objects.requireNonNull(propertyArrayIndex, "propertyArrayIndex");

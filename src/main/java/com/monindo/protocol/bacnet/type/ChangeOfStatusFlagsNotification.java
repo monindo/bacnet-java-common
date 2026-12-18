@@ -7,16 +7,21 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetChangeOfStatusFlagsNotification.
+ * The BACnet datatype {@code BACnetChangeOfStatusFlagsNotification}, a SEQUENCE: one component for each field.
  *
- * @param presentValue present-value
- * @param referencedFlags referenced-flags
+ * @param presentValue the {@code present-value} field: a value of any datatype; empty if absent
+ * @param referencedFlags the {@code referenced-flags} field
  */
 public record ChangeOfStatusFlagsNotification(Optional<BACnetValue> presentValue, StatusFlags referencedFlags) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfStatusFlagsNotification> TYPE = Codecs.CHANGE_OF_STATUS_FLAGS_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ChangeOfStatusFlagsNotification {
         Objects.requireNonNull(presentValue, "presentValue");
         Objects.requireNonNull(referencedFlags, "referencedFlags");

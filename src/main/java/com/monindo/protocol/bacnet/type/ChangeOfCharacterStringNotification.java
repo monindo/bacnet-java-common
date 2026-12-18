@@ -6,17 +6,22 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.Objects;
 
 /**
- * BACnetChangeOfCharacterStringNotification.
+ * The BACnet datatype {@code BACnetChangeOfCharacterStringNotification}, a SEQUENCE: one component for each field.
  *
- * @param changedValue changed-value
- * @param statusFlags status-flags
- * @param alarmValue alarm-value
+ * @param changedValue the {@code changed-value} field
+ * @param statusFlags the {@code status-flags} field
+ * @param alarmValue the {@code alarm-value} field
  */
 public record ChangeOfCharacterStringNotification(BACnetValue.CharacterString changedValue, StatusFlags statusFlags, BACnetValue.CharacterString alarmValue) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfCharacterStringNotification> TYPE = Codecs.CHANGE_OF_CHARACTER_STRING_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ChangeOfCharacterStringNotification {
         Objects.requireNonNull(changedValue, "changedValue");
         Objects.requireNonNull(statusFlags, "statusFlags");

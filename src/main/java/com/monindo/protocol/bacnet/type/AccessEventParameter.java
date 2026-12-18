@@ -6,16 +6,21 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * BACnetAccessEventParameter.
+ * The BACnet datatype {@code BACnetAccessEventParameter}, a SEQUENCE: one component for each field.
  *
- * @param listOfAccessEvents list-of-access-events, a BACnetAccessEvent number
- * @param accessEventTimeReference access-event-time-reference
+ * @param listOfAccessEvents the {@code list-of-access-events} field: a list of {@code BACnetAccessEvent} numbers
+ * @param accessEventTimeReference the {@code access-event-time-reference} field
  */
 public record AccessEventParameter(List<Long> listOfAccessEvents, DeviceObjectPropertyReference accessEventTimeReference) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AccessEventParameter> TYPE = Codecs.ACCESS_EVENT_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public AccessEventParameter {
         listOfAccessEvents = List.copyOf(listOfAccessEvents);
         Objects.requireNonNull(accessEventTimeReference, "accessEventTimeReference");

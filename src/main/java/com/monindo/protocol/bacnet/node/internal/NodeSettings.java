@@ -15,7 +15,8 @@ import java.util.concurrent.ThreadFactory;
 /**
  * Validated configuration of a node. Nullable: {@code bindAddress} (every interface), {@code broadcastAddress}
  * (derived), {@code secureConnect} (BACnet/IP), {@code identity} (no Device), the executors, the thread factory
- * (daemon threads named {@code threadPrefix}) and the listener. Addresses are IP literals ({@link #literal}). An IPv6
+ * (daemon threads named {@code threadPrefix}) and the listener. {@code anomalyReports}: log a report of each frame
+ * dropped as malformed ({@code AnomalyReports}). Addresses are IP literals ({@link #literal}). An IPv6
  * {@code bindAddress} makes a BACnet/IPv6 node; its {@code broadcastAddress} is then the multicast group.
  */
 public record NodeSettings(String bindAddress, int port, String broadcastAddress, int broadcastPort,
@@ -23,7 +24,19 @@ public record NodeSettings(String bindAddress, int port, String broadcastAddress
                            Duration segmentTimeout, TsmLimits tsmLimits, int maxRepliesPerSecond, int maxIAmPerSecond,
                            int maxDiagnosticEventsPerSecond, Executor callbackExecutor,
                            ScheduledExecutorService scheduler, ThreadFactory threadFactory,
-                           DiagnosticListener diagnosticListener, String threadPrefix) {
+                           DiagnosticListener diagnosticListener, String threadPrefix, boolean anomalyReports) {
+
+    /** As the canonical constructor, without anomaly reports. */
+    public NodeSettings(String bindAddress, int port, String broadcastAddress, int broadcastPort,
+                        SecureConnect secureConnect, DeviceIdentity identity, Duration apduTimeout, int retries,
+                        Duration segmentTimeout, TsmLimits tsmLimits, int maxRepliesPerSecond, int maxIAmPerSecond,
+                        int maxDiagnosticEventsPerSecond, Executor callbackExecutor,
+                        ScheduledExecutorService scheduler, ThreadFactory threadFactory,
+                        DiagnosticListener diagnosticListener, String threadPrefix) {
+        this(bindAddress, port, broadcastAddress, broadcastPort, secureConnect, identity, apduTimeout, retries,
+                segmentTimeout, tsmLimits, maxRepliesPerSecond, maxIAmPerSecond, maxDiagnosticEventsPerSecond,
+                callbackExecutor, scheduler, threadFactory, diagnosticListener, threadPrefix, false);
+    }
 
     /** The IP literal of {@code address}, or {@code null}. */
     public static String literal(InetAddress address) {

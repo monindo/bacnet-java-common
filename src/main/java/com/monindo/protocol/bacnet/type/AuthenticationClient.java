@@ -3,13 +3,13 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetAuthenticationClient.
+ * The BACnet datatype {@code BACnetAuthenticationClient}, a SEQUENCE: one component for each field.
  *
- * @param authenticated authenticated
- * @param device device
+ * @param authenticated the {@code authenticated} field
+ * @param device the {@code device} field
  */
 public record AuthenticationClient(boolean authenticated, long device) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuthenticationClient> TYPE = Codecs.AUTHENTICATION_CLIENT;
 }

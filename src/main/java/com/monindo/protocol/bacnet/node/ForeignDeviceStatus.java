@@ -4,14 +4,19 @@ import java.util.Objects;
 import java.util.OptionalInt;
 
 /**
- * Where the registration of a foreign device stands.
+ * The state of the registration of a foreign device. See {@link BACnetNode#foreignDeviceStatus()}.
  *
- * @param registration what the node was configured with
+ * @param registration the registration that the node has in its settings
  * @param state        the state
- * @param resultCode   the BVLC result code the BBMD refused with, when {@link State#REFUSED}
+ * @param resultCode   the BVLC result code of the refusal, if the state is {@link State#REFUSED}
  */
 public record ForeignDeviceStatus(ForeignDevice registration, State state, OptionalInt resultCode) {
 
+    /**
+     * Checks the components.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ForeignDeviceStatus {
         Objects.requireNonNull(registration, "registration");
         Objects.requireNonNull(state, "state");

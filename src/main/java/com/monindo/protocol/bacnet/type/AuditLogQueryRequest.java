@@ -7,18 +7,23 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAuditLogQueryRequest.
+ * The BACnet datatype {@code BACnetAuditLogQueryRequest}, a SEQUENCE: one component for each field.
  *
- * @param auditLog audit-log
- * @param queryParameters query-parameters
- * @param startAtSequenceNumber start-at-sequence-number
- * @param requestedCount requested-count
+ * @param auditLog the {@code audit-log} field
+ * @param queryParameters the {@code query-parameters} field
+ * @param startAtSequenceNumber the {@code start-at-sequence-number} field; empty if absent
+ * @param requestedCount the {@code requested-count} field
  */
 public record AuditLogQueryRequest(ObjectIdentifier auditLog, AuditLogQueryParameters queryParameters, Optional<Long> startAtSequenceNumber, long requestedCount) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuditLogQueryRequest> TYPE = Codecs.AUDIT_LOG_QUERY_REQUEST;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AuditLogQueryRequest {
         Objects.requireNonNull(auditLog, "auditLog");
         Objects.requireNonNull(queryParameters, "queryParameters");

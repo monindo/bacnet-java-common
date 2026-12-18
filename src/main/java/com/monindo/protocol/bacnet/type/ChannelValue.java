@@ -5,77 +5,147 @@ package com.monindo.protocol.bacnet.type;
 import com.monindo.protocol.bacnet.BACnetValue;
 import com.monindo.protocol.bacnet.ObjectIdentifier;
 
-/** BACnetChannelValue, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetChannelValue}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface ChannelValue {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<ChannelValue> TYPE = Codecs.CHANNEL_VALUE;
 
-    /** null. */
+    /**
+     * The alternative {@code null}, which has no value.
+     */
     record OfNull() implements ChannelValue {
     }
 
-    /** real. */
+    /**
+     * The alternative {@code real}.
+     *
+     * @param value the value
+     */
     record OfReal(float value) implements ChannelValue {
     }
 
-    /** enumerated. */
+    /**
+     * The alternative {@code enumerated}.
+     *
+     * @param value the value
+     */
     record OfEnumerated(long value) implements ChannelValue {
     }
 
-    /** unsigned. */
+    /**
+     * The alternative {@code unsigned}.
+     *
+     * @param value the value
+     */
     record OfUnsigned(long value) implements ChannelValue {
     }
 
-    /** boolean. */
+    /**
+     * The alternative {@code boolean}.
+     *
+     * @param value the value
+     */
     record OfBoolean(boolean value) implements ChannelValue {
     }
 
-    /** integer. */
+    /**
+     * The alternative {@code integer}.
+     *
+     * @param value the value
+     */
     record OfInteger(long value) implements ChannelValue {
     }
 
-    /** double. */
+    /**
+     * The alternative {@code double}.
+     *
+     * @param value the value
+     */
     record OfDouble(double value) implements ChannelValue {
     }
 
-    /** time. */
+    /**
+     * The alternative {@code time}.
+     *
+     * @param value the value
+     */
     record OfTime(BACnetValue.Time value) implements ChannelValue {
     }
 
-    /** character-string. */
+    /**
+     * The alternative {@code character-string}.
+     *
+     * @param value the value
+     */
     record OfCharacterString(BACnetValue.CharacterString value) implements ChannelValue {
     }
 
-    /** octet-string. */
+    /**
+     * The alternative {@code octet-string}.
+     *
+     * @param value the value
+     */
     record OfOctetString(BACnetValue.OctetString value) implements ChannelValue {
     }
 
-    /** bit-string. */
+    /**
+     * The alternative {@code bit-string}.
+     *
+     * @param value the value
+     */
     record OfBitString(BACnetValue.BitString value) implements ChannelValue {
     }
 
-    /** date. */
+    /**
+     * The alternative {@code date}.
+     *
+     * @param value the value
+     */
     record OfDate(BACnetValue.Date value) implements ChannelValue {
     }
 
-    /** object-identifier. */
+    /**
+     * The alternative {@code object-identifier}.
+     *
+     * @param value the value
+     */
     record OfObjectIdentifier(ObjectIdentifier value) implements ChannelValue {
     }
 
-    /** [0] lighting-command. */
+    /**
+     * The alternative {@code lighting-command}.
+     *
+     * @param value the value
+     */
     record OfLightingCommand(LightingCommand value) implements ChannelValue {
     }
 
-    /** [1] xy-color. */
+    /**
+     * The alternative {@code xy-color}.
+     *
+     * @param value the value
+     */
     record OfXyColor(XYColor value) implements ChannelValue {
     }
 
-    /** [2] color-command. */
+    /**
+     * The alternative {@code color-command}.
+     *
+     * @param value the value
+     */
     record OfColorCommand(ColorCommand value) implements ChannelValue {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements ChannelValue {
     }
 }

@@ -1,5 +1,9 @@
 # bacnet-java-common
 
+[![Maven Central](https://img.shields.io/maven-central/v/com.monindo.protocol/bacnet-common?label=Maven%20Central)](https://central.sonatype.com/artifact/com.monindo.protocol/bacnet-common)
+[![Licence](https://img.shields.io/github/license/monindo/bacnet-java-common)](LICENSE)
+[![Java 21](https://img.shields.io/badge/Java-21%2B-orange)](https://openjdk.org/projects/jdk/21/)
+
 The shared layer of the BACnet client and server libraries for Java. It holds the value and identifier types, the
 codecs and the BACnet/IP, BACnet/IPv6 and BACnet/SC transports. It is part of the
 [Monindo protocol libraries](#monindo-protocol-libraries).
@@ -16,6 +20,8 @@ codecs and the BACnet/IP, BACnet/IPv6 and BACnet/SC transports. It is part of th
 - A BACnet node on BACnet/IP, BACnet/IPv6 or BACnet/SC (TLS 1.3 with mutual authentication, failover hub and direct
   connections). A client and a server can share one node.
 - On BACnet/IP, the node can be a BBMD or a foreign device.
+- A node can be the gateway of [a virtual network](docs/bacnet/virtual-network.md) inside the application, with
+  one virtual device for each device that the application shows.
 - Conversion of values to and from JSON, and EDE point lists.
 - An interface for a transport of your own, and an in-memory network for tests.
 - Diagnostic events, and a limit on every queue, cache and decoder.
@@ -23,7 +29,8 @@ codecs and the BACnet/IP, BACnet/IPv6 and BACnet/SC transports. It is part of th
 ## Good to know
 
 - Version 0.x: the API can change before 1.0.
-- The node does not route between BACnet networks and does not support MS/TP.
+- The node routes only between its own network and one virtual network. It does not route between two real
+  networks and does not support MS/TP.
 - The BACnet/SC hub function and the listener for direct connections are in bacnet-java-server.
 - Applications can use the packages `com.monindo.protocol.bacnet`, `.diagnostics`, `.ede`, `.json`, `.link`, `.node`
   and `.type`. The codecs, the transports and the state machine are visible only to the client and the server.
@@ -46,6 +53,7 @@ both use.
 | Use BACnet/IPv6 | [Use BACnet/IPv6](docs/bacnet/use-bacnet-ipv6.md) |
 | Register as a foreign device, or run a BBMD | [Foreign device](docs/bacnet/register-foreign-device.md), [BBMD](docs/bacnet/run-a-bbmd.md) |
 | See every page | [Documentation](docs/README.md) |
+| See what changed in each version | [Changelog](CHANGELOG.md) |
 
 ## Tested with
 

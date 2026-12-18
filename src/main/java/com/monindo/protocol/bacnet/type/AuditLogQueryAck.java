@@ -7,17 +7,22 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * BACnetAuditLogQueryAck.
+ * The BACnet datatype {@code BACnetAuditLogQueryAck}, a SEQUENCE: one component for each field.
  *
- * @param auditLog audit-log
- * @param records records
- * @param noMoreItems no-more-items
+ * @param auditLog the {@code audit-log} field
+ * @param records the {@code records} field: a list
+ * @param noMoreItems the {@code no-more-items} field
  */
 public record AuditLogQueryAck(ObjectIdentifier auditLog, List<AuditLogRecordResult> records, boolean noMoreItems) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuditLogQueryAck> TYPE = Codecs.AUDIT_LOG_QUERY_ACK;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public AuditLogQueryAck {
         Objects.requireNonNull(auditLog, "auditLog");
         records = List.copyOf(records);

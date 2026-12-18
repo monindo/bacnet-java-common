@@ -8,24 +8,29 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAccessToken.
+ * The BACnet datatype {@code BACnetAccessToken}, a SEQUENCE: one component for each field.
  *
- * @param issuer issuer
- * @param issued issued
- * @param audience audience
- * @param notBefore not-before
- * @param notAfter not-after
- * @param client client
- * @param constraint constraint
- * @param scope scope
- * @param keyId key-id
- * @param signature signature
+ * @param issuer the {@code issuer} field
+ * @param issued the {@code issued} field
+ * @param audience the {@code audience} field: a list
+ * @param notBefore the {@code not-before} field; empty if absent
+ * @param notAfter the {@code not-after} field; empty if absent
+ * @param client the {@code client} field
+ * @param constraint the {@code constraint} field
+ * @param scope the {@code scope} field; empty if absent
+ * @param keyId the {@code key-id} field
+ * @param signature the {@code signature} field
  */
 public record AccessToken(long issuer, DateTime issued, List<Long> audience, Optional<DateTime> notBefore, Optional<DateTime> notAfter, long client, AuthorizationConstraint constraint, Optional<AuthorizationScope> scope, long keyId, BACnetValue.OctetString signature) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AccessToken> TYPE = Codecs.ACCESS_TOKEN;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public AccessToken {
         Objects.requireNonNull(issued, "issued");
         audience = List.copyOf(audience);

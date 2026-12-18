@@ -5,15 +5,20 @@ package com.monindo.protocol.bacnet.type;
 import java.util.List;
 
 /**
- * BACnetNameValueCollection.
+ * The BACnet datatype {@code BACnetNameValueCollection}, a SEQUENCE: one component for each field.
  *
- * @param members members
+ * @param members the {@code members} field: a list
  */
 public record NameValueCollection(List<NameValue> members) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<NameValueCollection> TYPE = Codecs.NAME_VALUE_COLLECTION;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public NameValueCollection {
         members = List.copyOf(members);
     }

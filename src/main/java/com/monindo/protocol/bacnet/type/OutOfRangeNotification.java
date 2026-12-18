@@ -5,18 +5,23 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetOutOfRangeNotification.
+ * The BACnet datatype {@code BACnetOutOfRangeNotification}, a SEQUENCE: one component for each field.
  *
- * @param exceedingValue exceeding-value
- * @param statusFlags status-flags
- * @param deadband deadband
- * @param exceededLimit exceeded-limit
+ * @param exceedingValue the {@code exceeding-value} field
+ * @param statusFlags the {@code status-flags} field
+ * @param deadband the {@code deadband} field
+ * @param exceededLimit the {@code exceeded-limit} field
  */
 public record OutOfRangeNotification(float exceedingValue, StatusFlags statusFlags, float deadband, float exceededLimit) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<OutOfRangeNotification> TYPE = Codecs.OUT_OF_RANGE_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public OutOfRangeNotification {
         Objects.requireNonNull(statusFlags, "statusFlags");
     }

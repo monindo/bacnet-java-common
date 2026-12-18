@@ -12,27 +12,32 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetEventNotificationRequest.
+ * The BACnet datatype {@code BACnetEventNotificationRequest}, a SEQUENCE: one component for each field.
  *
- * @param processIdentifier process-identifier
- * @param initiatingDeviceIdentifier initiating-device-identifier
- * @param eventObjectIdentifier event-object-identifier
- * @param timeStamp time-stamp
- * @param notificationClass notification-class
- * @param priority priority
- * @param eventType event-type
- * @param messageText message-text
- * @param notifyType notify-type
- * @param ackRequired ack-required
- * @param fromState from-state
- * @param toState to-state
- * @param eventValues event-values
+ * @param processIdentifier the {@code process-identifier} field
+ * @param initiatingDeviceIdentifier the {@code initiating-device-identifier} field
+ * @param eventObjectIdentifier the {@code event-object-identifier} field
+ * @param timeStamp the {@code time-stamp} field
+ * @param notificationClass the {@code notification-class} field
+ * @param priority the {@code priority} field
+ * @param eventType the {@code event-type} field
+ * @param messageText the {@code message-text} field; empty if absent
+ * @param notifyType the {@code notify-type} field
+ * @param ackRequired the {@code ack-required} field; empty if absent
+ * @param fromState the {@code from-state} field; empty if absent
+ * @param toState the {@code to-state} field
+ * @param eventValues the {@code event-values} field; empty if absent
  */
 public record EventNotificationRequest(long processIdentifier, ObjectIdentifier initiatingDeviceIdentifier, ObjectIdentifier eventObjectIdentifier, TimeStamp timeStamp, long notificationClass, long priority, EventType eventType, Optional<BACnetValue.CharacterString> messageText, NotifyType notifyType, Optional<Boolean> ackRequired, Optional<EventState> fromState, EventState toState, Optional<NotificationParameters> eventValues) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<EventNotificationRequest> TYPE = Codecs.EVENT_NOTIFICATION_REQUEST;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public EventNotificationRequest {
         Objects.requireNonNull(initiatingDeviceIdentifier, "initiatingDeviceIdentifier");
         Objects.requireNonNull(eventObjectIdentifier, "eventObjectIdentifier");

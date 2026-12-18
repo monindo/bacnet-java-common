@@ -4,21 +4,35 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetOptionalCharacterString, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetOptionalCharacterString}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface OptionalCharacterString {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<OptionalCharacterString> TYPE = Codecs.OPTIONAL_CHARACTER_STRING;
 
-    /** null. */
+    /**
+     * The alternative {@code null}, which has no value.
+     */
     record OfNull() implements OptionalCharacterString {
     }
 
-    /** character-string. */
+    /**
+     * The alternative {@code character-string}.
+     *
+     * @param value the value
+     */
     record OfCharacterString(BACnetValue.CharacterString value) implements OptionalCharacterString {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements OptionalCharacterString {
     }
 }

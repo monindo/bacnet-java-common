@@ -4,21 +4,37 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetLandingCallCommand, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetLandingCallCommand}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface LandingCallCommand {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<LandingCallCommand> TYPE = Codecs.LANDING_CALL_COMMAND;
 
-    /** [1] direction. */
+    /**
+     * The alternative {@code direction}.
+     *
+     * @param value the value: a {@code BACnetLiftCarDirection} number
+     */
     record OfDirection(long value) implements LandingCallCommand {
     }
 
-    /** [2] destination. */
+    /**
+     * The alternative {@code destination}.
+     *
+     * @param value the value
+     */
     record OfDestination(long value) implements LandingCallCommand {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements LandingCallCommand {
     }
 }

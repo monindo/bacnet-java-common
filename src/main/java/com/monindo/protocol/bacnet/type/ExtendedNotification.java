@@ -5,17 +5,22 @@ package com.monindo.protocol.bacnet.type;
 import java.util.List;
 
 /**
- * BACnetExtendedNotification.
+ * The BACnet datatype {@code BACnetExtendedNotification}, a SEQUENCE: one component for each field.
  *
- * @param vendorId vendor-id
- * @param extendedEventType extended-event-type
- * @param parameters parameters
+ * @param vendorId the {@code vendor-id} field
+ * @param extendedEventType the {@code extended-event-type} field
+ * @param parameters the {@code parameters} field: a list
  */
 public record ExtendedNotification(long vendorId, long extendedEventType, List<ExtendedNotificationParameter> parameters) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ExtendedNotification> TYPE = Codecs.EXTENDED_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public ExtendedNotification {
         parameters = List.copyOf(parameters);
     }

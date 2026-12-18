@@ -5,15 +5,20 @@ package com.monindo.protocol.bacnet.type;
 import java.util.List;
 
 /**
- * BACnetDailySchedule.
+ * The BACnet datatype {@code BACnetDailySchedule}, a SEQUENCE: one component for each field.
  *
- * @param daySchedule day-schedule
+ * @param daySchedule the {@code day-schedule} field: a list
  */
 public record DailySchedule(List<TimeValue> daySchedule) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<DailySchedule> TYPE = Codecs.DAILY_SCHEDULE;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public DailySchedule {
         daySchedule = List.copyOf(daySchedule);
     }

@@ -4,45 +4,83 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetFaultParameter, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetFaultParameter}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface FaultParameter {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<FaultParameter> TYPE = Codecs.FAULT_PARAMETER;
 
-    /** [0] none. */
+    /**
+     * The alternative {@code none}, which has no value.
+     */
     record OfNone() implements FaultParameter {
     }
 
-    /** [1] fault-characterstring. */
+    /**
+     * The alternative {@code fault-characterstring}.
+     *
+     * @param value the value
+     */
     record OfFaultCharacterstring(FaultCharacterStringParameter value) implements FaultParameter {
     }
 
-    /** [2] fault-extended. */
+    /**
+     * The alternative {@code fault-extended}.
+     *
+     * @param value the value
+     */
     record OfFaultExtended(FaultExtendedParameter value) implements FaultParameter {
     }
 
-    /** [3] fault-life-safety. */
+    /**
+     * The alternative {@code fault-life-safety}.
+     *
+     * @param value the value
+     */
     record OfFaultLifeSafety(FaultLifeSafetyParameter value) implements FaultParameter {
     }
 
-    /** [4] fault-state. */
+    /**
+     * The alternative {@code fault-state}.
+     *
+     * @param value the value
+     */
     record OfFaultState(FaultStateParameter value) implements FaultParameter {
     }
 
-    /** [5] fault-status-flags. */
+    /**
+     * The alternative {@code fault-status-flags}.
+     *
+     * @param value the value
+     */
     record OfFaultStatusFlags(FaultStatusFlagsParameter value) implements FaultParameter {
     }
 
-    /** [6] fault-out-of-range. */
+    /**
+     * The alternative {@code fault-out-of-range}.
+     *
+     * @param value the value
+     */
     record OfFaultOutOfRange(FaultOutOfRangeParameter value) implements FaultParameter {
     }
 
-    /** [7] fault-listed. */
+    /**
+     * The alternative {@code fault-listed}.
+     *
+     * @param value the value
+     */
     record OfFaultListed(FaultListedParameter value) implements FaultParameter {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements FaultParameter {
     }
 }

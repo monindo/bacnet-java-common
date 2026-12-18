@@ -6,19 +6,24 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * BACnetCOVMultipleSubscription.
+ * The BACnet datatype {@code BACnetCOVMultipleSubscription}, a SEQUENCE: one component for each field.
  *
- * @param recipient recipient
- * @param issueConfirmedNotifications issue-confirmed-notifications
- * @param timeRemaining time-remaining
- * @param maxNotificationDelay max-notification-delay
- * @param listOfCovSubscriptionSpecifications list-of-cov-subscription-specifications
+ * @param recipient the {@code recipient} field
+ * @param issueConfirmedNotifications the {@code issue-confirmed-notifications} field
+ * @param timeRemaining the {@code time-remaining} field
+ * @param maxNotificationDelay the {@code max-notification-delay} field
+ * @param listOfCovSubscriptionSpecifications the {@code list-of-cov-subscription-specifications} field: a list
  */
 public record COVMultipleSubscription(RecipientProcess recipient, boolean issueConfirmedNotifications, long timeRemaining, long maxNotificationDelay, List<COVSubscriptionSpecification> listOfCovSubscriptionSpecifications) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<COVMultipleSubscription> TYPE = Codecs.COV_MULTIPLE_SUBSCRIPTION;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public COVMultipleSubscription {
         Objects.requireNonNull(recipient, "recipient");
         listOfCovSubscriptionSpecifications = List.copyOf(listOfCovSubscriptionSpecifications);

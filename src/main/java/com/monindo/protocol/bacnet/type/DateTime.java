@@ -6,16 +6,21 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.Objects;
 
 /**
- * BACnetDateTime.
+ * The BACnet datatype {@code BACnetDateTime}, a SEQUENCE: one component for each field.
  *
- * @param date date
- * @param time time
+ * @param date the {@code date} field
+ * @param time the {@code time} field
  */
 public record DateTime(BACnetValue.Date date, BACnetValue.Time time) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<DateTime> TYPE = Codecs.DATE_TIME;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public DateTime {
         Objects.requireNonNull(date, "date");
         Objects.requireNonNull(time, "time");

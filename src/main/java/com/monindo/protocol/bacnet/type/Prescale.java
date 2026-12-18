@@ -3,13 +3,13 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetPrescale.
+ * The BACnet datatype {@code BACnetPrescale}, a SEQUENCE: one component for each field.
  *
- * @param multiplier multiplier
- * @param moduloDivide modulo-divide
+ * @param multiplier the {@code multiplier} field
+ * @param moduloDivide the {@code modulo-divide} field
  */
 public record Prescale(long multiplier, long moduloDivide) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<Prescale> TYPE = Codecs.PRESCALE;
 }

@@ -7,16 +7,21 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * BACnetCOVNotification.
+ * The BACnet datatype {@code BACnetCOVNotification}, a SEQUENCE: one component for each field.
  *
- * @param monitoredObjectIdentifier monitored-object-identifier
- * @param listOfValues list-of-values
+ * @param monitoredObjectIdentifier the {@code monitored-object-identifier} field
+ * @param listOfValues the {@code list-of-values} field: a list
  */
 public record COVNotification(ObjectIdentifier monitoredObjectIdentifier, List<COVNotificationValue> listOfValues) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<COVNotification> TYPE = Codecs.COV_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public COVNotification {
         Objects.requireNonNull(monitoredObjectIdentifier, "monitoredObjectIdentifier");
         listOfValues = List.copyOf(listOfValues);

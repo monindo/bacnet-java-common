@@ -8,22 +8,27 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAuditQueryByTarget.
+ * The BACnet datatype {@code BACnetAuditQueryByTarget}, a SEQUENCE: one component for each field.
  *
- * @param targetDeviceIdentifier target-device-identifier
- * @param targetDeviceAddress target-device-address
- * @param targetObjectIdentifier target-object-identifier
- * @param targetPropertyIdentifier target-property-identifier
- * @param targetArrayIndex target-array-index
- * @param targetPriority target-priority
- * @param operations operations
- * @param successfulActionsOnly successful-actions-only, a BACnetSuccessFilter number
+ * @param targetDeviceIdentifier the {@code target-device-identifier} field
+ * @param targetDeviceAddress the {@code target-device-address} field; empty if absent
+ * @param targetObjectIdentifier the {@code target-object-identifier} field; empty if absent
+ * @param targetPropertyIdentifier the {@code target-property-identifier} field; empty if absent
+ * @param targetArrayIndex the {@code target-array-index} field; empty if absent
+ * @param targetPriority the {@code target-priority} field; empty if absent
+ * @param operations the {@code operations} field; empty if absent
+ * @param successfulActionsOnly the {@code successful-actions-only} field: a {@code BACnetSuccessFilter} number
  */
 public record AuditQueryByTarget(ObjectIdentifier targetDeviceIdentifier, Optional<Address> targetDeviceAddress, Optional<ObjectIdentifier> targetObjectIdentifier, Optional<PropertyIdentifier> targetPropertyIdentifier, Optional<Long> targetArrayIndex, Optional<Long> targetPriority, Optional<AuditOperationFlags> operations, long successfulActionsOnly) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuditQueryByTarget> TYPE = Codecs.AUDIT_QUERY_BY_TARGET;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AuditQueryByTarget {
         Objects.requireNonNull(targetDeviceIdentifier, "targetDeviceIdentifier");
         Objects.requireNonNull(targetDeviceAddress, "targetDeviceAddress");

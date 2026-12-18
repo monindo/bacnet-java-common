@@ -61,6 +61,11 @@ final class Bip6Link implements IpLink {
 
         void report(Kind kind, InetSocketAddress peer, String detail);
 
+        /** An unchecked exception escaped the handling of a datagram from {@code peer}. */
+        default void reportUnexpected(Kind kind, InetSocketAddress peer, String detail, RuntimeException e) {
+            report(kind, peer, detail);
+        }
+
         /** Whether the node may answer now (DeviceCommunicationControl). */
         boolean answers();
     }
@@ -246,7 +251,7 @@ final class Bip6Link implements IpLink {
         } catch (DecodeException e) {
             host.report(Kind.MALFORMED_DATAGRAM, source, e.getMessage());
         } catch (RuntimeException e) {
-            host.report(Kind.MALFORMED_DATAGRAM, source, "unexpected " + e.getClass().getSimpleName());
+            host.reportUnexpected(Kind.MALFORMED_DATAGRAM, source, "unexpected " + e.getClass().getSimpleName(), e);
         } finally {
             Arrays.fill(data, (byte) 0);
         }

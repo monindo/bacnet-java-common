@@ -12,6 +12,7 @@ import com.monindo.protocol.bacnet.SecureConnect;
 import com.monindo.protocol.bacnet.diagnostics.DiagnosticListener;
 import com.monindo.protocol.bacnet.link.DataLink;
 import com.monindo.protocol.bacnet.node.internal.DefaultBACnetNode;
+import com.monindo.protocol.bacnet.node.internal.DefaultVirtualNetwork;
 import com.monindo.protocol.bacnet.node.internal.DeviceIdentity;
 import com.monindo.protocol.bacnet.node.internal.NodeSettings;
 import java.net.InetAddress;
@@ -25,77 +26,138 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ThreadFactory;
 
 /**
- * One BACnet device on the network: one UDP socket (or one BACnet/SC connection, or one data link of the
- * application), one transaction state and one Device
- * identity. Give the same node to a client and to a server ({@code BACnetClient.builder().node(node)},
- * {@code BACnetServer.builder().node(node)}) so that one application polls and serves on one port.
+ * One BACnet device on the network: one link, one state of the transactions, and one Device identity. The link is a
+ * UDP socket for BACnet/IP or BACnet/IPv6, a connection to a hub for BACnet/SC, or a data link of the application.
  *
- * <p>A node has at most one client and one server. Closing a client or a server detaches it; the node stays open until
- * {@link #close()}, which also closes what is still attached.
+ * <p>Give the same node to a client and to a server, so that one application reads other devices and serves its own
+ * objects on one port. Each one takes the node from its builder: {@code BACnetClient.builder().node(node)} and
+ * {@code BACnetServer.builder().node(node)}.
  *
- * <p>A node with a Device identity and no server still answers Who-Is, Who-Has and ReadProperty of its Device object.
- * A node without identity and without server announces nothing.
+ * {@snippet class=JavadocSnippetsTest region=node}
  *
- * <p>Executors given to the builder are owned by the application and are never shut down by the node.
+ * <h2 id="lifecycle">Lifecycle</h2>
+ * <ol>
+ *   <li>Choose the link on the {@link Builder}: {@link Builder#bindAddress(InetAddress)},
+ *       {@link Builder#bindAllInterfaces()}, {@link Builder#secureConnect(SecureConnect)},
+ *       {@link Builder#dataLink(DataLink)} or {@link Builder#virtualNetwork(VirtualNetwork)}. There is no default.
+ *       Then call {@link Builder#build()}. The node opens nothing yet.</li>
+ *   <li>Attach a client, a server, or both. A node has at most one of each.</li>
+ *   <li>Call {@link #start()}, or let the client connect or the server start: they start the node.</li>
+ *   <li>Close the client or the server to detach it. The node stays open until {@link #close()}, which also closes
+ *       what is still attached.</li>
+ * </ol>
+ *
+ * <h2 id="device">The Device object</h2>
+ * A node with a Device identity ({@link Builder#device(int, String)}) and no server still answers Who-Is, Who-Has and
+ * ReadProperty of its Device object. A node without an identity and without a server announces nothing: it is
+ * invisible on the network.
+ *
+ * <h2 id="threads">Threads</h2>
+ * The node is thread-safe. It has one receive thread for its link, and never one thread for each request. The
+ * application owns each executor that it gives to the builder: the node never shuts it down.
  */
 public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNode {
 
-    /** A new builder. */
+    /**
+     * Starts the settings of a node.
+     *
+     * @return a new builder
+     */
     static Builder builder() {
         return new Builder();
     }
 
     /**
-     * Binds the socket (or connects to the BACnet/SC hub) and starts receiving. Idempotent. A client that connects and
-     * a server that starts call it themselves.
+     * Opens the link and starts to receive: binds the socket, or connects to the BACnet/SC hub. A second call does
+     * nothing. A client that connects and a server that starts call it themselves.
      *
      * @throws BACnetTransportException if the socket cannot be bound or the hub cannot be reached
      * @throws IllegalStateException    if the node is closed
      */
     void start() throws BACnetTransportException;
 
-    /** Whether the node is receiving. */
+    /**
+     * Whether the node receives.
+     *
+     * @return {@code true} after {@link #start()}, until {@link #close()}
+     */
     boolean isRunning();
 
-    /** The bound local endpoint on BACnet/IP, empty while not running and on BACnet/SC. */
+    /**
+     * The local IP address and UDP port of the socket.
+     *
+     * @return the address on BACnet/IP and BACnet/IPv6 while the node runs; empty before, and on another link
+     */
     Optional<InetSocketAddress> localAddress();
 
-    /** The device instance, when the node has an identity. */
+    /**
+     * The device of the node.
+     *
+     * @return the device instance, or empty if the node has no Device identity
+     */
     Optional<DeviceIdentifier> device();
 
-    /** What DeviceCommunicationControl, received by the server, currently allows. */
+    /**
+     * The communication state that the last DeviceCommunicationControl request set. Only a server receives this
+     * request, and only if its policy accepts it.
+     *
+     * @return the state; {@link CommunicationState#ENABLED} if no request changed it
+     */
     CommunicationState communicationState();
 
     /**
-     * The number of the local network: the configured one, else the one learned from another device. Empty when the
-     * node knows neither.
+     * The number of the local network.
+     *
+     * @return the number that the application configured; else the number that the node learned from a router; empty
+     *         if the node knows neither
      */
     Optional<NetworkNumber> networkNumber();
 
-    /** The registration with a BBMD, empty when the node is not a foreign device. */
+    /**
+     * The state of the registration with a BBMD.
+     *
+     * @return the state, or empty if the node is not a {@linkplain Builder#foreignDevice foreign device}
+     */
     Optional<ForeignDeviceStatus> foreignDeviceStatus();
 
-    /** The Broadcast Distribution Table of a BBMD; empty when the node is not one. */
+    /**
+     * The Broadcast Distribution Table of the node, if it is a BBMD.
+     *
+     * @return the entries; empty if the node is not a {@linkplain Builder#bbmd BBMD}
+     */
     List<BroadcastDistributionEntry> broadcastDistributionTable();
 
-    /** The foreign devices registered with a BBMD now; empty when the node is not one. */
+    /**
+     * The foreign devices that are registered now, if the node is a BBMD.
+     *
+     * @return the entries; empty if the node is not a {@linkplain Builder#bbmd BBMD}
+     */
     List<ForeignDeviceEntry> foreignDeviceTable();
 
     /**
-     * Diagnostic events of the node that were not delivered: dropped by the rate limit
-     * ({@link NodeLimits#maxDiagnosticEventsPerSecond()}) or because the callback executor or its queue did not accept
-     * them. The events of an attached client or server are counted in its own statistics.
+     * The number of diagnostic events of the node that were not delivered. The rate limit
+     * ({@link NodeLimits#maxDiagnosticEventsPerSecond()}) drops events, and so does a callback executor that refuses
+     * them. The statistics of an attached client or server count its own events.
+     *
+     * @return the number of events, since the node was built
      */
     long suppressedDiagnosticEvents();
 
-    /** Closes the attached client and server, then the socket; terminal. Idempotent. */
+    /**
+     * Closes the attached client and server, then the link. A closed node cannot start again. A second call does
+     * nothing.
+     */
     @Override
     void close();
 
     /**
-     * Builder of a {@link BACnetNode}. The bind address has no default: choose {@link #bindAddress(InetAddress)}
-     * (recommended: the address of the interface on the BACnet network), {@link #bindAllInterfaces()} or
-     * {@link #secureConnect(SecureConnect)} explicitly.
+     * The builder of a {@link BACnetNode}. The link has no default: choose one of {@link #bindAddress(InetAddress)}
+     * (best: the address of the interface on the BACnet network), {@link #bindAllInterfaces()},
+     * {@link #secureConnect(SecureConnect)}, {@link #dataLink(DataLink)} and
+     * {@link #virtualNetwork(VirtualNetwork)}.
+     *
+     * <p>A method checks its argument at once. {@link #build()} checks that the settings agree. A builder is not
+     * thread-safe.
      */
     final class Builder {
         private InetAddress bindAddress;
@@ -109,6 +171,9 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
         private ForeignDevice foreignDevice;
         private BbmdSettings bbmd;
         private int networkNumber;
+        private VirtualNetwork routeTo;
+        private VirtualNetwork virtualNetwork;
+        private byte[] virtualMac;
         private int instance = -1;
         private String name;
         private int vendorId = -1;
@@ -126,14 +191,19 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
         private ScheduledExecutorService scheduler;
         private ThreadFactory threadFactory;
         private DiagnosticListener diagnosticListener;
+        private boolean anomalyReports;
 
         private Builder() {
         }
 
         /**
-         * Binds the socket to one local address. An IPv4 address makes a BACnet/IP node, whose broadcast address is
-         * used unless set explicitly. An IPv6 address of one interface makes a BACnet/IPv6 node, which joins its
-         * {@link #multicastGroup(InetAddress)} on that interface.
+         * Binds the socket to one local address. With an IPv4 address, the node is a BACnet/IP node and sends its
+         * broadcasts to the directed broadcast address of the interface, unless {@link #broadcastAddress} sets
+         * another one. With the IPv6 address of one interface, the node is a BACnet/IPv6 node and joins its
+         * {@link #multicastGroup(InetAddress) multicast group} on that interface.
+         *
+         * @param address a local address
+         * @return this builder
          */
         public Builder bindAddress(InetAddress address) {
             this.bindAddress = Objects.requireNonNull(address, "address");
@@ -141,14 +211,26 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
             return this;
         }
 
-        /** Binds the socket to every interface (0.0.0.0). An explicit choice: it widens the attack surface. */
+        /**
+         * Binds the socket to all interfaces (0.0.0.0). Choose it with care: devices on each network of the computer
+         * can then reach the node.
+         *
+         * @return this builder
+         */
         public Builder bindAllInterfaces() {
             this.bindAddress = null;
             this.bindAll = true;
             return this;
         }
 
-        /** UDP port, default 47808. 0 binds an ephemeral port: broadcasts sent to 47808 are missed. */
+        /**
+         * Sets the local UDP port. Default {@value BACnetAddress#DEFAULT_PORT}. With 0, the system chooses a free
+         * port, and the node does not receive the broadcasts that other devices send to port 47808.
+         *
+         * @param port 0 to 65535
+         * @return this builder
+         * @throws IllegalArgumentException if {@code port} is out of range
+         */
         public Builder port(int port) {
             if (port < 0 || port > 0xFFFF) {
                 throw new IllegalArgumentException("port out of range 0..65535: " + port);
@@ -157,15 +239,26 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
             return this;
         }
 
-        /** Destination of local broadcasts. Default: the bound interface's directed broadcast. */
+        /**
+         * Sets the address of the local broadcasts of a BACnet/IP node. Default: the directed broadcast address of
+         * the interface.
+         *
+         * @param address an IPv4 address
+         * @return this builder
+         * @throws IllegalArgumentException if {@code address} is not an IPv4 address
+         */
         public Builder broadcastAddress(InetAddress address) {
             this.broadcastAddress = ipv4(address);
             return this;
         }
 
         /**
-         * The multicast group of a BACnet/IPv6 network. Every node of the network uses the same one. Default:
-         * {@code ff02::bac0}, the local link.
+         * Sets the multicast group of a BACnet/IPv6 network. All nodes of the network use the same group. Default:
+         * {@code ff02::bac0}, the group of the local link.
+         *
+         * @param group an IPv6 multicast address
+         * @return this builder
+         * @throws IllegalArgumentException if {@code group} is not an IPv6 multicast address
          */
         public Builder multicastGroup(InetAddress group) {
             this.multicastGroup = group6(group);
@@ -180,7 +273,13 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
             return group;
         }
 
-        /** UDP port broadcasts are sent to. Default: the local port, or 47808 when the local port is ephemeral. */
+        /**
+         * Sets the UDP port of the broadcasts. Default: the local port, or 47808 if the system chose the local port.
+         *
+         * @param port 1 to 65535
+         * @return this builder
+         * @throws IllegalArgumentException if {@code port} is out of range
+         */
         public Builder broadcastPort(int port) {
             if (port < 1 || port > 0xFFFF) {
                 throw new IllegalArgumentException("port out of range 1..65535: " + port);
@@ -190,8 +289,11 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
         }
 
         /**
-         * Registers the node as a foreign device of a BBMD on another subnet. BACnet/IP only. The node reaches the
-         * BACnet network through that BBMD: see {@link ForeignDevice}.
+         * Registers the node as a foreign device of a BBMD on another subnet. The node then reaches the BACnet
+         * network through that BBMD: see {@link ForeignDevice}. For BACnet/IP only.
+         *
+         * @param registration the BBMD and the time to live
+         * @return this builder
          */
         public Builder foreignDevice(ForeignDevice registration) {
             this.foreignDevice = Objects.requireNonNull(registration, "registration");
@@ -199,8 +301,11 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
         }
 
         /**
-         * Makes the node the BBMD of its subnet: see {@link BbmdSettings}. BACnet/IP only, with one
-         * {@link #bindAddress(InetAddress)}, and not together with {@link #foreignDevice}.
+         * Makes the node the BBMD of its subnet: see {@link BbmdSettings}. For BACnet/IP only, with one
+         * {@link #bindAddress(InetAddress)}. A BBMD is not a foreign device.
+         *
+         * @param settings the settings of the BBMD
+         * @return this builder
          */
         public Builder bbmd(BbmdSettings settings) {
             this.bbmd = Objects.requireNonNull(settings, "settings");
@@ -208,8 +313,13 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
         }
 
         /**
-         * The number of the BACnet network the node is on, 1..65534. The node then tells it to who asks, and never
-         * replaces it with a received one. Without it the node learns the number, if a device announces it.
+         * Sets the number of the BACnet network of the node. The node then gives it to each device that asks, and
+         * never changes it for a number that it receives. Default: none; the node learns the number from a router,
+         * if a router gives it.
+         *
+         * @param number 1 to 65534
+         * @return this builder
+         * @throws IllegalArgumentException if {@code number} is out of range
          */
         public Builder networkNumber(int number) {
             if (number < 1 || number > 0xFFFE) {
@@ -220,24 +330,84 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
         }
 
         /**
-         * Puts the node on an application's data link instead of BACnet/IP or BACnet/SC. It replaces
-         * {@link #bindAddress}, {@link #bindAllInterfaces} and {@link #secureConnect}. The node owns the link: it
-         * starts it and closes it.
+         * Makes the node a BACnet router from its own network to a virtual network: the gateway of the virtual
+         * devices on it. The node keeps its own Device object on its own network. It needs
+         * {@link #networkNumber(int)}, and BACnet/IP, BACnet/SC or a data link: not BACnet/IPv6. See
+         * {@link VirtualNetwork}.
+         *
+         * @param network the virtual network
+         * @return this builder
+         */
+        public Builder routeTo(VirtualNetwork network) {
+            this.routeTo = Objects.requireNonNull(network, "network");
+            return this;
+        }
+
+        /**
+         * Puts the node on a virtual network as a virtual device. Its MAC address is its device instance in 3 octets,
+         * the most significant octet first. This link replaces the other links, and needs
+         * {@link #device(int, String)}. The node uses the scheduler and the callback executor of the network, unless
+         * the builder gives others.
+         *
+         * @param network the virtual network
+         * @return this builder
+         */
+        public Builder virtualNetwork(VirtualNetwork network) {
+            this.virtualNetwork = Objects.requireNonNull(network, "network");
+            this.virtualMac = null;
+            return this;
+        }
+
+        /**
+         * Puts the node on a virtual network as a virtual device, with a MAC address that the application chooses.
+         * See {@link #virtualNetwork(VirtualNetwork)}.
+         *
+         * @param network the virtual network
+         * @param mac     the MAC address, 1 to 6 octets, unique on the network; the builder keeps a copy
+         * @return this builder
+         * @throws IllegalArgumentException if the length of {@code mac} is out of range
+         */
+        public Builder virtualNetwork(VirtualNetwork network, byte[] mac) {
+            Objects.requireNonNull(mac, "mac");
+            if (mac.length < 1 || mac.length > 6) {
+                throw new IllegalArgumentException("a MAC on a virtual network has 1..6 octets");
+            }
+            this.virtualNetwork = Objects.requireNonNull(network, "network");
+            this.virtualMac = mac.clone();
+            return this;
+        }
+
+        /**
+         * Puts the node on a data link of the application, in place of BACnet/IP or BACnet/SC. The node owns the
+         * link: it starts it and closes it.
+         *
+         * @param link the data link
+         * @return this builder
          */
         public Builder dataLink(DataLink link) {
             this.dataLink = Objects.requireNonNull(link, "link");
             return this;
         }
 
-        /** Makes the node a BACnet/SC node: replaces the BACnet/IP options. */
+        /**
+         * Makes the node a BACnet/SC node, in place of BACnet/IP.
+         *
+         * @param settings the hub, the credentials and the timers
+         * @return this builder
+         */
         public Builder secureConnect(SecureConnect settings) {
             this.secureConnect = Objects.requireNonNull(settings, "settings");
             return this;
         }
 
         /**
-         * The Device identity: instance (0..4194302) and Object_Name, unique on the BACnet internetwork. Needs
-         * {@link #vendor}. A node without identity cannot carry a server.
+         * Gives the node a Device object. The instance and the name must be unique on the BACnet internetwork. A
+         * node without a Device object cannot have a server. It needs {@link #vendor(int, String)}.
+         *
+         * @param instance the device instance, 0 to 4194302
+         * @param name     the Object_Name of the Device object, 1 to 255 characters
+         * @return this builder
+         * @throws IllegalArgumentException if the instance is out of range, or the name is empty or too long
          */
         public Builder device(int instance, String name) {
             if (instance < 0 || instance >= ObjectIdentifier.WILDCARD_INSTANCE) {
@@ -251,7 +421,14 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
             return this;
         }
 
-        /** Vendor_Identifier (0..65535, assigned by ASHRAE) and Vendor_Name. */
+        /**
+         * Sets the vendor of the Device object.
+         *
+         * @param id   the Vendor_Identifier, 0 to 65535: the number that ASHRAE gave to the vendor
+         * @param name the Vendor_Name, up to 255 characters
+         * @return this builder
+         * @throws IllegalArgumentException if the identifier is out of range, or the name is too long
+         */
         public Builder vendor(int id, String name) {
             if (id < 0 || id > 0xFFFF) {
                 throw new IllegalArgumentException("vendor identifier out of range 0..65535: " + id);
@@ -261,43 +438,86 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
             return this;
         }
 
-        /** Model_Name. */
+        /**
+         * Sets the Model_Name of the Device object. Default {@code bacnet-node}.
+         *
+         * @param name the name, up to 255 characters
+         * @return this builder
+         * @throws IllegalArgumentException if the name is too long
+         */
         public Builder modelName(String name) {
             this.modelName = text(name, "model name");
             return this;
         }
 
-        /** Firmware_Revision. */
+        /**
+         * Sets the Firmware_Revision of the Device object.
+         *
+         * @param revision the revision, up to 255 characters
+         * @return this builder
+         * @throws IllegalArgumentException if the revision is too long
+         */
         public Builder firmwareRevision(String revision) {
             this.firmwareRevision = text(revision, "firmware revision");
             return this;
         }
 
-        /** Application_Software_Version. */
+        /**
+         * Sets the Application_Software_Version of the Device object.
+         *
+         * @param version the version, up to 255 characters
+         * @return this builder
+         * @throws IllegalArgumentException if the version is too long
+         */
         public Builder applicationSoftwareVersion(String version) {
             this.applicationSoftwareVersion = text(version, "application software version");
             return this;
         }
 
-        /** Description of the Device object; the property is absent when not set. */
+        /**
+         * Sets the Description of the Device object. Default: none, and the object has no such property.
+         *
+         * @param description the text, up to 255 characters
+         * @return this builder
+         * @throws IllegalArgumentException if the text is too long
+         */
         public Builder description(String description) {
             this.description = text(description, "description");
             return this;
         }
 
-        /** Location of the Device object; the property is absent when not set. */
+        /**
+         * Sets the Location of the Device object. Default: none, and the object has no such property.
+         *
+         * @param location the text, up to 255 characters
+         * @return this builder
+         * @throws IllegalArgumentException if the text is too long
+         */
         public Builder location(String location) {
             this.location = text(location, "location");
             return this;
         }
 
-        /** Time to wait for an answer before retrying, 100 ms..60 s; default 3 s. */
+        /**
+         * Sets how long the node waits for the answer to a confirmed request before it sends the request again.
+         * Default 3 s.
+         *
+         * @param timeout 100 ms to 60 s
+         * @return this builder
+         * @throws IllegalArgumentException if the time is out of range
+         */
         public Builder apduTimeout(Duration timeout) {
             this.apduTimeout = duration(timeout, "APDU timeout");
             return this;
         }
 
-        /** Retransmissions after a timeout, 0..10; default 3. */
+        /**
+         * Sets how many times the node sends a confirmed request again after a time-out. Default 3.
+         *
+         * @param retries 0 to 10
+         * @return this builder
+         * @throws IllegalArgumentException if {@code retries} is out of range
+         */
         public Builder retries(int retries) {
             if (retries < 0 || retries > 10) {
                 throw new IllegalArgumentException("retries out of range 0..10: " + retries);
@@ -306,48 +526,106 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
             return this;
         }
 
-        /** Time to wait for the next segment; default the APDU timeout. */
+        /**
+         * Sets how long the node waits for the next segment of a segmented message. Default: the
+         * {@linkplain #apduTimeout(Duration) APDU time-out}.
+         *
+         * @param timeout 100 ms to 60 s
+         * @return this builder
+         * @throws IllegalArgumentException if the time is out of range
+         */
         public Builder segmentTimeout(Duration timeout) {
             this.segmentTimeout = duration(timeout, "segment timeout");
             return this;
         }
 
-        /** Bounds of the transactions, the decoders and the node's own answers. */
+        /**
+         * Sets the limits of the transactions, of the decoders and of the answers of the node. Default:
+         * {@link NodeLimits#defaults()}.
+         *
+         * @param limits the limits
+         * @return this builder
+         */
         public Builder limits(NodeLimits limits) {
             this.limits = Objects.requireNonNull(limits, "limits");
             return this;
         }
 
-        /** Executor for completions, notifications and diagnostic events. Default: one library-owned thread. */
+        /**
+         * Sets the executor of the callbacks: completions, notifications and diagnostic events. Default: one thread
+         * that the node owns.
+         *
+         * @param executor the executor; the application owns it
+         * @return this builder
+         */
         public Builder callbackExecutor(Executor executor) {
             this.callbackExecutor = Objects.requireNonNull(executor, "executor");
             return this;
         }
 
-        /** Scheduler for timeouts and renewals. Its tasks are short and never block. Default: one library thread. */
+        /**
+         * Sets the scheduler of the time-outs and of the renewals. Its tasks are short and never block. Default: one
+         * thread that the node owns.
+         *
+         * @param scheduler the scheduler; the application owns it
+         * @return this builder
+         */
         public Builder scheduler(ScheduledExecutorService scheduler) {
             this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
             return this;
         }
 
-        /** Factory of the receive threads and of the library-owned threads. Default: daemon threads. */
+        /**
+         * Sets the factory of the receive thread and of the other threads that the node owns. Default: daemon
+         * threads.
+         *
+         * @param factory the thread factory
+         * @return this builder
+         */
         public Builder threadFactory(ThreadFactory factory) {
             this.threadFactory = Objects.requireNonNull(factory, "factory");
             return this;
         }
 
-        /** Receiver of the node's diagnostic events. Default: {@link System.Logger}. */
+        /**
+         * Sets the receiver of the diagnostic events of the node. Default: the {@link System.Logger} named
+         * {@code com.monindo.protocol.bacnet}.
+         *
+         * @param listener the listener
+         * @return this builder
+         */
         public Builder diagnosticListener(DiagnosticListener listener) {
             this.diagnosticListener = Objects.requireNonNull(listener, "listener");
             return this;
         }
 
         /**
-         * Builds the node (not started).
+         * Whether to log a report of each protocol anomaly: a frame that the node drops as malformed. Each report is
+         * one line on the {@link System.Logger} {@code com.monindo.protocol.bacnet.anomaly}, at level WARNING: a
+         * sentence that asks you to open an issue, then the report as JSON. The report holds the frame without its
+         * passwords, keys and texts, and with other addresses in place of the real ones. The node sends nothing
+         * anywhere. A report is logged once for the same anomaly of the same vendor, then at most once an hour; at
+         * most ten reports are logged in a minute. Default: {@code false}.
          *
-         * @throws IllegalStateException if no bind address was chosen, or a device has no vendor
+         * @param enabled {@code true} to log the reports
+         * @return this builder
+         */
+        public Builder anomalyReports(boolean enabled) {
+            this.anomalyReports = enabled;
+            return this;
+        }
+
+        /**
+         * Makes the node. It does not start it.
+         *
+         * @return the node
+         * @throws IllegalStateException if no link was chosen, if two links were chosen, if a device has no vendor, or
+         *                               if the settings do not agree: for example a BBMD that is also a foreign device
          */
         public BACnetNode build() {
+            if (virtualNetwork != null) {
+                return buildVirtual();
+            }
             if (dataLink != null) {
                 if (bindAddress != null || bindAll || secureConnect != null) {
                     throw new IllegalStateException(
@@ -370,6 +648,10 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
                 throw new IllegalStateException("a BBMD is not a foreign device");
             }
             boolean ipv6 = bindAddress != null && bindAddress.getAddress().length == 16;
+            if (routeTo != null && (networkNumber == 0 || ipv6)) {
+                throw new IllegalStateException("routeTo(..) needs networkNumber(..), and BACnet/IP, BACnet/SC or a "
+                        + "data link");
+            }
             if (ipv6 && (bindAddress.isAnyLocalAddress() || broadcastAddress != null || broadcastPort > 0)) {
                 throw new IllegalStateException(
                         "BACnet/IPv6 needs one bindAddress(..), and has a multicastGroup(..), not a broadcast one");
@@ -390,8 +672,30 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
                     NodeSettings.broadcastPort(broadcastPort, port), secureConnect, identity, apduTimeout, retries,
                     segmentTimeout != null ? segmentTimeout : apduTimeout, limits.toTsmLimits(),
                     limits.maxRepliesPerSecond(), limits.maxIAmPerSecond(), limits.maxDiagnosticEventsPerSecond(),
-                    callbackExecutor, scheduler, threadFactory, diagnosticListener, "bacnet-node-"), dataLink,
-                    foreignDevice, bbmd, networkNumber);
+                    callbackExecutor, scheduler, threadFactory, diagnosticListener, "bacnet-node-", anomalyReports),
+                    dataLink,
+                    foreignDevice, bbmd, networkNumber, routeTo, null, null);
+        }
+
+        private BACnetNode buildVirtual() {
+            if (bindAddress != null || bindAll || secureConnect != null || dataLink != null || foreignDevice != null
+                    || bbmd != null || routeTo != null || networkNumber != 0) {
+                throw new IllegalStateException("virtualNetwork(..) replaces the link options, foreignDevice(..), "
+                        + "bbmd(..), routeTo(..) and networkNumber(..)");
+            }
+            if (instance < 0 || vendorId < 0) {
+                throw new IllegalStateException("virtualNetwork(..) needs device(..) and vendor(..)");
+            }
+            DeviceIdentity identity = new DeviceIdentity(instance, name, vendorId, vendorName, modelName,
+                    firmwareRevision, applicationSoftwareVersion, description, location);
+            DefaultVirtualNetwork vn = (DefaultVirtualNetwork) virtualNetwork;
+            return new DefaultBACnetNode(new NodeSettings(null, port, null, NodeSettings.broadcastPort(broadcastPort,
+                    port), null, identity, apduTimeout, retries, segmentTimeout != null ? segmentTimeout : apduTimeout,
+                    limits.toTsmLimits(), limits.maxRepliesPerSecond(), limits.maxIAmPerSecond(),
+                    limits.maxDiagnosticEventsPerSecond(),
+                    callbackExecutor != null ? callbackExecutor : vn.sharedCallbackExecutor(),
+                    scheduler != null ? scheduler : vn.sharedScheduler(), threadFactory, diagnosticListener,
+                    "bacnet-vnode-", anomalyReports), null, null, null, 0, null, virtualNetwork, virtualMac);
         }
 
         private static InetAddress ipv4(InetAddress address) {

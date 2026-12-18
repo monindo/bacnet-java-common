@@ -5,69 +5,131 @@ package com.monindo.protocol.bacnet.type;
 import com.monindo.protocol.bacnet.BACnetValue;
 import com.monindo.protocol.bacnet.ObjectIdentifier;
 
-/** BACnetExtendedNotificationParameter, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetExtendedNotificationParameter}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface ExtendedNotificationParameter {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<ExtendedNotificationParameter> TYPE = Codecs.EXTENDED_NOTIFICATION_PARAMETER;
 
-    /** null. */
+    /**
+     * The alternative {@code null}, which has no value.
+     */
     record OfNull() implements ExtendedNotificationParameter {
     }
 
-    /** real. */
+    /**
+     * The alternative {@code real}.
+     *
+     * @param value the value
+     */
     record OfReal(float value) implements ExtendedNotificationParameter {
     }
 
-    /** unsigned. */
+    /**
+     * The alternative {@code unsigned}.
+     *
+     * @param value the value
+     */
     record OfUnsigned(long value) implements ExtendedNotificationParameter {
     }
 
-    /** boolean. */
+    /**
+     * The alternative {@code boolean}.
+     *
+     * @param value the value
+     */
     record OfBoolean(boolean value) implements ExtendedNotificationParameter {
     }
 
-    /** integer. */
+    /**
+     * The alternative {@code integer}.
+     *
+     * @param value the value
+     */
     record OfInteger(long value) implements ExtendedNotificationParameter {
     }
 
-    /** double. */
+    /**
+     * The alternative {@code double}.
+     *
+     * @param value the value
+     */
     record OfDouble(double value) implements ExtendedNotificationParameter {
     }
 
-    /** octet-string. */
+    /**
+     * The alternative {@code octet-string}.
+     *
+     * @param value the value
+     */
     record OfOctetString(BACnetValue.OctetString value) implements ExtendedNotificationParameter {
     }
 
-    /** character-string. */
+    /**
+     * The alternative {@code character-string}.
+     *
+     * @param value the value
+     */
     record OfCharacterString(BACnetValue.CharacterString value) implements ExtendedNotificationParameter {
     }
 
-    /** bit-string. */
+    /**
+     * The alternative {@code bit-string}.
+     *
+     * @param value the value
+     */
     record OfBitString(BACnetValue.BitString value) implements ExtendedNotificationParameter {
     }
 
-    /** enumerated. */
+    /**
+     * The alternative {@code enumerated}.
+     *
+     * @param value the value
+     */
     record OfEnumerated(long value) implements ExtendedNotificationParameter {
     }
 
-    /** date. */
+    /**
+     * The alternative {@code date}.
+     *
+     * @param value the value
+     */
     record OfDate(BACnetValue.Date value) implements ExtendedNotificationParameter {
     }
 
-    /** time. */
+    /**
+     * The alternative {@code time}.
+     *
+     * @param value the value
+     */
     record OfTime(BACnetValue.Time value) implements ExtendedNotificationParameter {
     }
 
-    /** object-identifier. */
+    /**
+     * The alternative {@code object-identifier}.
+     *
+     * @param value the value
+     */
     record OfObjectIdentifier(ObjectIdentifier value) implements ExtendedNotificationParameter {
     }
 
-    /** [0] property-value. */
+    /**
+     * The alternative {@code property-value}.
+     *
+     * @param value the value
+     */
     record OfPropertyValue(DeviceObjectPropertyValue value) implements ExtendedNotificationParameter {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements ExtendedNotificationParameter {
     }
 }

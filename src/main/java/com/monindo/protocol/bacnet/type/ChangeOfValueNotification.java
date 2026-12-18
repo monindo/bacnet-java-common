@@ -5,16 +5,21 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetChangeOfValueNotification.
+ * The BACnet datatype {@code BACnetChangeOfValueNotification}, a SEQUENCE: one component for each field.
  *
- * @param newValue new-value
- * @param statusFlags status-flags
+ * @param newValue the {@code new-value} field
+ * @param statusFlags the {@code status-flags} field
  */
 public record ChangeOfValueNotification(ChangeOfValueNewValue newValue, StatusFlags statusFlags) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfValueNotification> TYPE = Codecs.CHANGE_OF_VALUE_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ChangeOfValueNotification {
         Objects.requireNonNull(newValue, "newValue");
         Objects.requireNonNull(statusFlags, "statusFlags");

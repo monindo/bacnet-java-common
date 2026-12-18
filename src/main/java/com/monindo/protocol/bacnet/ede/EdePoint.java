@@ -6,25 +6,25 @@ import java.util.Optional;
 import java.util.OptionalInt;
 
 /**
- * One data point of an EDE file: one object of one device. An empty text in an optional member is the same as no
+ * One data point of an EDE file: one object of one device. An empty text in an optional component is the same as no
  * value.
  *
- * @param keyName             name of the point in the engineering data, may be empty
- * @param deviceInstance      instance of the Device object, 0..4194302
- * @param objectName          Object_Name, may be empty
- * @param object              object identifier, instance 0..4194302
- * @param description         description
- * @param presentValueDefault default of the present value, finite
- * @param minPresentValue     smallest present value, finite
- * @param maxPresentValue     largest present value, finite
- * @param commandable         whether the present value is commandable; empty when unknown
- * @param supportsCov         whether the object reports changes of value; empty when unknown
- * @param highLimit           high alarm limit, finite
- * @param lowLimit            low alarm limit, finite
- * @param stateTextReference  reference to a list of state texts, kept as written
- * @param unitCode            engineering units as their number, 0..65535
- * @param vendorAddress       address of the point in the vendor's system, kept as written
- * @param notificationClass   notification class, 0..4194303; only layout version 4 holds it
+ * @param keyName             the name of the point in the engineering data; can be empty
+ * @param deviceInstance      the instance of the Device object, 0 to 4194302
+ * @param objectName          the Object_Name; can be empty
+ * @param object              the object identifier, with an instance from 0 to 4194302
+ * @param description         the description, if any
+ * @param presentValueDefault the default of the present value, if any; a finite number
+ * @param minPresentValue     the smallest present value, if any; a finite number
+ * @param maxPresentValue     the largest present value, if any; a finite number
+ * @param commandable         whether the present value is commandable; empty if not known
+ * @param supportsCov         whether the object reports changes of value; empty if not known
+ * @param highLimit           the high limit of the alarm, if any; a finite number
+ * @param lowLimit            the low limit of the alarm, if any; a finite number
+ * @param stateTextReference  the reference to a list of state texts, as written
+ * @param unitCode            the engineering units as their number, 0 to 65535
+ * @param vendorAddress       the address of the point in the system of the vendor, as written
+ * @param notificationClass   the notification class, 0 to 4194303; only layout version 4 holds it
  */
 public record EdePoint(String keyName, int deviceInstance, String objectName, ObjectIdentifier object,
                        Optional<String> description, Optional<Double> presentValueDefault,
@@ -38,6 +38,12 @@ public record EdePoint(String keyName, int deviceInstance, String objectName, Ob
     static final int MAX_UNIT_CODE = 0xFFFF;
     static final int MAX_NOTIFICATION_CLASS = ObjectIdentifier.MAX_INSTANCE;
 
+    /**
+     * Checks the components. An empty text becomes no value.
+     *
+     * @throws NullPointerException     if a component is {@code null}
+     * @throws IllegalArgumentException if a number is out of range, or is not finite
+     */
     public EdePoint {
         Objects.requireNonNull(keyName, "keyName");
         Objects.requireNonNull(objectName, "objectName");

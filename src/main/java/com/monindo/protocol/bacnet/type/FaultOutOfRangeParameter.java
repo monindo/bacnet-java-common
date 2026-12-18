@@ -5,16 +5,21 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetFaultOutOfRangeParameter.
+ * The BACnet datatype {@code BACnetFaultOutOfRangeParameter}, a SEQUENCE: one component for each field.
  *
- * @param minNormalValue min-normal-value
- * @param maxNormalValue max-normal-value
+ * @param minNormalValue the {@code min-normal-value} field
+ * @param maxNormalValue the {@code max-normal-value} field
  */
 public record FaultOutOfRangeParameter(FaultNormalValue minNormalValue, FaultNormalValue maxNormalValue) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<FaultOutOfRangeParameter> TYPE = Codecs.FAULT_OUT_OF_RANGE_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public FaultOutOfRangeParameter {
         Objects.requireNonNull(minNormalValue, "minNormalValue");
         Objects.requireNonNull(maxNormalValue, "maxNormalValue");

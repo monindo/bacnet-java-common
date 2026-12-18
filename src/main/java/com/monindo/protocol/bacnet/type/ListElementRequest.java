@@ -9,18 +9,23 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetListElementRequest.
+ * The BACnet datatype {@code BACnetListElementRequest}, a SEQUENCE: one component for each field.
  *
- * @param objectIdentifier object-identifier
- * @param propertyIdentifier property-identifier
- * @param propertyArrayIndex property-array-index
- * @param listOfElements list-of-elements
+ * @param objectIdentifier the {@code object-identifier} field
+ * @param propertyIdentifier the {@code property-identifier} field
+ * @param propertyArrayIndex the {@code property-array-index} field; empty if absent
+ * @param listOfElements the {@code list-of-elements} field: a value of any datatype
  */
 public record ListElementRequest(ObjectIdentifier objectIdentifier, PropertyIdentifier propertyIdentifier, Optional<Long> propertyArrayIndex, BACnetValue listOfElements) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ListElementRequest> TYPE = Codecs.LIST_ELEMENT_REQUEST;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ListElementRequest {
         Objects.requireNonNull(objectIdentifier, "objectIdentifier");
         Objects.requireNonNull(propertyIdentifier, "propertyIdentifier");

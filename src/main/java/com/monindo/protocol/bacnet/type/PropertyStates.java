@@ -7,253 +7,501 @@ import com.monindo.protocol.bacnet.EventState;
 import com.monindo.protocol.bacnet.EventType;
 import com.monindo.protocol.bacnet.NotifyType;
 
-/** BACnetPropertyStates, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetPropertyStates}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface PropertyStates {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<PropertyStates> TYPE = Codecs.PROPERTY_STATES;
 
-    /** [0] boolean-value. */
+    /**
+     * The alternative {@code boolean-value}.
+     *
+     * @param value the value
+     */
     record OfBooleanValue(boolean value) implements PropertyStates {
     }
 
-    /** [1] binary-value. */
+    /**
+     * The alternative {@code binary-value}.
+     *
+     * @param value the value: a {@code BACnetBinaryPV} number
+     */
     record OfBinaryValue(long value) implements PropertyStates {
     }
 
-    /** [2] event-type. */
+    /**
+     * The alternative {@code event-type}.
+     *
+     * @param value the value
+     */
     record OfEventType(EventType value) implements PropertyStates {
     }
 
-    /** [3] polarity. */
+    /**
+     * The alternative {@code polarity}.
+     *
+     * @param value the value: a {@code BACnetPolarity} number
+     */
     record OfPolarity(long value) implements PropertyStates {
     }
 
-    /** [4] program-change. */
+    /**
+     * The alternative {@code program-change}.
+     *
+     * @param value the value: a {@code BACnetProgramRequest} number
+     */
     record OfProgramChange(long value) implements PropertyStates {
     }
 
-    /** [5] program-state. */
+    /**
+     * The alternative {@code program-state}.
+     *
+     * @param value the value: a {@code BACnetProgramState} number
+     */
     record OfProgramState(long value) implements PropertyStates {
     }
 
-    /** [6] reason-for-halt. */
+    /**
+     * The alternative {@code reason-for-halt}.
+     *
+     * @param value the value: a {@code BACnetProgramError} number
+     */
     record OfReasonForHalt(long value) implements PropertyStates {
     }
 
-    /** [7] reliability. */
+    /**
+     * The alternative {@code reliability}.
+     *
+     * @param value the value: a {@code BACnetReliability} number
+     */
     record OfReliability(long value) implements PropertyStates {
     }
 
-    /** [8] state. */
+    /**
+     * The alternative {@code state}.
+     *
+     * @param value the value
+     */
     record OfState(EventState value) implements PropertyStates {
     }
 
-    /** [9] system-status. */
+    /**
+     * The alternative {@code system-status}.
+     *
+     * @param value the value: a {@code BACnetDeviceStatus} number
+     */
     record OfSystemStatus(long value) implements PropertyStates {
     }
 
-    /** [10] units. */
+    /**
+     * The alternative {@code units}.
+     *
+     * @param value the value: a {@code BACnetEngineeringUnits} number
+     */
     record OfUnits(long value) implements PropertyStates {
     }
 
-    /** [11] unsigned-value. */
+    /**
+     * The alternative {@code unsigned-value}.
+     *
+     * @param value the value
+     */
     record OfUnsignedValue(long value) implements PropertyStates {
     }
 
-    /** [12] life-safety-mode. */
+    /**
+     * The alternative {@code life-safety-mode}.
+     *
+     * @param value the value: a {@code BACnetLifeSafetyMode} number
+     */
     record OfLifeSafetyMode(long value) implements PropertyStates {
     }
 
-    /** [13] life-safety-state. */
+    /**
+     * The alternative {@code life-safety-state}.
+     *
+     * @param value the value: a {@code BACnetLifeSafetyState} number
+     */
     record OfLifeSafetyState(long value) implements PropertyStates {
     }
 
-    /** [14] restart-reason. */
+    /**
+     * The alternative {@code restart-reason}.
+     *
+     * @param value the value: a {@code BACnetRestartReason} number
+     */
     record OfRestartReason(long value) implements PropertyStates {
     }
 
-    /** [15] door-alarm-state. */
+    /**
+     * The alternative {@code door-alarm-state}.
+     *
+     * @param value the value: a {@code BACnetDoorAlarmState} number
+     */
     record OfDoorAlarmState(long value) implements PropertyStates {
     }
 
-    /** [16] action. */
+    /**
+     * The alternative {@code action}.
+     *
+     * @param value the value: a {@code BACnetAction} number
+     */
     record OfAction(long value) implements PropertyStates {
     }
 
-    /** [17] door-secured-status. */
+    /**
+     * The alternative {@code door-secured-status}.
+     *
+     * @param value the value: a {@code BACnetDoorSecuredStatus} number
+     */
     record OfDoorSecuredStatus(long value) implements PropertyStates {
     }
 
-    /** [18] door-status. */
+    /**
+     * The alternative {@code door-status}.
+     *
+     * @param value the value: a {@code BACnetDoorStatus} number
+     */
     record OfDoorStatus(long value) implements PropertyStates {
     }
 
-    /** [19] door-value. */
+    /**
+     * The alternative {@code door-value}.
+     *
+     * @param value the value: a {@code BACnetDoorValue} number
+     */
     record OfDoorValue(long value) implements PropertyStates {
     }
 
-    /** [20] file-access-method. */
+    /**
+     * The alternative {@code file-access-method}.
+     *
+     * @param value the value: a {@code BACnetFileAccessMethod} number
+     */
     record OfFileAccessMethod(long value) implements PropertyStates {
     }
 
-    /** [21] lock-status. */
+    /**
+     * The alternative {@code lock-status}.
+     *
+     * @param value the value: a {@code BACnetLockStatus} number
+     */
     record OfLockStatus(long value) implements PropertyStates {
     }
 
-    /** [22] life-safety-operation. */
+    /**
+     * The alternative {@code life-safety-operation}.
+     *
+     * @param value the value: a {@code BACnetLifeSafetyOperation} number
+     */
     record OfLifeSafetyOperation(long value) implements PropertyStates {
     }
 
-    /** [23] maintenance. */
+    /**
+     * The alternative {@code maintenance}.
+     *
+     * @param value the value: a {@code BACnetMaintenance} number
+     */
     record OfMaintenance(long value) implements PropertyStates {
     }
 
-    /** [24] node-type. */
+    /**
+     * The alternative {@code node-type}.
+     *
+     * @param value the value: a {@code BACnetNodeType} number
+     */
     record OfNodeType(long value) implements PropertyStates {
     }
 
-    /** [25] notify-type. */
+    /**
+     * The alternative {@code notify-type}.
+     *
+     * @param value the value
+     */
     record OfNotifyType(NotifyType value) implements PropertyStates {
     }
 
-    /** [26] security-level. */
+    /**
+     * The alternative {@code security-level}.
+     *
+     * @param value the value: a {@code BACnetSecurityLevel} number
+     */
     record OfSecurityLevel(long value) implements PropertyStates {
     }
 
-    /** [27] shed-state. */
+    /**
+     * The alternative {@code shed-state}.
+     *
+     * @param value the value: a {@code BACnetShedState} number
+     */
     record OfShedState(long value) implements PropertyStates {
     }
 
-    /** [28] silenced-state. */
+    /**
+     * The alternative {@code silenced-state}.
+     *
+     * @param value the value: a {@code BACnetSilencedState} number
+     */
     record OfSilencedState(long value) implements PropertyStates {
     }
 
-    /** [30] access-event. */
+    /**
+     * The alternative {@code access-event}.
+     *
+     * @param value the value: a {@code BACnetAccessEvent} number
+     */
     record OfAccessEvent(long value) implements PropertyStates {
     }
 
-    /** [31] zone-occupancy-state. */
+    /**
+     * The alternative {@code zone-occupancy-state}.
+     *
+     * @param value the value: a {@code BACnetAccessZoneOccupancyState} number
+     */
     record OfZoneOccupancyState(long value) implements PropertyStates {
     }
 
-    /** [32] access-credential-disable-reason. */
+    /**
+     * The alternative {@code access-credential-disable-reason}.
+     *
+     * @param value the value: a {@code BACnetAccessCredentialDisableReason} number
+     */
     record OfAccessCredentialDisableReason(long value) implements PropertyStates {
     }
 
-    /** [33] access-credential-disable. */
+    /**
+     * The alternative {@code access-credential-disable}.
+     *
+     * @param value the value: a {@code BACnetAccessCredentialDisable} number
+     */
     record OfAccessCredentialDisable(long value) implements PropertyStates {
     }
 
-    /** [34] authentication-status. */
+    /**
+     * The alternative {@code authentication-status}.
+     *
+     * @param value the value: a {@code BACnetAuthenticationStatus} number
+     */
     record OfAuthenticationStatus(long value) implements PropertyStates {
     }
 
-    /** [36] backup-state. */
+    /**
+     * The alternative {@code backup-state}.
+     *
+     * @param value the value: a {@code BACnetBackupState} number
+     */
     record OfBackupState(long value) implements PropertyStates {
     }
 
-    /** [37] write-status. */
+    /**
+     * The alternative {@code write-status}.
+     *
+     * @param value the value: a {@code BACnetWriteStatus} number
+     */
     record OfWriteStatus(long value) implements PropertyStates {
     }
 
-    /** [38] lighting-in-progress. */
+    /**
+     * The alternative {@code lighting-in-progress}.
+     *
+     * @param value the value: a {@code BACnetLightingInProgress} number
+     */
     record OfLightingInProgress(long value) implements PropertyStates {
     }
 
-    /** [39] lighting-operation. */
+    /**
+     * The alternative {@code lighting-operation}.
+     *
+     * @param value the value: a {@code BACnetLightingOperation} number
+     */
     record OfLightingOperation(long value) implements PropertyStates {
     }
 
-    /** [40] lighting-transition. */
+    /**
+     * The alternative {@code lighting-transition}.
+     *
+     * @param value the value: a {@code BACnetLightingTransition} number
+     */
     record OfLightingTransition(long value) implements PropertyStates {
     }
 
-    /** [41] integer-value. */
+    /**
+     * The alternative {@code integer-value}.
+     *
+     * @param value the value
+     */
     record OfIntegerValue(long value) implements PropertyStates {
     }
 
-    /** [42] binary-lighting-value. */
+    /**
+     * The alternative {@code binary-lighting-value}.
+     *
+     * @param value the value: a {@code BACnetBinaryLightingPV} number
+     */
     record OfBinaryLightingValue(long value) implements PropertyStates {
     }
 
-    /** [43] timer-state. */
+    /**
+     * The alternative {@code timer-state}.
+     *
+     * @param value the value: a {@code BACnetTimerState} number
+     */
     record OfTimerState(long value) implements PropertyStates {
     }
 
-    /** [44] timer-transition. */
+    /**
+     * The alternative {@code timer-transition}.
+     *
+     * @param value the value: a {@code BACnetTimerTransition} number
+     */
     record OfTimerTransition(long value) implements PropertyStates {
     }
 
-    /** [45] bacnet-ip-mode. */
+    /**
+     * The alternative {@code bacnet-ip-mode}.
+     *
+     * @param value the value: a {@code BACnetIPMode} number
+     */
     record OfBacnetIpMode(long value) implements PropertyStates {
     }
 
-    /** [46] network-port-command. */
+    /**
+     * The alternative {@code network-port-command}.
+     *
+     * @param value the value: a {@code BACnetNetworkPortCommand} number
+     */
     record OfNetworkPortCommand(long value) implements PropertyStates {
     }
 
-    /** [47] network-type. */
+    /**
+     * The alternative {@code network-type}.
+     *
+     * @param value the value: a {@code BACnetNetworkType} number
+     */
     record OfNetworkType(long value) implements PropertyStates {
     }
 
-    /** [48] network-number-quality. */
+    /**
+     * The alternative {@code network-number-quality}.
+     *
+     * @param value the value: a {@code BACnetNetworkNumberQuality} number
+     */
     record OfNetworkNumberQuality(long value) implements PropertyStates {
     }
 
-    /** [49] escalator-operation-direction. */
+    /**
+     * The alternative {@code escalator-operation-direction}.
+     *
+     * @param value the value: a {@code BACnetEscalatorOperationDirection} number
+     */
     record OfEscalatorOperationDirection(long value) implements PropertyStates {
     }
 
-    /** [50] escalator-fault. */
+    /**
+     * The alternative {@code escalator-fault}.
+     *
+     * @param value the value: a {@code BACnetEscalatorFault} number
+     */
     record OfEscalatorFault(long value) implements PropertyStates {
     }
 
-    /** [51] escalator-mode. */
+    /**
+     * The alternative {@code escalator-mode}.
+     *
+     * @param value the value: a {@code BACnetEscalatorMode} number
+     */
     record OfEscalatorMode(long value) implements PropertyStates {
     }
 
-    /** [52] lift-car-direction. */
+    /**
+     * The alternative {@code lift-car-direction}.
+     *
+     * @param value the value: a {@code BACnetLiftCarDirection} number
+     */
     record OfLiftCarDirection(long value) implements PropertyStates {
     }
 
-    /** [53] lift-car-door-command. */
+    /**
+     * The alternative {@code lift-car-door-command}.
+     *
+     * @param value the value: a {@code BACnetLiftCarDoorCommand} number
+     */
     record OfLiftCarDoorCommand(long value) implements PropertyStates {
     }
 
-    /** [54] lift-car-drive-status. */
+    /**
+     * The alternative {@code lift-car-drive-status}.
+     *
+     * @param value the value: a {@code BACnetLiftCarDriveStatus} number
+     */
     record OfLiftCarDriveStatus(long value) implements PropertyStates {
     }
 
-    /** [55] lift-car-mode. */
+    /**
+     * The alternative {@code lift-car-mode}.
+     *
+     * @param value the value: a {@code BACnetLiftCarMode} number
+     */
     record OfLiftCarMode(long value) implements PropertyStates {
     }
 
-    /** [56] lift-group-mode. */
+    /**
+     * The alternative {@code lift-group-mode}.
+     *
+     * @param value the value: a {@code BACnetLiftGroupMode} number
+     */
     record OfLiftGroupMode(long value) implements PropertyStates {
     }
 
-    /** [57] lift-fault. */
+    /**
+     * The alternative {@code lift-fault}.
+     *
+     * @param value the value: a {@code BACnetLiftFault} number
+     */
     record OfLiftFault(long value) implements PropertyStates {
     }
 
-    /** [58] protocol-level. */
+    /**
+     * The alternative {@code protocol-level}.
+     *
+     * @param value the value: a {@code BACnetProtocolLevel} number
+     */
     record OfProtocolLevel(long value) implements PropertyStates {
     }
 
-    /** [59] audit-level. */
+    /**
+     * The alternative {@code audit-level}.
+     *
+     * @param value the value: a {@code BACnetAuditLevel} number
+     */
     record OfAuditLevel(long value) implements PropertyStates {
     }
 
-    /** [60] audit-operation. */
+    /**
+     * The alternative {@code audit-operation}.
+     *
+     * @param value the value: a {@code BACnetAuditOperation} number
+     */
     record OfAuditOperation(long value) implements PropertyStates {
     }
 
-    /** [63] extended-value. */
+    /**
+     * The alternative {@code extended-value}.
+     *
+     * @param value the value
+     */
     record OfExtendedValue(long value) implements PropertyStates {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements PropertyStates {
     }
 }

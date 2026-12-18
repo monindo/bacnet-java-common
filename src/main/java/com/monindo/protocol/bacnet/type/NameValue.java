@@ -7,16 +7,21 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetNameValue.
+ * The BACnet datatype {@code BACnetNameValue}, a SEQUENCE: one component for each field.
  *
- * @param name name
- * @param value value
+ * @param name the {@code name} field
+ * @param value the {@code value} field: a value of any datatype; empty if absent
  */
 public record NameValue(BACnetValue.CharacterString name, Optional<BACnetValue> value) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<NameValue> TYPE = Codecs.NAME_VALUE;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public NameValue {
         Objects.requireNonNull(name, "name");
         Objects.requireNonNull(value, "value");

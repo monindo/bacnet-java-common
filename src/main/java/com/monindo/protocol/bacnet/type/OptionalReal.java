@@ -4,21 +4,35 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetOptionalReal, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetOptionalReal}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface OptionalReal {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<OptionalReal> TYPE = Codecs.OPTIONAL_REAL;
 
-    /** null. */
+    /**
+     * The alternative {@code null}, which has no value.
+     */
     record OfNull() implements OptionalReal {
     }
 
-    /** real. */
+    /**
+     * The alternative {@code real}.
+     *
+     * @param value the value
+     */
     record OfReal(float value) implements OptionalReal {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements OptionalReal {
     }
 }

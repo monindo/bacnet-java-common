@@ -6,18 +6,23 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * BACnetSecurityKeySet.
+ * The BACnet datatype {@code BACnetSecurityKeySet}, a SEQUENCE: one component for each field.
  *
- * @param keyRevision key-revision
- * @param activationTime activation-time
- * @param expirationTime expiration-time
- * @param keyIds key-ids
+ * @param keyRevision the {@code key-revision} field
+ * @param activationTime the {@code activation-time} field
+ * @param expirationTime the {@code expiration-time} field
+ * @param keyIds the {@code key-ids} field: a list
  */
 public record SecurityKeySet(long keyRevision, DateTime activationTime, DateTime expirationTime, List<KeyIdentifier> keyIds) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<SecurityKeySet> TYPE = Codecs.SECURITY_KEY_SET;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public SecurityKeySet {
         Objects.requireNonNull(activationTime, "activationTime");
         Objects.requireNonNull(expirationTime, "expirationTime");

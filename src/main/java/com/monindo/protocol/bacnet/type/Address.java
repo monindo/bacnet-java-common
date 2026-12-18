@@ -6,16 +6,21 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.Objects;
 
 /**
- * BACnetAddress.
+ * The BACnet datatype {@code BACnetAddress}, a SEQUENCE: one component for each field.
  *
- * @param networkNumber network-number
- * @param macAddress mac-address
+ * @param networkNumber the {@code network-number} field
+ * @param macAddress the {@code mac-address} field
  */
 public record Address(long networkNumber, BACnetValue.OctetString macAddress) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<Address> TYPE = Codecs.ADDRESS;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public Address {
         Objects.requireNonNull(macAddress, "macAddress");
     }

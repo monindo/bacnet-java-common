@@ -3,13 +3,18 @@ package com.monindo.protocol.bacnet;
 import java.util.List;
 
 /**
- * An AtomicReadFile-ACK for record access.
+ * The answer to an AtomicReadFile request with record access: records from a position in the file.
  *
- * @param endOfFile   the records reach the end of the file
- * @param startRecord number of the first record returned
- * @param records     the records read, one octet string each
+ * @param endOfFile   {@code true} if the records reach the end of the file
+ * @param startRecord the number of the first record, from 0
+ * @param records     the records that were read, one octet string each; the record keeps an unmodifiable copy
  */
 public record FileRecordResult(boolean endOfFile, long startRecord, List<BACnetValue.OctetString> records) {
+    /**
+     * Copies the list.
+     *
+     * @throws NullPointerException if {@code records} or one of its elements is {@code null}
+     */
     public FileRecordResult {
         records = List.copyOf(records);
     }

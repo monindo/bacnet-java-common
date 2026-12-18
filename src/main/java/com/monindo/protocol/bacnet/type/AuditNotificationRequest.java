@@ -5,15 +5,20 @@ package com.monindo.protocol.bacnet.type;
 import java.util.List;
 
 /**
- * BACnetAuditNotificationRequest.
+ * The BACnet datatype {@code BACnetAuditNotificationRequest}, a SEQUENCE: one component for each field.
  *
- * @param notifications notifications
+ * @param notifications the {@code notifications} field: a list
  */
 public record AuditNotificationRequest(List<AuditNotification> notifications) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuditNotificationRequest> TYPE = Codecs.AUDIT_NOTIFICATION_REQUEST;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public AuditNotificationRequest {
         notifications = List.copyOf(notifications);
     }

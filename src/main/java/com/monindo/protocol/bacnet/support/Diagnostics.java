@@ -24,6 +24,14 @@ public final class Diagnostics {
     private final Runnable suppressed;
     private final Runnable listenerFailures;
     private final Map<DiagnosticEvent.Kind, RateLimiter> limiters = new EnumMap<>(DiagnosticEvent.Kind.class);
+    private volatile Reporter reporter;
+
+    /** Gives the detail of an event about a received frame, with the anomaly report that it may make. */
+    @FunctionalInterface
+    public interface Reporter {
+        /** Called on the thread that emits, once the event passed the rate limit. Returns the detail to deliver. */
+        String reported(DiagnosticEvent.Kind kind, BACnetAddress peer, String detail);
+    }
 
     /**
      * @param suppressed       run for each event dropped by the rate limit or a full executor
@@ -41,10 +49,19 @@ public final class Diagnostics {
         }
     }
 
+    /** Sets where events about a received frame may become anomaly reports. After the rate limit: a flood is cheap. */
+    public void reporter(Reporter reporter) {
+        this.reporter = reporter;
+    }
+
     public void emit(DiagnosticEvent.Kind kind, BACnetAddress peer, String detail) {
         if (!limiters.get(kind).tryAcquire()) {
             suppressed.run();
             return;
+        }
+        Reporter r = reporter;
+        if (r != null) {
+            detail = r.reported(kind, peer, detail);
         }
         DiagnosticEvent event = new DiagnosticEvent(Instant.now(), kind, peer, sanitize(detail));
         Runnable delivery = () -> deliver(event);

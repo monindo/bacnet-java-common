@@ -3,14 +3,14 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetLogStatus, a BIT STRING with named bits.
+ * The BACnet datatype {@code BACnetLogStatus}, a BIT STRING with named bits: one component for each bit.
  *
- * @param logDisabled the bit of that name
- * @param bufferPurged the bit of that name
- * @param logInterrupted the bit of that name
+ * @param logDisabled bit 0, {@code log-disabled}
+ * @param bufferPurged bit 1, {@code buffer-purged}
+ * @param logInterrupted bit 2, {@code log-interrupted}
  */
 public record LogStatus(boolean logDisabled, boolean bufferPurged, boolean logInterrupted) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<LogStatus> TYPE = Codecs.LOG_STATUS;
 }

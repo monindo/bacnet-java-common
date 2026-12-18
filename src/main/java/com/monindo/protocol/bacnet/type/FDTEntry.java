@@ -6,17 +6,22 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.Objects;
 
 /**
- * BACnetFDTEntry.
+ * The BACnet datatype {@code BACnetFDTEntry}, a SEQUENCE: one component for each field.
  *
- * @param bacnetipAddress bacnetip-address
- * @param timeToLive time-to-live
- * @param remainingTimeToLive remaining-time-to-live
+ * @param bacnetipAddress the {@code bacnetip-address} field
+ * @param timeToLive the {@code time-to-live} field
+ * @param remainingTimeToLive the {@code remaining-time-to-live} field
  */
 public record FDTEntry(BACnetValue.OctetString bacnetipAddress, long timeToLive, long remainingTimeToLive) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<FDTEntry> TYPE = Codecs.FDT_ENTRY;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public FDTEntry {
         Objects.requireNonNull(bacnetipAddress, "bacnetipAddress");
     }

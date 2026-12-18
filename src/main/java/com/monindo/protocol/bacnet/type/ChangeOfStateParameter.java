@@ -5,16 +5,21 @@ package com.monindo.protocol.bacnet.type;
 import java.util.List;
 
 /**
- * BACnetChangeOfStateParameter.
+ * The BACnet datatype {@code BACnetChangeOfStateParameter}, a SEQUENCE: one component for each field.
  *
- * @param timeDelay time-delay
- * @param listOfValues list-of-values
+ * @param timeDelay the {@code time-delay} field
+ * @param listOfValues the {@code list-of-values} field: a list
  */
 public record ChangeOfStateParameter(long timeDelay, List<PropertyStates> listOfValues) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfStateParameter> TYPE = Codecs.CHANGE_OF_STATE_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public ChangeOfStateParameter {
         listOfValues = List.copyOf(listOfValues);
     }

@@ -6,16 +6,21 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.Objects;
 
 /**
- * BACnetDateRange.
+ * The BACnet datatype {@code BACnetDateRange}, a SEQUENCE: one component for each field.
  *
- * @param startDate start-date
- * @param endDate end-date
+ * @param startDate the {@code start-date} field
+ * @param endDate the {@code end-date} field
  */
 public record DateRange(BACnetValue.Date startDate, BACnetValue.Date endDate) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<DateRange> TYPE = Codecs.DATE_RANGE;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public DateRange {
         Objects.requireNonNull(startDate, "startDate");
         Objects.requireNonNull(endDate, "endDate");

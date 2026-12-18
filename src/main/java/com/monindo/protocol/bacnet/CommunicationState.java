@@ -1,31 +1,39 @@
 package com.monindo.protocol.bacnet;
 
 /**
- * The enable-disable values of DeviceCommunicationControl, in protocol order.
- * The client sends them; the server reports the state they set.
+ * The communication state that a DeviceCommunicationControl request sets: the parameter {@code enable-disable}. A
+ * device that is not enabled still answers DeviceCommunicationControl and ReinitializeDevice.
  */
 public enum CommunicationState {
-    /** Normal operation (enable, 0). */
+    /** Normal communication: {@code enable} (0). */
     ENABLED,
     /**
-     * The device drops every request except DeviceCommunicationControl and ReinitializeDevice and initiates nothing
-     * (disable, 1). Deprecated from protocol revision 20: a newer device refuses it with services/service-request-denied.
+     * The device ignores each request except DeviceCommunicationControl and ReinitializeDevice, and sends nothing on
+     * its own: {@code disable} (1). The standard deprecates this state from protocol revision 20: a newer device
+     * refuses it with the error {@code services}, {@code service-request-denied}.
      */
     DISABLED,
     /**
-     * The device answers requests, Who-Is with I-Am included, but initiates nothing else (disable-initiation, 2).
+     * The device answers requests, also Who-Is with I-Am, but sends nothing else on its own:
+     * {@code disable-initiation} (2).
      */
     INITIATION_DISABLED;
 
-    /** The protocol value of enable-disable (0..2). */
+    /**
+     * The number of this state on the wire.
+     *
+     * @return 0 to 2
+     */
     public int value() {
         return ordinal();
     }
 
     /**
-     * The state of a protocol value.
+     * The state of a number.
      *
-     * @throws IllegalArgumentException outside 0..2
+     * @param value the number, 0 to 2
+     * @return the state
+     * @throws IllegalArgumentException if {@code value} is outside 0 to 2
      */
     public static CommunicationState of(int value) {
         CommunicationState[] all = values();

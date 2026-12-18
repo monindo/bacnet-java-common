@@ -5,18 +5,23 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetAccumulatorRecord.
+ * The BACnet datatype {@code BACnetAccumulatorRecord}, a SEQUENCE: one component for each field.
  *
- * @param timestamp timestamp
- * @param presentValue present-value
- * @param accumulatedValue accumulated-value
- * @param accumulatorStatus accumulator-status, a BACnetAccumulatorStatus number
+ * @param timestamp the {@code timestamp} field
+ * @param presentValue the {@code present-value} field
+ * @param accumulatedValue the {@code accumulated-value} field
+ * @param accumulatorStatus the {@code accumulator-status} field: a {@code BACnetAccumulatorStatus} number
  */
 public record AccumulatorRecord(DateTime timestamp, long presentValue, long accumulatedValue, long accumulatorStatus) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AccumulatorRecord> TYPE = Codecs.ACCUMULATOR_RECORD;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AccumulatorRecord {
         Objects.requireNonNull(timestamp, "timestamp");
     }

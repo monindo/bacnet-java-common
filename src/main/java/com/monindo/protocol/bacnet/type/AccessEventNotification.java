@@ -7,20 +7,25 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAccessEventNotification.
+ * The BACnet datatype {@code BACnetAccessEventNotification}, a SEQUENCE: one component for each field.
  *
- * @param accessEvent access-event, a BACnetAccessEvent number
- * @param statusFlags status-flags
- * @param accessEventTag access-event-tag
- * @param accessEventTime access-event-time
- * @param accessCredential access-credential
- * @param authenticationFactor authentication-factor
+ * @param accessEvent the {@code access-event} field: a {@code BACnetAccessEvent} number
+ * @param statusFlags the {@code status-flags} field
+ * @param accessEventTag the {@code access-event-tag} field
+ * @param accessEventTime the {@code access-event-time} field
+ * @param accessCredential the {@code access-credential} field
+ * @param authenticationFactor the {@code authentication-factor} field; empty if absent
  */
 public record AccessEventNotification(long accessEvent, StatusFlags statusFlags, long accessEventTag, TimeStamp accessEventTime, DeviceObjectReference accessCredential, Optional<AuthenticationFactor> authenticationFactor) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AccessEventNotification> TYPE = Codecs.ACCESS_EVENT_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AccessEventNotification {
         Objects.requireNonNull(statusFlags, "statusFlags");
         Objects.requireNonNull(accessEventTime, "accessEventTime");

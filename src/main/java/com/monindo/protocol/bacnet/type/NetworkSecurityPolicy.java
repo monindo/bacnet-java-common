@@ -3,13 +3,13 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetNetworkSecurityPolicy.
+ * The BACnet datatype {@code BACnetNetworkSecurityPolicy}, a SEQUENCE: one component for each field.
  *
- * @param portId port-id
- * @param securityLevel security-level, a BACnetSecurityPolicy number
+ * @param portId the {@code port-id} field
+ * @param securityLevel the {@code security-level} field: a {@code BACnetSecurityPolicy} number
  */
 public record NetworkSecurityPolicy(long portId, long securityLevel) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<NetworkSecurityPolicy> TYPE = Codecs.NETWORK_SECURITY_POLICY;
 }

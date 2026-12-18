@@ -7,19 +7,24 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetAuditQueryBySource.
+ * The BACnet datatype {@code BACnetAuditQueryBySource}, a SEQUENCE: one component for each field.
  *
- * @param sourceDeviceIdentifier source-device-identifier
- * @param sourceDeviceAddress source-device-address
- * @param sourceObjectIdentifier source-object-identifier
- * @param operations operations
- * @param successfulActionsOnly successful-actions-only, a BACnetSuccessFilter number
+ * @param sourceDeviceIdentifier the {@code source-device-identifier} field
+ * @param sourceDeviceAddress the {@code source-device-address} field; empty if absent
+ * @param sourceObjectIdentifier the {@code source-object-identifier} field; empty if absent
+ * @param operations the {@code operations} field; empty if absent
+ * @param successfulActionsOnly the {@code successful-actions-only} field: a {@code BACnetSuccessFilter} number
  */
 public record AuditQueryBySource(ObjectIdentifier sourceDeviceIdentifier, Optional<Address> sourceDeviceAddress, Optional<ObjectIdentifier> sourceObjectIdentifier, Optional<AuditOperationFlags> operations, long successfulActionsOnly) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AuditQueryBySource> TYPE = Codecs.AUDIT_QUERY_BY_SOURCE;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public AuditQueryBySource {
         Objects.requireNonNull(sourceDeviceIdentifier, "sourceDeviceIdentifier");
         Objects.requireNonNull(sourceDeviceAddress, "sourceDeviceAddress");

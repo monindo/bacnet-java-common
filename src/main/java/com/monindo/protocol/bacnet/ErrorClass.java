@@ -9,13 +9,16 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * Error class of an Error PDU or of an inline property-access error.
+ * The error class of an Error PDU, or of the error of one property in a multiple read or write.
+ * See {@link BACnetError}.
  *
- * <p>Open enumeration: {@link #of(long)} accepts every value in 0..65535;
- * values not listed below are kept as they are. Proprietary range: 64..65535.
+ * <p>The enumeration is open. {@link #of(long)} accepts each value from 0 to 65535,
+ * also a value without a constant here: a proprietary value, or a value of a later revision of
+ * the standard. The library keeps such a value as it is and never changes it to a known value.
+ * The proprietary range is 64 to 65535.
  *
- * <p>Each constant names its registry provenance and confidence. Values marked
- * {@code needs verification} come from a single source and were not confirmed by a second one.
+ * <p>Two instances are equal when their numbers are equal: compare them with {@code equals}, not
+ * with {@code ==}. {@link #name()} gives the name that the standard uses, such as {@code device}.
  */
 public final class ErrorClass extends OpenEnumeration {
 
@@ -26,21 +29,21 @@ public final class ErrorClass extends OpenEnumeration {
     /** Last value of the proprietary range. */
     public static final long PROPRIETARY_MAX = 65535L;
 
-    /** {@code device} (0). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error class {@code device} (0). */
     public static final ErrorClass DEVICE = new ErrorClass(0L, "device");
-    /** {@code object} (1). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error class {@code object} (1). */
     public static final ErrorClass OBJECT = new ErrorClass(1L, "object");
-    /** {@code property} (2). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error class {@code property} (2). */
     public static final ErrorClass PROPERTY = new ErrorClass(2L, "property");
-    /** {@code resources} (3). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error class {@code resources} (3). */
     public static final ErrorClass RESOURCES = new ErrorClass(3L, "resources");
-    /** {@code security} (4). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error class {@code security} (4). */
     public static final ErrorClass SECURITY = new ErrorClass(4L, "security");
-    /** {@code services} (5). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error class {@code services} (5). */
     public static final ErrorClass SERVICES = new ErrorClass(5L, "services");
-    /** {@code vt} (6). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error class {@code vt} (6). */
     public static final ErrorClass VT = new ErrorClass(6L, "vt");
-    /** {@code communication} (7). Source ref.plc4x, confidence high, cross-check agree. */
+    /** The error class {@code communication} (7). */
     public static final ErrorClass COMMUNICATION = new ErrorClass(7L, "communication");
 
     private static final List<ErrorClass> KNOWN = List.of(
@@ -68,9 +71,12 @@ public final class ErrorClass extends OpenEnumeration {
     }
 
     /**
-     * The constant for {@code value}, or a new instance for a value the registry does not list.
+     * The error class of this number: its constant, or a new instance for a number
+     * without a constant.
      *
-     * @throws IllegalArgumentException if {@code value} is outside 0..{@link #MAX_VALUE}
+     * @param value the number, 0 to {@value #MAX_VALUE}
+     * @return the error class
+     * @throws IllegalArgumentException if {@code value} is outside 0 to {@value #MAX_VALUE}
      */
     public static ErrorClass of(long value) {
         checkRange(value, MAX_VALUE, "ErrorClass");
@@ -78,12 +84,21 @@ public final class ErrorClass extends OpenEnumeration {
         return known != null ? known : new ErrorClass(value, null);
     }
 
-    /** The constant registered under {@code name} (for example {@code device}). */
+    /**
+     * The constant of this name, as the standard writes it: for example {@code device}.
+     *
+     * @param name the name, in lower case with hyphens
+     * @return the constant, or empty if no constant has this name
+     */
     public static Optional<ErrorClass> byName(String name) {
         return Optional.ofNullable(BY_NAME.get(name));
     }
 
-    /** Every value listed in the registry, in ascending order. */
+    /**
+     * Every error class that has a constant, in ascending order of number.
+     *
+     * @return an unmodifiable list
+     */
     public static List<ErrorClass> known() {
         return KNOWN;
     }

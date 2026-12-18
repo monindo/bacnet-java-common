@@ -4,93 +4,181 @@ package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
 
-/** BACnetNotificationParameters, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetNotificationParameters}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface NotificationParameters {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<NotificationParameters> TYPE = Codecs.NOTIFICATION_PARAMETERS;
 
-    /** [0] change-of-bitstring. */
+    /**
+     * The alternative {@code change-of-bitstring}.
+     *
+     * @param value the value
+     */
     record OfChangeOfBitstring(ChangeOfBitstringNotification value) implements NotificationParameters {
     }
 
-    /** [1] change-of-state. */
+    /**
+     * The alternative {@code change-of-state}.
+     *
+     * @param value the value
+     */
     record OfChangeOfState(ChangeOfStateNotification value) implements NotificationParameters {
     }
 
-    /** [2] change-of-value. */
+    /**
+     * The alternative {@code change-of-value}.
+     *
+     * @param value the value
+     */
     record OfChangeOfValue(ChangeOfValueNotification value) implements NotificationParameters {
     }
 
-    /** [3] command-failure. */
+    /**
+     * The alternative {@code command-failure}.
+     *
+     * @param value the value
+     */
     record OfCommandFailure(CommandFailureNotification value) implements NotificationParameters {
     }
 
-    /** [4] floating-limit. */
+    /**
+     * The alternative {@code floating-limit}.
+     *
+     * @param value the value
+     */
     record OfFloatingLimit(FloatingLimitNotification value) implements NotificationParameters {
     }
 
-    /** [5] out-of-range. */
+    /**
+     * The alternative {@code out-of-range}.
+     *
+     * @param value the value
+     */
     record OfOutOfRange(OutOfRangeNotification value) implements NotificationParameters {
     }
 
-    /** [6] complex-event-type. */
+    /**
+     * The alternative {@code complex-event-type}.
+     *
+     * @param value the value
+     */
     record OfComplexEventType(ComplexEventTypeNotification value) implements NotificationParameters {
     }
 
-    /** [8] change-of-life-safety. */
+    /**
+     * The alternative {@code change-of-life-safety}.
+     *
+     * @param value the value
+     */
     record OfChangeOfLifeSafety(ChangeOfLifeSafetyNotification value) implements NotificationParameters {
     }
 
-    /** [9] extended. */
+    /**
+     * The alternative {@code extended}.
+     *
+     * @param value the value
+     */
     record OfExtended(ExtendedNotification value) implements NotificationParameters {
     }
 
-    /** [10] buffer-ready. */
+    /**
+     * The alternative {@code buffer-ready}.
+     *
+     * @param value the value
+     */
     record OfBufferReady(BufferReadyNotification value) implements NotificationParameters {
     }
 
-    /** [11] unsigned-range. */
+    /**
+     * The alternative {@code unsigned-range}.
+     *
+     * @param value the value
+     */
     record OfUnsignedRange(UnsignedRangeNotification value) implements NotificationParameters {
     }
 
-    /** [13] access-event. */
+    /**
+     * The alternative {@code access-event}.
+     *
+     * @param value the value
+     */
     record OfAccessEvent(AccessEventNotification value) implements NotificationParameters {
     }
 
-    /** [14] double-out-of-range. */
+    /**
+     * The alternative {@code double-out-of-range}.
+     *
+     * @param value the value
+     */
     record OfDoubleOutOfRange(DoubleOutOfRangeNotification value) implements NotificationParameters {
     }
 
-    /** [15] signed-out-of-range. */
+    /**
+     * The alternative {@code signed-out-of-range}.
+     *
+     * @param value the value
+     */
     record OfSignedOutOfRange(SignedOutOfRangeNotification value) implements NotificationParameters {
     }
 
-    /** [16] unsigned-out-of-range. */
+    /**
+     * The alternative {@code unsigned-out-of-range}.
+     *
+     * @param value the value
+     */
     record OfUnsignedOutOfRange(UnsignedOutOfRangeNotification value) implements NotificationParameters {
     }
 
-    /** [17] change-of-characterstring. */
+    /**
+     * The alternative {@code change-of-characterstring}.
+     *
+     * @param value the value
+     */
     record OfChangeOfCharacterstring(ChangeOfCharacterStringNotification value) implements NotificationParameters {
     }
 
-    /** [18] change-of-status-flags. */
+    /**
+     * The alternative {@code change-of-status-flags}.
+     *
+     * @param value the value
+     */
     record OfChangeOfStatusFlags(ChangeOfStatusFlagsNotification value) implements NotificationParameters {
     }
 
-    /** [19] change-of-reliability. */
+    /**
+     * The alternative {@code change-of-reliability}.
+     *
+     * @param value the value
+     */
     record OfChangeOfReliability(ChangeOfReliabilityNotification value) implements NotificationParameters {
     }
 
-    /** [21] change-of-discrete-value. */
+    /**
+     * The alternative {@code change-of-discrete-value}.
+     *
+     * @param value the value
+     */
     record OfChangeOfDiscreteValue(ChangeOfDiscreteValueNotification value) implements NotificationParameters {
     }
 
-    /** [22] change-of-timer. */
+    /**
+     * The alternative {@code change-of-timer}.
+     *
+     * @param value the value
+     */
     record OfChangeOfTimer(ChangeOfTimerNotification value) implements NotificationParameters {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements NotificationParameters {
     }
 }

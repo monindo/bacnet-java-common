@@ -5,69 +5,131 @@ package com.monindo.protocol.bacnet.type;
 import com.monindo.protocol.bacnet.BACnetValue;
 import com.monindo.protocol.bacnet.ObjectIdentifier;
 
-/** BACnetExtendedParameter, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetExtendedParameter}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface ExtendedParameter {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<ExtendedParameter> TYPE = Codecs.EXTENDED_PARAMETER;
 
-    /** null. */
+    /**
+     * The alternative {@code null}, which has no value.
+     */
     record OfNull() implements ExtendedParameter {
     }
 
-    /** real. */
+    /**
+     * The alternative {@code real}.
+     *
+     * @param value the value
+     */
     record OfReal(float value) implements ExtendedParameter {
     }
 
-    /** unsigned. */
+    /**
+     * The alternative {@code unsigned}.
+     *
+     * @param value the value
+     */
     record OfUnsigned(long value) implements ExtendedParameter {
     }
 
-    /** boolean. */
+    /**
+     * The alternative {@code boolean}.
+     *
+     * @param value the value
+     */
     record OfBoolean(boolean value) implements ExtendedParameter {
     }
 
-    /** integer. */
+    /**
+     * The alternative {@code integer}.
+     *
+     * @param value the value
+     */
     record OfInteger(long value) implements ExtendedParameter {
     }
 
-    /** double. */
+    /**
+     * The alternative {@code double}.
+     *
+     * @param value the value
+     */
     record OfDouble(double value) implements ExtendedParameter {
     }
 
-    /** octet-string. */
+    /**
+     * The alternative {@code octet-string}.
+     *
+     * @param value the value
+     */
     record OfOctetString(BACnetValue.OctetString value) implements ExtendedParameter {
     }
 
-    /** character-string. */
+    /**
+     * The alternative {@code character-string}.
+     *
+     * @param value the value
+     */
     record OfCharacterString(BACnetValue.CharacterString value) implements ExtendedParameter {
     }
 
-    /** bit-string. */
+    /**
+     * The alternative {@code bit-string}.
+     *
+     * @param value the value
+     */
     record OfBitString(BACnetValue.BitString value) implements ExtendedParameter {
     }
 
-    /** enumerated. */
+    /**
+     * The alternative {@code enumerated}.
+     *
+     * @param value the value
+     */
     record OfEnumerated(long value) implements ExtendedParameter {
     }
 
-    /** date. */
+    /**
+     * The alternative {@code date}.
+     *
+     * @param value the value
+     */
     record OfDate(BACnetValue.Date value) implements ExtendedParameter {
     }
 
-    /** time. */
+    /**
+     * The alternative {@code time}.
+     *
+     * @param value the value
+     */
     record OfTime(BACnetValue.Time value) implements ExtendedParameter {
     }
 
-    /** object-identifier. */
+    /**
+     * The alternative {@code object-identifier}.
+     *
+     * @param value the value
+     */
     record OfObjectIdentifier(ObjectIdentifier value) implements ExtendedParameter {
     }
 
-    /** [0] reference. */
+    /**
+     * The alternative {@code reference}.
+     *
+     * @param value the value
+     */
     record OfReference(DeviceObjectPropertyReference value) implements ExtendedParameter {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements ExtendedParameter {
     }
 }

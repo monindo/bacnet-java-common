@@ -3,13 +3,13 @@
 package com.monindo.protocol.bacnet.type;
 
 /**
- * BACnetAssignedLandingCall.
+ * The BACnet datatype {@code BACnetAssignedLandingCall}, a SEQUENCE: one component for each field.
  *
- * @param floorNumber floor-number
- * @param direction direction, a BACnetLiftCarDirection number
+ * @param floorNumber the {@code floor-number} field
+ * @param direction the {@code direction} field: a {@code BACnetLiftCarDirection} number
  */
 public record AssignedLandingCall(long floorNumber, long direction) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<AssignedLandingCall> TYPE = Codecs.ASSIGNED_LANDING_CALL;
 }

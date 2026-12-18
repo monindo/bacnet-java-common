@@ -5,21 +5,37 @@ package com.monindo.protocol.bacnet.type;
 import com.monindo.protocol.bacnet.BACnetValue;
 import com.monindo.protocol.bacnet.ObjectIdentifier;
 
-/** BACnetRecipient, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetRecipient}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface Recipient {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<Recipient> TYPE = Codecs.RECIPIENT;
 
-    /** [0] device. */
+    /**
+     * The alternative {@code device}.
+     *
+     * @param value the value
+     */
     record OfDevice(ObjectIdentifier value) implements Recipient {
     }
 
-    /** [1] address. */
+    /**
+     * The alternative {@code address}.
+     *
+     * @param value the value
+     */
     record OfAddress(Address value) implements Recipient {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements Recipient {
     }
 }

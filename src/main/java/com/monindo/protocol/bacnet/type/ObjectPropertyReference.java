@@ -8,17 +8,22 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetObjectPropertyReference.
+ * The BACnet datatype {@code BACnetObjectPropertyReference}, a SEQUENCE: one component for each field.
  *
- * @param objectIdentifier object-identifier
- * @param propertyIdentifier property-identifier
- * @param propertyArrayIndex property-array-index
+ * @param objectIdentifier the {@code object-identifier} field
+ * @param propertyIdentifier the {@code property-identifier} field
+ * @param propertyArrayIndex the {@code property-array-index} field; empty if absent
  */
 public record ObjectPropertyReference(ObjectIdentifier objectIdentifier, PropertyIdentifier propertyIdentifier, Optional<Long> propertyArrayIndex) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ObjectPropertyReference> TYPE = Codecs.OBJECT_PROPERTY_REFERENCE;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public ObjectPropertyReference {
         Objects.requireNonNull(objectIdentifier, "objectIdentifier");
         Objects.requireNonNull(propertyIdentifier, "propertyIdentifier");

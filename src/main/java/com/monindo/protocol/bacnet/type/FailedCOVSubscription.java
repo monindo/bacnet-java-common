@@ -8,17 +8,22 @@ import com.monindo.protocol.bacnet.PropertyReference;
 import java.util.Objects;
 
 /**
- * BACnetFailedCOVSubscription.
+ * The BACnet datatype {@code BACnetFailedCOVSubscription}, a SEQUENCE: one component for each field.
  *
- * @param monitoredObjectIdentifier monitored-object-identifier
- * @param monitoredPropertyReference monitored-property-reference
- * @param errorType error-type
+ * @param monitoredObjectIdentifier the {@code monitored-object-identifier} field
+ * @param monitoredPropertyReference the {@code monitored-property-reference} field
+ * @param errorType the {@code error-type} field
  */
 public record FailedCOVSubscription(ObjectIdentifier monitoredObjectIdentifier, PropertyReference monitoredPropertyReference, BACnetError errorType) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<FailedCOVSubscription> TYPE = Codecs.FAILED_COV_SUBSCRIPTION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public FailedCOVSubscription {
         Objects.requireNonNull(monitoredObjectIdentifier, "monitoredObjectIdentifier");
         Objects.requireNonNull(monitoredPropertyReference, "monitoredPropertyReference");

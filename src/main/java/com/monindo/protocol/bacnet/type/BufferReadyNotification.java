@@ -5,17 +5,22 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetBufferReadyNotification.
+ * The BACnet datatype {@code BACnetBufferReadyNotification}, a SEQUENCE: one component for each field.
  *
- * @param bufferProperty buffer-property
- * @param previousNotification previous-notification
- * @param currentNotification current-notification
+ * @param bufferProperty the {@code buffer-property} field
+ * @param previousNotification the {@code previous-notification} field
+ * @param currentNotification the {@code current-notification} field
  */
 public record BufferReadyNotification(DeviceObjectPropertyReference bufferProperty, long previousNotification, long currentNotification) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<BufferReadyNotification> TYPE = Codecs.BUFFER_READY_NOTIFICATION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public BufferReadyNotification {
         Objects.requireNonNull(bufferProperty, "bufferProperty");
     }

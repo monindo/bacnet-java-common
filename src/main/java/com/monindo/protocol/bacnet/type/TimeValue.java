@@ -6,16 +6,21 @@ import com.monindo.protocol.bacnet.BACnetValue;
 import java.util.Objects;
 
 /**
- * BACnetTimeValue.
+ * The BACnet datatype {@code BACnetTimeValue}, a SEQUENCE: one component for each field.
  *
- * @param time time
- * @param value value
+ * @param time the {@code time} field
+ * @param value the {@code value} field: a value of any datatype
  */
 public record TimeValue(BACnetValue.Time time, BACnetValue value) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<TimeValue> TYPE = Codecs.TIME_VALUE;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public TimeValue {
         Objects.requireNonNull(time, "time");
         Objects.requireNonNull(value, "value");

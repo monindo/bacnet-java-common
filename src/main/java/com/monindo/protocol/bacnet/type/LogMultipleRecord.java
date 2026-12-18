@@ -5,16 +5,21 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetLogMultipleRecord.
+ * The BACnet datatype {@code BACnetLogMultipleRecord}, a SEQUENCE: one component for each field.
  *
- * @param timestamp timestamp
- * @param logData log-data
+ * @param timestamp the {@code timestamp} field
+ * @param logData the {@code log-data} field
  */
 public record LogMultipleRecord(DateTime timestamp, LogData logData) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<LogMultipleRecord> TYPE = Codecs.LOG_MULTIPLE_RECORD;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public LogMultipleRecord {
         Objects.requireNonNull(timestamp, "timestamp");
         Objects.requireNonNull(logData, "logData");

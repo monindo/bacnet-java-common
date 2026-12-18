@@ -5,16 +5,21 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetCredentialAuthenticationFactor.
+ * The BACnet datatype {@code BACnetCredentialAuthenticationFactor}, a SEQUENCE: one component for each field.
  *
- * @param disable disable, a BACnetAccessAuthenticationFactorDisable number
- * @param authenticationFactor authentication-factor
+ * @param disable the {@code disable} field: a {@code BACnetAccessAuthenticationFactorDisable} number
+ * @param authenticationFactor the {@code authentication-factor} field
  */
 public record CredentialAuthenticationFactor(long disable, AuthenticationFactor authenticationFactor) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<CredentialAuthenticationFactor> TYPE = Codecs.CREDENTIAL_AUTHENTICATION_FACTOR;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public CredentialAuthenticationFactor {
         Objects.requireNonNull(authenticationFactor, "authenticationFactor");
     }

@@ -5,17 +5,22 @@ package com.monindo.protocol.bacnet.type;
 import java.util.Objects;
 
 /**
- * BACnetVTSession.
+ * The BACnet datatype {@code BACnetVTSession}, a SEQUENCE: one component for each field.
  *
- * @param localVtSessionId local-vt-session-id
- * @param remoteVtSessionId remote-vt-session-id
- * @param remoteVtAddress remote-vt-address
+ * @param localVtSessionId the {@code local-vt-session-id} field
+ * @param remoteVtSessionId the {@code remote-vt-session-id} field
+ * @param remoteVtAddress the {@code remote-vt-address} field
  */
 public record VTSession(long localVtSessionId, long remoteVtSessionId, Address remoteVtAddress) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<VTSession> TYPE = Codecs.VT_SESSION;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public VTSession {
         Objects.requireNonNull(remoteVtAddress, "remoteVtAddress");
     }

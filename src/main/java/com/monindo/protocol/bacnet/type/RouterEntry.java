@@ -7,18 +7,23 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * BACnetRouterEntry.
+ * The BACnet datatype {@code BACnetRouterEntry}, a SEQUENCE: one component for each field.
  *
- * @param networkNumber network-number
- * @param macAddress mac-address
- * @param status status, a BACnetRouterEntryStatus number
- * @param performanceIndex performance-index
+ * @param networkNumber the {@code network-number} field
+ * @param macAddress the {@code mac-address} field
+ * @param status the {@code status} field: a {@code BACnetRouterEntryStatus} number
+ * @param performanceIndex the {@code performance-index} field; empty if absent
  */
 public record RouterEntry(long networkNumber, BACnetValue.OctetString macAddress, long status, Optional<Long> performanceIndex) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<RouterEntry> TYPE = Codecs.ROUTER_ENTRY;
 
+    /**
+     * Checks that no component is {@code null}.
+     *
+     * @throws NullPointerException if a component is {@code null}
+     */
     public RouterEntry {
         Objects.requireNonNull(macAddress, "macAddress");
         Objects.requireNonNull(performanceIndex, "performanceIndex");

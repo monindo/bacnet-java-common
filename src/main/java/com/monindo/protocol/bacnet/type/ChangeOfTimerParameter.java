@@ -6,17 +6,22 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * BACnetChangeOfTimerParameter.
+ * The BACnet datatype {@code BACnetChangeOfTimerParameter}, a SEQUENCE: one component for each field.
  *
- * @param timeDelay time-delay
- * @param alarmValues alarm-values, a BACnetTimerState number
- * @param updateTimeReference update-time-reference
+ * @param timeDelay the {@code time-delay} field
+ * @param alarmValues the {@code alarm-values} field: a list of {@code BACnetTimerState} numbers
+ * @param updateTimeReference the {@code update-time-reference} field
  */
 public record ChangeOfTimerParameter(long timeDelay, List<Long> alarmValues, DeviceObjectPropertyReference updateTimeReference) {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     public static final Datatype<ChangeOfTimerParameter> TYPE = Codecs.CHANGE_OF_TIMER_PARAMETER;
 
+    /**
+     * Checks that no component is {@code null}, and copies the lists.
+     *
+     * @throws NullPointerException if a component or an element of a list is {@code null}
+     */
     public ChangeOfTimerParameter {
         alarmValues = List.copyOf(alarmValues);
         Objects.requireNonNull(updateTimeReference, "updateTimeReference");

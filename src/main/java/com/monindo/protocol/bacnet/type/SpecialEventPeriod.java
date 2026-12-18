@@ -5,21 +5,37 @@ package com.monindo.protocol.bacnet.type;
 import com.monindo.protocol.bacnet.BACnetValue;
 import com.monindo.protocol.bacnet.ObjectIdentifier;
 
-/** BACnetSpecialEventPeriod, a CHOICE: one record for each alternative. */
+/**
+ * The BACnet datatype {@code BACnetSpecialEventPeriod}, a CHOICE: one record for each alternative, and
+ * {@link Unknown} for an alternative that this version of the library does not know.
+ * Use a {@code switch} with a pattern for each record.
+ */
 public sealed interface SpecialEventPeriod {
 
-    /** The datatype of this record. */
+    /** The datatype: it converts the generic value of a property to this type, and back. */
     Datatype<SpecialEventPeriod> TYPE = Codecs.SPECIAL_EVENT_PERIOD;
 
-    /** [0] calendar-entry. */
+    /**
+     * The alternative {@code calendar-entry}.
+     *
+     * @param value the value
+     */
     record OfCalendarEntry(CalendarEntry value) implements SpecialEventPeriod {
     }
 
-    /** [1] calendar-reference. */
+    /**
+     * The alternative {@code calendar-reference}.
+     *
+     * @param value the value
+     */
     record OfCalendarReference(ObjectIdentifier value) implements SpecialEventPeriod {
     }
 
-    /** An alternative that this version does not know, as it was received. */
+    /**
+     * An alternative that this version of the library does not know, as it was received.
+     *
+     * @param value the alternative, as a generic value
+     */
     record Unknown(BACnetValue value) implements SpecialEventPeriod {
     }
 }
