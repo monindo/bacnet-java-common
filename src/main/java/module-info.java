@@ -27,7 +27,8 @@
  *         one application share; foreign devices, BBMDs and virtual networks</td></tr>
  *     <tr><th scope="row">{@link com.monindo.protocol.bacnet.diagnostics}</th><td>the diagnostic events</td></tr>
  *     <tr><th scope="row">{@link com.monindo.protocol.bacnet.json}</th><td>values as JSON</td></tr>
- *     <tr><th scope="row">{@link com.monindo.protocol.bacnet.ede}</th><td>EDE point lists</td></tr>
+ *     <tr><th scope="row">{@link com.monindo.protocol.bacnet.ede}</th><td>EDE point lists of layout 2.3: one
+ *         file or a whole set of four files</td></tr>
  *     <tr><th scope="row">{@link com.monindo.protocol.bacnet.link}</th><td>data links of the application, and a
  *         network in memory for tests</td></tr>
  *   </tbody>

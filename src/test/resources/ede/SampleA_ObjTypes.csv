@@ -1,0 +1,8 @@
+#code;object type
+0;Analog Input
+1;Analog Output
+3;Binary Input
+4;Binary Output
+8;Device
+13;Multi-state Input
+19;Multi-state Value

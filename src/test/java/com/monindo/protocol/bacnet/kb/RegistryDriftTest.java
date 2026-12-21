@@ -55,6 +55,21 @@ class RegistryDriftTest {
     }
 
     @Test
+    void generatedEdeUnitNamesMatchTheRegistry() throws IOException {
+        String generated = RegistryGenerator.generateEdeUnits(Kb.dir());
+        Path file = Kb.basedir().resolve("src/main/java").resolve(RegistryGenerator.EDE_PACKAGE.replace('.', '/'))
+                .resolve(RegistryGenerator.EDE_UNITS);
+        if (Boolean.getBoolean("bacnet.regen")) {
+            Files.writeString(file, generated, StandardCharsets.UTF_8);
+        } else {
+            assertThat(Files.readString(file, StandardCharsets.UTF_8))
+                    .as("%s drifted from the KB: run mvn test -Dtest=RegistryDriftTest -Dbacnet.regen=true",
+                            RegistryGenerator.EDE_UNITS)
+                    .isEqualTo(generated);
+        }
+    }
+
+    @Test
     void generatedJsonFormsMatchTheRegistries() throws IOException {
         Path dir = Kb.basedir().resolve("src/main/java/com/monindo/protocol/bacnet/json");
         boolean regen = Boolean.getBoolean("bacnet.regen");

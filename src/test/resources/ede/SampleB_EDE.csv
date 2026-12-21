@@ -1,0 +1,9 @@
+PROJECT_NAME;Sample B
+VERSION_OF_REFERENCEFILE;1
+TIMESTAMP_OF_LAST_CHANGE;2026-12-19
+AUTHOR_OF_LAST_CHANGE;
+VERSION_OF_LAYOUT;2.2
+#keyname;device obj.-instance;object-name;object-type;object-instance;description;present-value-default;min-present-value;max-present-value;settable;supports COV;hi-limit;low-limit;state-text-reference;unit-code;vendor-specific-address
+B.Fan;20;Fan;5;3;;0;;;;;;;7;;;5
+B.Flow;20;Air flow;2;4;;;;;;;;;;84;
+B.Vendor;20;Vendor point;130;1;;;;;;;;;;;

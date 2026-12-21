@@ -286,7 +286,8 @@ public final class DocChecks {
         String directory = COMMON_ELEMENT_LIST.substring(0, COMMON_ELEMENT_LIST.lastIndexOf('/'));
         assertThat(pom).as("pom.xml links the Javadoc to bacnet-common")
                 .contains("<location>${project.basedir}/" + directory + "</location>")
-                .contains("<url>https://javadoc.io/doc/com.monindo.protocol/bacnet-common/${bacnet-common.version}/</url>");
+                .contains("<url>https://maven.monindo.com/com/monindo/protocol/bacnet-common/"
+                        + "${bacnet-common.version}/javadoc/</url>");
         Path jar = Path.of(ObjectIdentifier.class.getProtectionDomain().getCodeSource().getLocation().toURI());
         ModuleDescriptor common = ModuleFinder.of(jar).findAll().iterator().next().descriptor();
         List<String> expected = new ArrayList<>(List.of("module:" + common.name()));

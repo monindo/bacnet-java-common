@@ -1,0 +1,18 @@
+# Sample set A, written for the tests of this library;;;;;;;;;;;;;;;;
+PROJECT_NAME;Test hall 2;;;;;;;;;;;;;;;
+#Limited_Resources;a vendor line that the reader skips;;;;;;;;;;;;;;;
+VERSION_OF_REFERENCEFILE;12;;;;;;;;;;;;;;;
+TIMESTAMP_OF_LAST_CHANGE;19.12.2026 10:15;;;;;;;;;;;;;;;
+AUTHOR_OF_LAST_CHANGE;Test bench;;;;;;;;;;;;;;;
+VERSION_OF_LAYOUT;2,3;;;;;;;;;;;;;;;
+#mandatory;mandatory;mandatory;mandatory;mandatory;optional;optional;optional;optional;optional;optional;optional;optional;optional;optional;optional;optional
+#keyname;device obj.-instance;object-name;object-type;object-instance;description;present-value-default;min-present-value;max-present-value;settable;supports COV;hi-limit;low-limit;state-text-reference;unit-code;vendor-specific-address;notification-class;extra column
+Hall2.Dev;7001;Hall 2 controller;8;7001;;;;;N;N;;;;;;
+Hall2.Temp;7001;Hall température;0;1;Hall air;;-20;50;N;;35,5;5;;62;R:1;3;x
+Hall2.Heat;7001;Heating valve;1;1;Valve 0..100 %;0;0;100;Y;;;;;98;;3
+Hall2.Door;7001;Hall door;3;1;;;;;N;;;;1;;;
+Hall2.Pump;7001;Pump command;4;1;;0;;;Y;;;;2;;;
+Hall2.Mode;7001;Operating mode;19;1;;1;;;Y;;;;3;;;
+Hall2.Alarm;7001;Alarm state;13;1;;;;;N;;;;4;;;
+;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;

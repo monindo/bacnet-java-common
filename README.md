@@ -1,6 +1,8 @@
 # bacnet-java-common
 
-[![Maven Central](https://img.shields.io/maven-central/v/com.monindo.protocol/bacnet-common?label=Maven%20Central)](https://central.sonatype.com/artifact/com.monindo.protocol/bacnet-common)
+[![Maven](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fmaven.monindo.com%2Fcom%2Fmonindo%2Fprotocol%2Fbacnet-common%2Fmaven-metadata.xml&label=maven.monindo.com)](https://maven.monindo.com/com/monindo/protocol/bacnet-common/maven-metadata.xml)
+[![Javadoc](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fmaven.monindo.com%2Fcom%2Fmonindo%2Fprotocol%2Fbacnet-common%2Fmaven-metadata.xml&label=Javadoc&color=blue)](https://maven.monindo.com/com/monindo/protocol/bacnet-common/0.1.4/javadoc/index.html)
+[![SBOM](https://img.shields.io/badge/SBOM-CycloneDX-blue)](https://maven.monindo.com/com/monindo/protocol/bacnet-common/0.1.4/bacnet-common-0.1.4-cyclonedx.json)
 [![Licence](https://img.shields.io/github/license/monindo/bacnet-java-common)](LICENSE)
 [![Java 21](https://img.shields.io/badge/Java-21%2B-orange)](https://openjdk.org/projects/jdk/21/)
 
@@ -52,6 +54,7 @@ both use.
 | Read and write EDE files | [EDE files](docs/bacnet/read-and-write-ede-files.md) |
 | Use BACnet/IPv6 | [Use BACnet/IPv6](docs/bacnet/use-bacnet-ipv6.md) |
 | Register as a foreign device, or run a BBMD | [Foreign device](docs/bacnet/register-foreign-device.md), [BBMD](docs/bacnet/run-a-bbmd.md) |
+| See every public class and method | [Javadoc](https://maven.monindo.com/com/monindo/protocol/bacnet-common/0.1.4/javadoc/index.html) |
 | See every page | [Documentation](docs/README.md) |
 | See what changed in each version | [Changelog](CHANGELOG.md) |
 
@@ -80,6 +83,32 @@ certification.
 
 To report a vulnerability, read [SECURITY.md](SECURITY.md). To report a bug or ask for a feature, read
 [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## SBOM and signatures
+
+Each release in the Maven repository has an SBOM, in the CycloneDX format. It lists the library and its dependencies,
+with their versions and licences. Read the
+[SBOM of the latest release](https://maven.monindo.com/com/monindo/protocol/bacnet-common/0.1.4/bacnet-common-0.1.4-cyclonedx.json).
+
+Monindo signs each file of a release with its release key. The signature of a file is the file with `.asc` added to
+its name, in the same folder. The release key:
+
+- User ID: `Monindo <dev@monindo.com>`
+- Fingerprint: `9B89 50E0 AE27 1249 B236  D753 7F60 8781 D422 5E28`
+
+To verify the jar of the latest release, download the jar and its signature, get the key from a key server, then
+verify the signature:
+
+```bash
+URL=https://maven.monindo.com/com/monindo/protocol/bacnet-common/0.1.4
+curl -fsSLO "$URL/bacnet-common-0.1.4.jar"
+curl -fsSLO "$URL/bacnet-common-0.1.4.jar.asc"
+gpg --keyserver hkps://keys.openpgp.org --recv-keys 9B8950E0AE271249B236D7537F608781D4225E28
+gpg --verify bacnet-common-0.1.4.jar.asc bacnet-common-0.1.4.jar
+```
+
+gpg must print `Good signature from "Monindo <dev@monindo.com>"`. If it warns that the key is not certified, make
+sure that the fingerprint that it prints is the fingerprint above.
 
 ## Monindo protocol libraries
 

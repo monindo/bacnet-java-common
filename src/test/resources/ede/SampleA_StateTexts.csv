@@ -1,0 +1,7 @@
+# State texts of sample set A;;;;
+#reference;text 1 or inactive text;text 2 or active text;text 3;text 4
+1;Closed;Open;;
+2;Off;On;;
+3;Auto;Manual;Off;Frost protection
+4;Normal;Fault;Maintenance;
+;;;;

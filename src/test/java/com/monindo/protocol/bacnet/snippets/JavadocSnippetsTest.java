@@ -26,11 +26,15 @@ import com.monindo.protocol.bacnet.SecureConnect;
 import com.monindo.protocol.bacnet.diagnostics.DiagnosticEvent;
 import com.monindo.protocol.bacnet.diagnostics.DiagnosticListener;
 import com.monindo.protocol.bacnet.ede.Ede;
+import com.monindo.protocol.bacnet.ede.EdeCodeText;
 import com.monindo.protocol.bacnet.ede.EdeDocument;
 import com.monindo.protocol.bacnet.ede.EdeFormatException;
 import com.monindo.protocol.bacnet.ede.EdeHeader;
-import com.monindo.protocol.bacnet.ede.EdeLimits;
 import com.monindo.protocol.bacnet.ede.EdePoint;
+import com.monindo.protocol.bacnet.ede.EdeReadOptions;
+import com.monindo.protocol.bacnet.ede.EdeSet;
+import com.monindo.protocol.bacnet.ede.EdeStateText;
+import com.monindo.protocol.bacnet.ede.EdeWriteOptions;
 import com.monindo.protocol.bacnet.json.BACnetJson;
 import com.monindo.protocol.bacnet.json.JsonFormatException;
 import com.monindo.protocol.bacnet.json.JsonLimits;
@@ -59,8 +63,6 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
-import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.concurrent.CompletionException;
 import org.junit.jupiter.api.Test;
@@ -279,7 +281,9 @@ class JavadocSnippetsTest {
     // @start region=ede
     static List<ObjectIdentifier> analogInputs(Path file) throws IOException, EdeFormatException {
         try (InputStream in = Files.newInputStream(file)) {
-            EdeDocument document = Ede.read(in, StandardCharsets.UTF_8, EdeLimits.DEFAULT);
+            EdeDocument document = Ede.read(in, EdeReadOptions.of(StandardCharsets.UTF_8));
+            System.Logger log = System.getLogger("ede");
+            document.warnings().forEach(warning -> log.log(System.Logger.Level.WARNING, warning::toString));
             return document.points().stream()
                     .map(EdePoint::object)
                     .filter(object -> object.type().equals(ObjectType.ANALOG_INPUT))
@@ -290,21 +294,44 @@ class JavadocSnippetsTest {
 
     @Test
     void ede(@TempDir Path dir) throws IOException, EdeFormatException {
-        EdeDocument document = new EdeDocument(new EdeHeader("Building A", "1", "2026-12-18", "Operator", 4),
-                List.of(point(ObjectIdentifier.of(ObjectType.ANALOG_INPUT, 3)),
-                        point(ObjectIdentifier.of(ObjectType.BINARY_OUTPUT, 1))));
-        Path file = dir.resolve("points.csv");
+        Path file = dir.resolve("Plant_EDE.csv");
         try (Writer out = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
-            Ede.write(document, out);
+            Ede.write(buildingA(), out);
         }
         assertThat(analogInputs(file)).containsExactly(ObjectIdentifier.of(ObjectType.ANALOG_INPUT, 3));
     }
 
+    @Test
+    void edeSet(@TempDir Path dir) throws IOException, EdeFormatException {
+        // @start region=ede-set
+        EdePoint fan = EdePoint.builder(1001, ObjectIdentifier.of(ObjectType.BINARY_OUTPUT, 1))
+                .keyName("AHU1.Fan")
+                .objectName("Supply fan")
+                .settable(true)
+                .stateTextReference(1)
+                .build();
+        EdeDocument document = new EdeDocument(new EdeHeader("Building A", "1", "2026-12-18", "Operator"),
+                List.of(fan));
+        EdeSet set = EdeSet.of(document, List.of(new EdeStateText(1, List.of("Off", "On"))));
+        Ede.writeSet(set, dir, "BuildingA", EdeWriteOptions.DEFAULT);
+
+        EdeSet copy = Ede.readSet(dir, "BuildingA", EdeReadOptions.of(StandardCharsets.UTF_8));
+        List<String> texts = copy.stateTexts(copy.document().points().get(0)).orElseThrow(); // [Off, On]
+        // @end
+        assertThat(copy).isEqualTo(set);
+        assertThat(texts).containsExactly("Off", "On");
+        assertThat(copy.objectTypes()).containsExactly(new EdeCodeText(4, "binary-output"));
+    }
+
+    private static EdeDocument buildingA() {
+        return new EdeDocument(new EdeHeader("Building A", "1", "2026-12-18", "Operator"),
+                List.of(point(ObjectIdentifier.of(ObjectType.ANALOG_INPUT, 3)),
+                        point(ObjectIdentifier.of(ObjectType.BINARY_OUTPUT, 1))));
+    }
+
     private static EdePoint point(ObjectIdentifier object) {
-        return new EdePoint("AHU1." + object.instance(), 1001, "Point " + object.instance(), object, Optional.empty(),
-                Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
-                Optional.empty(), Optional.empty(), Optional.empty(), OptionalInt.empty(), Optional.empty(),
-                OptionalInt.empty());
+        return EdePoint.builder(1001, object).keyName("AHU1." + object.instance())
+                .objectName("Point " + object.instance()).build();
     }
 
     @Test

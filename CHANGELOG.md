@@ -3,6 +3,39 @@
 The changes in each released version of this library, the most recent first. Each version also has a release page on
 GitHub, with how to get the files and how to verify them.
 
+## 0.1.4 - 2026-12-21
+
+- The `ede` package now follows layout 2.3 of the EDE files that the BACnet Interest Group Europe publishes. It reads
+  and writes whole sets: the EDE, state-text, unit and object-type files.
+- New `EdeSet`, `Ede.readSet(..)` and `Ede.writeSet(..)` for a set in a directory. `EdeSource` reads a set from an
+  archive or from memory. `EdeFile` gives the name of each file.
+- The reader finds the header rows by label, and skips comment lines and empty lines. It reads layouts 2.0 to 2.3. The
+  writer writes layout 2.3.
+- Breaking: the reader refuses layout `4`, which version 0.1 of this library wrote.
+  `docs/bacnet/read-and-write-ede-files.md` tells how to convert such a file.
+- New `EdeReadOptions` and `EdeWriteOptions`: the character set, the separator (`;`, `,`, tab or `|`), strict reading
+  and the limits.
+- The reader reports what it accepts but finds wrong as an `EdeWarning`, for example a keyname used twice. A strict
+  reading refuses it.
+- Breaking: `Ede.read(..)` and `Ede.write(..)` take the new options. `EdeHeader` has a `layout` in place of
+  `layoutVersion`. There are no deprecated aliases.
+- Breaking: in `EdePoint`, `commandable` is now `settable`, and `stateTextReference` is a number: a row of the
+  state-text file. `EdePoint.builder(..)` makes a point.
+- `EdeDocument` holds the warnings of the reader. `EdeFormatException.file()` names the file of the set that the
+  reader refused.
+- The default limit of columns is now 256 (before: 32). Each limit of `EdeLimits` applies to each file of a set.
+- Security: `Ede.readSet(..)` and `Ede.writeSet(..)` refuse a prefix that is `.` or `..`, or that holds a control
+  character or one of `/ \ : * ? " < > |`.
+- Security: neither an `EdeFormatException` nor an `EdeWarning` holds text of the file. The writer puts an apostrophe
+  before a keyname that a reader would take for a comment line or a header label.
+- The pages `docs/bacnet/ede-format.md` and `docs/bacnet/read-and-write-ede-files.md` now describe layout 2.3 and
+  whole sets.
+- The issue form "Protocol anomaly" also takes a probe report of a device, from the command `bacnet probe`.
+- The library is now in the Maven repository https://maven.monindo.com. The README shows the dependency, and links to
+  the API documentation and the SBOM there.
+- The README has a new section "SBOM and signatures", with the fingerprint of the release key.
+- Security: the GitHub workflow `central` is removed, so GitHub records no build provenance of the jars.
+
 ## 0.1.3 - 2026-12-18
 
 - New `VirtualNetwork`: a BACnet network inside the application. A gateway uses it to show each device of another
