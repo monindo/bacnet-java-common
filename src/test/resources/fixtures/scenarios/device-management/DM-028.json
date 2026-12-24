@@ -1,0 +1,70 @@
+{
+ "implementations": [
+  "bacnet4j-br"
+ ],
+ "id": "DM-028",
+ "area": "device-management",
+ "title": "A second client does not restart the failure timer (BACnet4J)",
+ "purpose": "A second client does not restart the failure timer (BACnet4J)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "write",
+   "object": "device,${device}",
+   "property": "backup-failure-timeout",
+   "value": {
+    "type": "unsigned",
+    "value": 6
+   }
+  },
+  {
+   "op": "reinit",
+   "state": 2,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 4
+  },
+  {
+   "op": "read",
+   "object": "file,0",
+   "property": "file-size",
+   "peer": 47810
+  },
+  {
+   "op": "sleep",
+   "seconds": 4
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[1].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[5].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 0,
+   "req": "REQ-BR-015"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 3.0
+ },
+ "isolation": "fresh-server"
+}

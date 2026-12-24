@@ -1,0 +1,245 @@
+{
+ "implementations": [
+  "bacnet-stack-br"
+ ],
+ "id": "DM-011",
+ "area": "device-management",
+ "title": "Restore of a full backup (bacnet-stack)",
+ "purpose": "Restore of a full backup (bacnet-stack)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "database-revision"
+  },
+  {
+   "op": "reinit",
+   "state": 2,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,1",
+   "start": 0,
+   "count": 1455
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,1",
+   "start": 1455,
+   "count": 1455
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,1",
+   "start": 2910,
+   "count": 1455
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,1",
+   "start": 4365,
+   "count": 1455
+  },
+  {
+   "op": "reinit",
+   "state": 3,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "write",
+   "object": "analog-value,1",
+   "property": "present-value",
+   "value": {
+    "type": "real",
+    "value": 55.0
+   }
+  },
+  {
+   "op": "read",
+   "object": "analog-value,1",
+   "property": "present-value"
+  },
+  {
+   "op": "reinit",
+   "state": 4,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "atomic-write-file",
+   "object": "file,1",
+   "start": 0,
+   "data_hex": "${read:steps[3].result.decoded.data_hex}"
+  },
+  {
+   "op": "atomic-write-file",
+   "object": "file,1",
+   "start": 1455,
+   "data_hex": "${read:steps[4].result.decoded.data_hex}"
+  },
+  {
+   "op": "atomic-write-file",
+   "object": "file,1",
+   "start": 2910,
+   "data_hex": "${read:steps[5].result.decoded.data_hex}"
+  },
+  {
+   "op": "atomic-write-file",
+   "object": "file,1",
+   "start": 4365,
+   "data_hex": "${read:steps[6].result.decoded.data_hex}"
+  },
+  {
+   "op": "reinit",
+   "state": 5,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "read",
+   "object": "analog-value,1",
+   "property": "present-value"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "object-list",
+   "index": 0
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "database-revision"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "last-restore-time"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[1].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[7].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-005"
+  },
+  {
+   "path": "steps[9].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 55.0,
+   "req": "REQ-BR-016"
+  },
+  {
+   "path": "steps[10].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[12].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 4,
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[13].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[14].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[15].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[16].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[17].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[19].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 0,
+   "req": "REQ-BR-016"
+  },
+  {
+   "path": "steps[20].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 0.0,
+   "req": "REQ-BR-016"
+  },
+  {
+   "path": "steps[21].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 72,
+   "req": "REQ-BR-016"
+  },
+  {
+   "path": "steps[22].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 108,
+   "req": "REQ-BR-016"
+  },
+  {
+   "path": "steps[23].result.error_code",
+   "normative": false,
+   "eq": "unknown-property",
+   "req": "REQ-BR-016"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 3.0
+ },
+ "isolation": "fresh-server"
+}

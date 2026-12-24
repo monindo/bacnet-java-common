@@ -1,0 +1,98 @@
+{
+ "implementations": [
+  "bacnet4j-br"
+ ],
+ "id": "DM-030",
+ "area": "device-management",
+ "title": "Abort of a restore by a second client (BACnet4J)",
+ "purpose": "Abort of a restore by a second client (BACnet4J)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "reinit",
+   "state": 4,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "atomic-write-file",
+   "object": "file,0",
+   "start": 0,
+   "data_hex": "4142"
+  },
+  {
+   "op": "read",
+   "object": "file,0",
+   "property": "file-size"
+  },
+  {
+   "op": "reinit",
+   "state": 6,
+   "password": "${dcc_password}",
+   "peer": 47810
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "atomic-write-file",
+   "object": "file,0",
+   "start": 0,
+   "data_hex": "00"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[2].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[3].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 3000,
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[4].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[5].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 0,
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[6].result.error_code",
+   "normative": false,
+   "eq": "unknown-object",
+   "req": "REQ-BR-021"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 3.0
+ },
+ "isolation": "fresh-server"
+}

@@ -1,0 +1,142 @@
+{
+ "implementations": [
+  "bacnet4j-br"
+ ],
+ "id": "DM-029",
+ "area": "device-management",
+ "title": "A second client during a backup (BACnet4J)",
+ "purpose": "A second client during a backup (BACnet4J)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "reinit",
+   "state": 2,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "reinit",
+   "state": 2,
+   "password": "${dcc_password}",
+   "peer": 47810
+  },
+  {
+   "op": "reinit",
+   "state": 4,
+   "password": "${dcc_password}",
+   "peer": 47810
+  },
+  {
+   "op": "write",
+   "object": "analog-value,1",
+   "property": "present-value",
+   "value": {
+    "type": "real",
+    "value": 55.0
+   },
+   "priority": 8,
+   "peer": 47810
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,0",
+   "start": 0,
+   "count": 16,
+   "peer": 47810
+  },
+  {
+   "op": "atomic-write-file",
+   "object": "file,0",
+   "start": 0,
+   "data_hex": "00",
+   "peer": 47810
+  },
+  {
+   "op": "reinit",
+   "state": 3,
+   "password": "${dcc_password}",
+   "peer": 47810
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[2].result.error_class",
+   "normative": true,
+   "eq": "device",
+   "req": "REQ-BR-011"
+  },
+  {
+   "path": "steps[2].result.error_code",
+   "normative": true,
+   "eq": "configuration-in-progress",
+   "req": "REQ-BR-011"
+  },
+  {
+   "path": "steps[3].result.error_class",
+   "normative": true,
+   "eq": "device",
+   "req": "REQ-BR-011"
+  },
+  {
+   "path": "steps[3].result.error_code",
+   "normative": true,
+   "eq": "configuration-in-progress",
+   "req": "REQ-BR-011"
+  },
+  {
+   "path": "steps[4].result.kind",
+   "normative": false,
+   "eq": "simple-ack",
+   "req": "REQ-BR-014"
+  },
+  {
+   "path": "steps[5].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-BR-021"
+  },
+  {
+   "path": "steps[6].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-BR-021"
+  },
+  {
+   "path": "steps[7].result.kind",
+   "normative": false,
+   "eq": "simple-ack",
+   "req": "REQ-BR-021"
+  },
+  {
+   "path": "steps[8].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 0,
+   "req": "REQ-BR-012"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 3.0
+ },
+ "isolation": "fresh-server"
+}

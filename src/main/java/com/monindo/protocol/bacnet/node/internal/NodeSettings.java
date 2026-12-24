@@ -14,28 +14,33 @@ import java.util.concurrent.ThreadFactory;
 
 /**
  * Validated configuration of a node. Nullable: {@code bindAddress} (every interface), {@code broadcastAddress}
- * (derived), {@code secureConnect} (BACnet/IP), {@code identity} (no Device), the executors, the thread factory
+ * (derived), {@code multicastGroup} ({@link #DEFAULT_MULTICAST_GROUP}), {@code secureConnect} (BACnet/IP), {@code identity} (no Device), the executors, the thread factory
  * (daemon threads named {@code threadPrefix}) and the listener. {@code anomalyReports}: log a report of each frame
  * dropped as malformed ({@code AnomalyReports}). Addresses are IP literals ({@link #literal}). An IPv6
- * {@code bindAddress} makes a BACnet/IPv6 node; its {@code broadcastAddress} is then the multicast group.
+ * {@code bindAddress} makes a BACnet/IPv6 node, which has a {@code multicastGroup} in place of a broadcast address.
  */
-public record NodeSettings(String bindAddress, int port, String broadcastAddress, int broadcastPort,
-                           SecureConnect secureConnect, DeviceIdentity identity, Duration apduTimeout, int retries,
-                           Duration segmentTimeout, TsmLimits tsmLimits, int maxRepliesPerSecond, int maxIAmPerSecond,
-                           int maxDiagnosticEventsPerSecond, Executor callbackExecutor,
-                           ScheduledExecutorService scheduler, ThreadFactory threadFactory,
-                           DiagnosticListener diagnosticListener, String threadPrefix, boolean anomalyReports) {
+public record NodeSettings(Network network, Timers timers, Execution execution, SecureConnect secureConnect,
+                           DeviceIdentity identity, TsmLimits tsmLimits, Rates rates, String threadPrefix) {
 
-    /** As the canonical constructor, without anomaly reports. */
-    public NodeSettings(String bindAddress, int port, String broadcastAddress, int broadcastPort,
-                        SecureConnect secureConnect, DeviceIdentity identity, Duration apduTimeout, int retries,
-                        Duration segmentTimeout, TsmLimits tsmLimits, int maxRepliesPerSecond, int maxIAmPerSecond,
-                        int maxDiagnosticEventsPerSecond, Executor callbackExecutor,
-                        ScheduledExecutorService scheduler, ThreadFactory threadFactory,
-                        DiagnosticListener diagnosticListener, String threadPrefix) {
-        this(bindAddress, port, broadcastAddress, broadcastPort, secureConnect, identity, apduTimeout, retries,
-                segmentTimeout, tsmLimits, maxRepliesPerSecond, maxIAmPerSecond, maxDiagnosticEventsPerSecond,
-                callbackExecutor, scheduler, threadFactory, diagnosticListener, threadPrefix, false);
+    /**
+     * The socket. Nullable: {@code bindAddress} (every interface), {@code broadcastAddress} (derived),
+     * {@code multicastGroup} (the default group, BACnet/IPv6 only).
+     */
+    public record Network(String bindAddress, int port, String broadcastAddress, int broadcastPort,
+                          String multicastGroup) {
+    }
+
+    /** The APDU timers. */
+    public record Timers(Duration apduTimeout, int retries, Duration segmentTimeout) {
+    }
+
+    /** Threads and reporting. Nullable: the executors, the thread factory and the listener (library defaults). */
+    public record Execution(Executor callbackExecutor, ScheduledExecutorService scheduler, ThreadFactory threadFactory,
+                            DiagnosticListener diagnosticListener, boolean anomalyReports) {
+    }
+
+    /** The bounds per second on what the node sends and reports. */
+    public record Rates(int maxRepliesPerSecond, int maxIAmPerSecond, int maxDiagnosticEventsPerSecond) {
     }
 
     /** The IP literal of {@code address}, or {@code null}. */
@@ -52,11 +57,17 @@ public record NodeSettings(String bindAddress, int port, String broadcastAddress
     }
 
     public InetAddress bind() {
-        return address(bindAddress);
+        return address(network.bindAddress());
     }
 
     public InetAddress broadcast() {
-        return address(broadcastAddress);
+        return address(network.broadcastAddress());
+    }
+
+    /** The multicast group of a BACnet/IPv6 node: the configured one, else {@link #DEFAULT_MULTICAST_GROUP}. */
+    public InetAddress multicast() {
+        String group = network.multicastGroup();
+        return address(group != null ? group : DEFAULT_MULTICAST_GROUP);
     }
 
     private static InetAddress address(String literal) {

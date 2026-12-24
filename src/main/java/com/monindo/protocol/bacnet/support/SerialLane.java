@@ -4,6 +4,7 @@ import java.util.ArrayDeque;
 import java.util.Queue;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Runs tasks one at a time, in the order given, on a shared executor: one kind of application callback keeps its order
@@ -24,7 +25,7 @@ public final class SerialLane implements Executor {
         this.executor = executor;
     }
 
-    /** @throws RejectedExecutionException when the lane is full or the executor refuses work */
+    /** @throws RejectedExecutionException when the lane is full, or the executor refuses work or fails to take it */
     @Override
     public void execute(Runnable task) {
         synchronized (waiting) {
@@ -37,14 +38,22 @@ public final class SerialLane implements Executor {
             }
             draining = true;
         }
+        AtomicBoolean started = new AtomicBoolean();
         try {
-            executor.execute(this::drain);
-        } catch (RejectedExecutionException e) {
+            executor.execute(() -> {
+                started.set(true);
+                drain();
+            });
+        } catch (RuntimeException e) {
+            if (started.get()) {
+                // An inline executor: the drain has already ended, and what waits is for the next call.
+                throw new IllegalStateException("a callback failed", e);
+            }
             synchronized (waiting) {
                 draining = false;
-                waiting.clear(); // the executor is shut down: nothing will run
+                waiting.clear(); // the executor is shut down, or the application's executor is broken
             }
-            throw e;
+            throw new RejectedExecutionException("the callback executor took no work", e);
         }
     }
 

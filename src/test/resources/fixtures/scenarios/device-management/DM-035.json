@@ -1,0 +1,168 @@
+{
+ "implementations": [
+  "bacnet4j-br-prep"
+ ],
+ "id": "DM-035",
+ "area": "device-management",
+ "title": "A slow preparation before a restore (BACnet4J)",
+ "purpose": "A slow preparation before a restore (BACnet4J)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "restore-preparation-time"
+  },
+  {
+   "op": "reinit",
+   "state": 4,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 2
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,0",
+   "start": 0,
+   "count": 16
+  },
+  {
+   "op": "reinit",
+   "state": 4,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "reinit",
+   "state": 6,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "system-status"
+  },
+  {
+   "op": "sleep",
+   "seconds": 6
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,0",
+   "start": 0,
+   "count": 16
+  },
+  {
+   "op": "reinit",
+   "state": 6,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 2,
+   "req": "REQ-BR-001"
+  },
+  {
+   "path": "steps[1].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[3].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 2,
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[4].result.error_code",
+   "normative": false,
+   "eq": "configuration-in-progress",
+   "req": "REQ-BR-014"
+  },
+  {
+   "path": "steps[5].result.error_class",
+   "normative": true,
+   "eq": "device",
+   "req": "REQ-BR-011"
+  },
+  {
+   "path": "steps[5].result.error_code",
+   "normative": true,
+   "eq": "configuration-in-progress",
+   "req": "REQ-BR-011"
+  },
+  {
+   "path": "steps[6].result.error_class",
+   "normative": false,
+   "eq": "device",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[6].result.error_code",
+   "normative": false,
+   "eq": "configuration-in-progress",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[7].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 0,
+   "req": "REQ-BR-017"
+  },
+  {
+   "path": "steps[9].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 4,
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[10].result.kind",
+   "normative": true,
+   "eq": "complex-ack",
+   "req": "REQ-BR-003"
+  },
+  {
+   "path": "steps[11].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[12].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 0,
+   "req": "REQ-BR-012"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 3.0
+ },
+ "isolation": "fresh-server"
+}

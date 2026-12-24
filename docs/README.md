@@ -1,24 +1,47 @@
-# bacnet-java-common documentation
+# Documentation of bacnet-java-common
+
+Start with [Work with your first values](tutorials/first-values.md). Then use the how-to guides for a task, the
+reference for exact names and defaults, and the explanation to understand the design.
+
+## Tutorials
 
 | Page | Content |
 |---|---|
-| [bacnet/api.md](bacnet/api.md) | values, identifiers, exceptions and diagnostics types |
-| [bacnet/configuration.md](bacnet/configuration.md) | settings and limits with defaults |
-| [bacnet/use-typed-values.md](bacnet/use-typed-values.md) | read and write constructed values as Java records |
-| [bacnet/convert-values-to-json.md](bacnet/convert-values-to-json.md) | store or exchange values as JSON |
-| [bacnet/json-form.md](bacnet/json-form.md) | the JSON form, its limits and what the reader refuses |
-| [bacnet/read-and-write-ede-files.md](bacnet/read-and-write-ede-files.md) | exchange point lists as EDE files |
-| [bacnet/ede-format.md](bacnet/ede-format.md) | the EDE layout, what the reader refuses and its limits |
-| [bacnet/node.md](bacnet/node.md) | the node that a client and a server share |
-| [bacnet/anomaly-reports.md](bacnet/anomaly-reports.md) | the report line of a protocol anomaly, its fields and what it leaves out |
-| [bacnet/use-bacnet-ipv6.md](bacnet/use-bacnet-ipv6.md) | run the node on an IPv6 network |
-| [bacnet/register-foreign-device.md](bacnet/register-foreign-device.md) | reach a BACnet network on another subnet |
-| [bacnet/run-a-bbmd.md](bacnet/run-a-bbmd.md) | make the node the BBMD of its subnet |
-| [bacnet/set-the-network-number.md](bacnet/set-the-network-number.md) | tell other devices the number of the local network |
-| [bacnet/virtual-network.md](bacnet/virtual-network.md) | a network inside the application, its gateway node and its virtual devices |
-| [bacnet/add-a-data-link.md](bacnet/add-a-data-link.md) | a transport of your own, and tests without a network |
-| [bacnet/architecture.md](bacnet/architecture.md) | codecs, transports, transaction state machine |
-| [bacnet/dependency-licenses.md](bacnet/dependency-licenses.md) | licences of dependencies and build plugins |
+| [Work with your first values](tutorials/first-values.md) | Make a schedule, convert it to the generic form and to JSON, and see a refused value |
 
-Maintenance: each page describes the current code. Update a page when the public API, a default or a behaviour that
-it describes changes. `DocsConsistencyTest` checks that every page is indexed here and that its links resolve.
+## How-to guides
+
+| Page | Content |
+|---|---|
+| [Use typed values](how-to/use-typed-values.md) | Read and write constructed values as Java records |
+| [Convert values to JSON](how-to/convert-values-to-json.md) | Store or exchange values as JSON |
+| [Read and write EDE files](how-to/read-and-write-ede-files.md) | Exchange point lists as EDE files |
+| [Use BACnet/IPv6](how-to/use-bacnet-ipv6.md) | Run the node on an IPv6 network |
+| [Register as a foreign device](how-to/register-foreign-device.md) | Reach a BACnet network on another subnet |
+| [Run a BBMD](how-to/run-a-bbmd.md) | Make the node the BBMD of its subnet |
+| [Set the network number](how-to/set-the-network-number.md) | Tell other devices the number of the local network |
+| [Add a data link](how-to/add-a-data-link.md) | A transport of your own, and tests without a network |
+
+## Reference
+
+| Page | Content |
+|---|---|
+| [API](reference/api-overview.md) | Values, identifiers, exceptions and diagnostics types |
+| [Configuration](reference/configuration.md) | Settings and limits with defaults |
+| [JSON form of values](reference/json-form.md) | The JSON form, its limits and what the reader refuses |
+| [EDE file layout](reference/ede-format.md) | The EDE layout, what the reader refuses and its limits |
+| [Node reference](reference/node.md) | The node that a client and a server share |
+| [Anomaly reports](reference/anomaly-reports.md) | The report line of a protocol anomaly, its fields and what it leaves out |
+| [Virtual network reference](reference/virtual-network.md) | A network inside the application, its gateway node and its virtual devices |
+| [Dependency licences](reference/dependency-licenses.md) | Licences of dependencies and build plugins |
+
+## Explanation
+
+| Page | Content |
+|---|---|
+| [Architecture](explanation/architecture.md) | Codecs, transports, transaction state machine |
+
+## Maintenance
+
+Each page describes the current code. Update a page when the public API, a default or a behaviour that it describes
+changes. `DocsConsistencyTest` checks that every page is in this index and that its links resolve.

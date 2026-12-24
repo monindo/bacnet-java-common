@@ -1,0 +1,147 @@
+{
+ "implementations": [
+  "bacnet4j-br"
+ ],
+ "id": "DM-025",
+ "area": "device-management",
+ "title": "Restore: File_Size 0, write, end; revision and restore time (BACnet4J)",
+ "purpose": "Restore: File_Size 0, write, end; revision and restore time (BACnet4J)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "reinit",
+   "state": 4,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "write",
+   "object": "file,0",
+   "property": "file-size",
+   "value": {
+    "type": "unsigned",
+    "value": 0
+   }
+  },
+  {
+   "op": "read",
+   "object": "file,0",
+   "property": "file-size"
+  },
+  {
+   "op": "atomic-write-file",
+   "object": "file,0",
+   "start": 0,
+   "data_hex": "00ff"
+  },
+  {
+   "op": "create-object",
+   "object_type": "file"
+  },
+  {
+   "op": "reinit",
+   "state": 5,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "database-revision"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "last-restore-time"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[2].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 4,
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[3].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-018"
+  },
+  {
+   "path": "steps[4].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 0,
+   "req": "REQ-BR-018"
+  },
+  {
+   "path": "steps[5].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[6].result.error_code",
+   "normative": false,
+   "eq": "dynamic-creation-not-supported",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[7].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[9].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 0,
+   "req": "REQ-BR-016"
+  },
+  {
+   "path": "steps[10].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 2,
+   "req": "REQ-BR-016"
+  },
+  {
+   "path": "steps[11].result.decoded.value[0].constructed[0].value.year",
+   "normative": true,
+   "ne": null,
+   "req": "REQ-BR-016"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 3.0
+ },
+ "isolation": "fresh-server"
+}

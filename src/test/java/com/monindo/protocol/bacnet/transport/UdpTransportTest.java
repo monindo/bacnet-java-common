@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.monindo.protocol.bacnet.kb.Requirement;
+import com.monindo.protocol.bacnet.nettest.TestPorts;
 import java.io.IOException;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
@@ -60,6 +61,15 @@ class UdpTransportTest {
             assertThat(System.nanoTime() - end).as("condition reached in time").isNegative();
             TimeUnit.MILLISECONDS.sleep(5);
         }
+    }
+
+    @Test
+    void aSocketThatKeepsFailingIsRetriedAtAGrowingBoundedPace() {
+        assertThat(UdpTransport.retryDelayMillis(1)).isZero();
+        assertThat(UdpTransport.retryDelayMillis(2)).isEqualTo(10);
+        assertThat(UdpTransport.retryDelayMillis(3)).isEqualTo(20);
+        assertThat(UdpTransport.retryDelayMillis(9)).isEqualTo(1_000);
+        assertThat(UdpTransport.retryDelayMillis(Integer.MAX_VALUE)).isEqualTo(1_000);
     }
 
     @Test
@@ -145,6 +155,31 @@ class UdpTransportTest {
     }
 
     @Test
+    // An application that cancels its task must not close the socket that every request shares.
+    void anInterruptedSenderDoesNotCloseTheSocket() throws Exception {
+        try (UdpTransport a = UdpTransport.open(LOOPBACK, 0, (data, length, source) -> received.add(data), events,
+                UdpTransportTest::daemon);
+             UdpTransport b = UdpTransport.open(LOOPBACK, 0, (data, length, source) -> received.add(data), events,
+                     UdpTransportTest::daemon)) {
+            Thread.currentThread().interrupt();
+            boolean kept;
+            try {
+                a.send(new byte[] {1}, b.localAddress());
+            } finally {
+                kept = Thread.interrupted();
+            }
+            assertThat(kept).as("the interrupt status is kept for the caller").isTrue();
+            await(() -> received.size() == 1);
+
+            a.send(new byte[] {2}, b.localAddress());
+            await(() -> received.size() == 2);
+            b.send(new byte[] {3}, a.localAddress());
+            await(() -> received.size() == 3);
+            assertThat(errors).isEmpty();
+        }
+    }
+
+    @Test
     void openingChecksItsArguments() throws Exception {
         assertThatThrownBy(() -> UdpTransport.open(LOOPBACK, 0, null, events, UdpTransportTest::daemon))
                 .isInstanceOf(NullPointerException.class);
@@ -213,10 +248,7 @@ class UdpTransportTest {
     void broadcastSocketsHandWhatTheirFilterKeepsToTheReceiver() throws Exception {
         InetAddress second = InetAddress.getByName("127.0.0.2");
         InetAddress third = InetAddress.getByName("127.0.0.3");
-        int port;
-        try (DatagramSocket free = new DatagramSocket(0, LOOPBACK)) {
-            port = free.getLocalPort();
-        }
+        int port = TestPorts.udp();
         List<UdpTransport.BroadcastListener> listeners = List.of(
                 new UdpTransport.BroadcastListener(second, source -> true, true),
                 new UdpTransport.BroadcastListener(third, source -> false, true));
@@ -236,12 +268,6 @@ class UdpTransportTest {
         assertThat(errors).isEmpty();
     }
 
-    private static int freePort() throws IOException {
-        try (DatagramSocket free = new DatagramSocket(0, LOOPBACK)) {
-            return free.getLocalPort();
-        }
-    }
-
     private static List<UdpTransport.BroadcastListener> wildcard() throws IOException {
         return List.of(new UdpTransport.BroadcastListener(InetAddress.getByAddress(new byte[4]), source -> true, true));
     }
@@ -249,7 +275,7 @@ class UdpTransportTest {
     @Test
     @Requirement("REQ-BIP-009")
     void aWildcardListenerLeavesTheUnicastAddressExclusive() throws Exception {
-        int port = freePort();
+        int port = TestPorts.udp();
         try (UdpTransport t = UdpTransport.open(LOOPBACK, port, wildcard(), (data, length, source) -> received.add(data),
                 events, UdpTransportTest::daemon);
              DatagramSocket sender = new DatagramSocket(0, LOOPBACK);
@@ -269,7 +295,7 @@ class UdpTransportTest {
     @Requirement("REQ-BIP-009")
     @EnabledOnOs(OS.LINUX) // 127.0.0.x stand for a second interface and the two broadcast addresses.
     void aSecondInterfaceOfTheHostSharesThePortAndKeepsItsDirectedBroadcasts() throws Exception {
-        int port = freePort();
+        int port = TestPorts.udp();
         InetAddress any = InetAddress.getByAddress(new byte[4]);
         List<UdpTransport.BroadcastListener> first = List.of(
                 new UdpTransport.BroadcastListener(InetAddress.getByName("127.0.0.3"), source -> false, true),

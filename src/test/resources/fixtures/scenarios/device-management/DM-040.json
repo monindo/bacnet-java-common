@@ -1,0 +1,89 @@
+{
+ "implementations": [
+  "bacnet4j-br-prep"
+ ],
+ "id": "DM-040",
+ "area": "device-management",
+ "title": "An end-restore that is answered after the APDU timeout (BACnet4J)",
+ "purpose": "An end-restore that is answered after the APDU timeout (BACnet4J)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "reinit",
+   "state": 4,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 8
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "restore-completion-time"
+  },
+  {
+   "op": "reinit",
+   "state": 5,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 5
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[2].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 4,
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[3].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 2,
+   "req": "REQ-BR-001"
+  },
+  {
+   "path": "steps[4].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[6].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 0,
+   "req": "REQ-BR-012"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 2.0,
+  "retries": 3
+ },
+ "isolation": "fresh-server"
+}

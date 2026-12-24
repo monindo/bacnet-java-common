@@ -1,0 +1,254 @@
+{
+ "implementations": [
+  "bacnet4j-br-record"
+ ],
+ "id": "DM-033",
+ "area": "device-management",
+ "title": "Record access configuration file (BACnet4J, file list from the lab harness)",
+ "purpose": "Record access configuration file (BACnet4J, file list from the lab harness)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "reinit",
+   "state": 2,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "configuration-files",
+   "index": 0
+  },
+  {
+   "op": "read",
+   "object": "file,2",
+   "property": "file-access-method"
+  },
+  {
+   "op": "read",
+   "object": "file,2",
+   "property": "record-count"
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,2",
+   "start": 0,
+   "count": 5,
+   "record": true
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,2",
+   "start": 5,
+   "count": 5,
+   "record": true
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,2",
+   "start": 7,
+   "count": 1,
+   "record": true
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,2",
+   "start": 0,
+   "count": 10
+  },
+  {
+   "op": "reinit",
+   "state": 3,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "reinit",
+   "state": 4,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "write",
+   "object": "file,2",
+   "property": "record-count",
+   "value": {
+    "type": "unsigned",
+    "value": 0
+   }
+  },
+  {
+   "op": "atomic-write-file",
+   "object": "file,2",
+   "start": 0,
+   "records_hex": [
+    "7265636f72642d30"
+   ]
+  },
+  {
+   "op": "atomic-write-file",
+   "object": "file,2",
+   "start": -1,
+   "records_hex": [
+    "7265636f72642d31"
+   ]
+  },
+  {
+   "op": "read",
+   "object": "file,2",
+   "property": "record-count"
+  },
+  {
+   "op": "reinit",
+   "state": 5,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[2].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 2,
+   "req": "REQ-BR-013"
+  },
+  {
+   "path": "steps[3].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 0,
+   "req": "REQ-BR-003"
+  },
+  {
+   "path": "steps[4].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 7,
+   "req": "REQ-BR-003"
+  },
+  {
+   "path": "steps[5].result.decoded.records_hex",
+   "normative": true,
+   "eq": [
+    "7265636f72642d30",
+    "7265636f72642d31",
+    "7265636f72642d32",
+    "7265636f72642d33",
+    "7265636f72642d34"
+   ],
+   "req": "REQ-BR-003"
+  },
+  {
+   "path": "steps[5].result.decoded.end_of_file",
+   "normative": true,
+   "eq": false,
+   "req": "REQ-BR-003"
+  },
+  {
+   "path": "steps[6].result.decoded.records_hex",
+   "normative": true,
+   "eq": [
+    "7265636f72642d35",
+    "7265636f72642d36"
+   ],
+   "req": "REQ-BR-003"
+  },
+  {
+   "path": "steps[6].result.decoded.end_of_file",
+   "normative": true,
+   "eq": true,
+   "req": "REQ-BR-003"
+  },
+  {
+   "path": "steps[7].result.error_code",
+   "normative": false,
+   "eq": "invalid-file-start-position",
+   "req": "REQ-BR-003"
+  },
+  {
+   "path": "steps[8].result.error_code",
+   "normative": false,
+   "eq": "invalid-file-access-method",
+   "req": "REQ-BR-003"
+  },
+  {
+   "path": "steps[9].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-005"
+  },
+  {
+   "path": "steps[10].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[12].result.kind",
+   "normative": false,
+   "eq": "simple-ack",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[13].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[14].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[14].result.decoded.start",
+   "normative": true,
+   "eq": 1,
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[15].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 2,
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[16].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[17].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 0,
+   "req": "REQ-BR-016"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 3.0
+ },
+ "isolation": "fresh-server"
+}

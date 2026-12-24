@@ -1,0 +1,92 @@
+{
+ "implementations": [
+  "bacnet4j-br"
+ ],
+ "id": "DM-026",
+ "area": "device-management",
+ "title": "Backup_Failure_Timeout expiry during a backup (BACnet4J)",
+ "purpose": "Backup_Failure_Timeout expiry during a backup (BACnet4J)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "write",
+   "object": "device,${device}",
+   "property": "backup-failure-timeout",
+   "value": {
+    "type": "unsigned",
+    "value": 5
+   }
+  },
+  {
+   "op": "reinit",
+   "state": 2,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "sleep",
+   "seconds": 8
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "system-status"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-015"
+  },
+  {
+   "path": "steps[1].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[3].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 3,
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[5].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 0,
+   "req": "REQ-BR-015"
+  },
+  {
+   "path": "steps[6].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 0,
+   "req": "REQ-BR-017"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 3.0
+ },
+ "isolation": "fresh-server"
+}

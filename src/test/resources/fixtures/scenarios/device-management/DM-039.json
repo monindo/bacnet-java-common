@@ -1,0 +1,78 @@
+{
+ "implementations": [
+  "bacnet4j-br"
+ ],
+ "id": "DM-039",
+ "area": "device-management",
+ "title": "CreateObject for a File object during a restore (BACnet4J)",
+ "purpose": "CreateObject for a File object during a restore (BACnet4J)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "reinit",
+   "state": 4,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "create-object",
+   "object": "file,40"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "reinit",
+   "state": 6,
+   "password": "${dcc_password}"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[2].result.error_class",
+   "normative": false,
+   "eq": "object",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[2].result.error_code",
+   "normative": false,
+   "eq": "dynamic-creation-not-supported",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[3].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 4,
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[4].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 3.0
+ },
+ "isolation": "fresh-server"
+}

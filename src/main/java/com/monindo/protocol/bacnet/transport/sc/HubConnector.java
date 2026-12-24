@@ -212,7 +212,23 @@ public final class HubConnector implements AutoCloseable {
                     continue;
                 }
             }
-            attempt(toTry);
+            try {
+                attempt(toTry);
+            } catch (RuntimeException e) {
+                recover(toTry, e);
+            }
+        }
+    }
+
+    /** A defect during an attempt, a listener that throws for example, must not end the connector thread. */
+    private void recover(Target t, RuntimeException cause) {
+        synchronized (monitor) {
+            failed(t); // never retried in a tight loop
+        }
+        try {
+            listener.onFailure(-1, t.uri + ": connection attempt failed: " + cause.getClass().getSimpleName());
+        } catch (RuntimeException e) {
+            // the listener is what fails: there is no one left to tell
         }
     }
 
@@ -270,10 +286,10 @@ public final class HubConnector implements AutoCloseable {
             }
             return;
         }
-        listener.onHubStatus(hubStatus());
         if (old != null) {
             old.disconnect(); // the primary is back: the failover connection is closed
         }
+        listener.onHubStatus(hubStatus());
     }
 
     /** Called with the monitor held. */

@@ -8,8 +8,8 @@ import com.monindo.protocol.bacnet.BACnetTimeoutException;
 import com.monindo.protocol.bacnet.BroadcastDistributionEntry;
 import com.monindo.protocol.bacnet.ForeignDeviceEntry;
 import com.monindo.protocol.bacnet.kb.Requirement;
+import com.monindo.protocol.bacnet.nettest.TestPorts;
 import com.monindo.protocol.bacnet.node.internal.DefaultBACnetNode;
-import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.time.Duration;
@@ -26,12 +26,6 @@ class BbmdNodeTest {
     @AfterEach
     void close() {
         nodes.forEach(BACnetNode::close);
-    }
-
-    private static int freePort() throws Exception {
-        try (DatagramSocket s = new DatagramSocket(0, InetAddress.getLoopbackAddress())) {
-            return s.getLocalPort();
-        }
     }
 
     private static InetSocketAddress loopback(int port) {
@@ -54,7 +48,7 @@ class BbmdNodeTest {
     }
 
     private DefaultBACnetNode bbmd(int port, BbmdSettings.Builder settings) throws Exception {
-        return start(builder().port(port).broadcastPort(freePort())
+        return start(builder().port(port).broadcastPort(TestPorts.udp())
                 .bbmd(settings.entry(BroadcastDistributionEntry.unicast(loopback(port))).build()));
     }
 
@@ -65,7 +59,7 @@ class BbmdNodeTest {
     @Test
     @Requirement({"REQ-BIP-016", "REQ-BIP-017"})
     void isReadAndManagedByAnotherNode() throws Exception {
-        int port = freePort();
+        int port = TestPorts.udp();
         DefaultBACnetNode bbmd = bbmd(port, BbmdSettings.builder().acceptForeignDevices(2).allowRemoteDeletion());
         DefaultBACnetNode device = start(builder().port(0)
                 .foreignDevice(new ForeignDevice(loopback(port), Duration.ofSeconds(60))));
@@ -92,7 +86,7 @@ class BbmdNodeTest {
     @Test
     void managementOfNobodyTimesOut() throws Exception {
         DefaultBACnetNode manager = start(builder().port(0));
-        assertThatThrownBy(() -> get(manager.readDistributionTable(loopback(freePort()))))
+        assertThatThrownBy(() -> get(manager.readDistributionTable(loopback(TestPorts.udp()))))
                 .hasCauseInstanceOf(BACnetTimeoutException.class);
     }
 

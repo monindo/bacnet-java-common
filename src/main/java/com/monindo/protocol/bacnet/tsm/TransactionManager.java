@@ -26,7 +26,8 @@ import java.time.Duration;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -77,8 +78,12 @@ public final class TransactionManager {
     /** Header octets of a segmented confirmed request (PDU type, max segments/APDU, invoke id, seq, window, service). */
     private static final int SEGMENTED_REQUEST_HEADER = 6;
 
+    /** The peers without requests that are remembered because they did not answer. */
+    static final int MAX_IDLE_PEERS = 4096;
+
     private final Object lock = new Object();
-    private final Map<BACnetAddress, Peer> peers = new HashMap<>();
+    /** In the order of the first request, so that the oldest is found first. */
+    private final Map<BACnetAddress, Peer> peers = new LinkedHashMap<>();
     private final TsmLimits limits;
     private final DecodeLimits decodeLimits;
     private final Duration apduTimeout;
@@ -143,8 +148,12 @@ public final class TransactionManager {
             this.address = address;
         }
 
+        boolean unused() {
+            return inFlight == 0 && queue.isEmpty();
+        }
+
         boolean idle() {
-            return inFlight == 0 && queue.isEmpty() && consecutiveTimeouts == 0 && !open;
+            return unused() && consecutiveTimeouts == 0 && !open;
         }
     }
 
@@ -159,6 +168,8 @@ public final class TransactionManager {
         byte[] datagram;
         int attempts;
         ScheduledFuture<?> timer;
+        /** Names the current timer: one that already waits for the lock when it is replaced does nothing. */
+        long timerGeneration;
         boolean finished;
         // Segmented answer reassembly.
         ByteWriter reassembly;
@@ -183,16 +194,20 @@ public final class TransactionManager {
         }
     }
 
-    /** Actions decided under the lock, executed after it is released. */
+    /**
+     * Actions decided under the lock, executed after it is released. An action can add more: a send that fails adds
+     * the end of its transaction and the send of the next queued one to the list that is running. It does not run them
+     * on its own stack, so a link that fails under a full queue does not recurse once for each queued request.
+     */
     private static final class Actions {
-        final List<Runnable> list = new ArrayList<>(4);
+        private final ArrayDeque<Runnable> pending = new ArrayDeque<>(4);
 
         void add(Runnable r) {
-            list.add(r);
+            pending.add(r);
         }
 
         void run() {
-            for (Runnable r : list) {
+            for (Runnable r = pending.poll(); r != null; r = pending.poll()) {
                 r.run();
             }
         }
@@ -336,15 +351,15 @@ public final class TransactionManager {
                 ApduCodec.maxApduCode(limits.maxApduLengthAccepted()), id, 0, 0, tx.serviceChoice, tx.parameters);
         tx.datagram = Frames.unicast(p.address, true, request);
         Sender s = sender;
-        actions.add(() -> send(tx, s));
+        actions.add(() -> send(tx, s, actions));
     }
 
-    private void send(Transaction tx, Sender s) {
+    private void send(Transaction tx, Sender s, Actions actions) {
         synchronized (lock) {
-            if (tx.finished) {
-                return;
+            if (tx.finished || tx.reassembly != null) {
+                return; // finished, or the answer began to arrive before this retry
             }
-            tx.timer = schedule(() -> onTimeout(tx), apduTimeout);
+            arm(tx, apduTimeout);
         }
         try {
             if (s == null) {
@@ -353,8 +368,7 @@ public final class TransactionManager {
             s.send(tx.datagram, tx.peer.address);
             tx.owner.sent();
         } catch (IOException | RuntimeException e) {
-            tx.owner.sendFailed(tx.peer.address, e instanceof IOException io ? io : new IOException(e));
-            fail(tx, new BACnetTransportException("send failed", e));
+            sendFailed(tx, e, actions);
         }
     }
 
@@ -368,12 +382,9 @@ public final class TransactionManager {
         Sender s = sender;
         for (int i = tx.base; i < end; i++) {
             byte[] datagram = segmentFrame(tx, i);
-            actions.add(() -> sendSegment(tx, s, datagram));
+            actions.add(() -> sendSegment(tx, s, datagram, actions));
         }
-        if (tx.timer != null) {
-            tx.timer.cancel(false);
-        }
-        tx.timer = schedule(() -> onTimeout(tx), segmentTimeout);
+        arm(tx, segmentTimeout);
     }
 
     private byte[] segmentFrame(Transaction tx, int index) {
@@ -391,7 +402,7 @@ public final class TransactionManager {
         return datagram;
     }
 
-    private void sendSegment(Transaction tx, Sender s, byte[] datagram) {
+    private void sendSegment(Transaction tx, Sender s, byte[] datagram, Actions actions) {
         try {
             synchronized (lock) {
                 if (tx.finished) {
@@ -404,8 +415,7 @@ public final class TransactionManager {
             s.send(datagram, tx.peer.address);
             tx.owner.sent();
         } catch (IOException | RuntimeException e) {
-            tx.owner.sendFailed(tx.peer.address, e instanceof IOException io ? io : new IOException(e));
-            fail(tx, new BACnetTransportException("send failed", e));
+            sendFailed(tx, e, actions);
         } finally {
             if (tx.sensitive) {
                 Arrays.fill(datagram, (byte) 0);
@@ -440,10 +450,7 @@ public final class TransactionManager {
         if (progress && tx.base >= tx.segmentCount) {
             // Every segment acknowledged: wait for the answer.
             tx.sending = false;
-            if (tx.timer != null) {
-                tx.timer.cancel(false);
-            }
-            tx.timer = schedule(() -> onTimeout(tx), apduTimeout);
+            arm(tx, apduTimeout);
         } else if (progress) {
             // Positive: the next window; negative: resend from the segment after the one acknowledged.
             sendWindow(tx, actions);
@@ -466,19 +473,31 @@ public final class TransactionManager {
         finish(tx, new BACnetTimeoutException("segmented request stalled", tx.attempts), actions);
     }
 
-    private ScheduledFuture<?> schedule(Runnable task, Duration delay) {
+    /** Under the lock: starts the timer of a transaction, in place of the previous one. */
+    private void arm(Transaction tx, Duration delay) {
+        disarm(tx);
+        long mine = tx.timerGeneration;
         try {
-            return scheduler.schedule(task, delay.toNanos(), TimeUnit.NANOSECONDS);
+            tx.timer = scheduler.schedule(() -> onTimeout(tx, mine), delay.toNanos(), TimeUnit.NANOSECONDS);
         } catch (RejectedExecutionException e) {
             // Scheduler shut down: the client is closing; failAll() completes the transaction.
-            return null;
+            tx.timer = null;
         }
     }
 
-    private void onTimeout(Transaction tx) {
+    /** Under the lock: stops the timer of a transaction, also one that has fired and waits for the lock. */
+    private void disarm(Transaction tx) {
+        tx.timerGeneration++;
+        if (tx.timer != null) {
+            tx.timer.cancel(false);
+            tx.timer = null;
+        }
+    }
+
+    private void onTimeout(Transaction tx, long timer) {
         Actions actions = new Actions();
         synchronized (lock) {
-            if (tx.finished) {
+            if (tx.finished || timer != tx.timerGeneration) {
                 return;
             }
             if (tx.reassembly != null) {
@@ -492,7 +511,7 @@ public final class TransactionManager {
                 int attempt = tx.attempts;
                 Sender s = sender;
                 actions.add(() -> tx.owner.retry(tx.peer.address, attempt));
-                actions.add(() -> send(tx, s));
+                actions.add(() -> send(tx, s, actions));
             } else {
                 Peer p = tx.peer;
                 p.consecutiveTimeouts++;
@@ -633,10 +652,7 @@ public final class TransactionManager {
             finish(tx, new Ack(tx.reassembly.toByteArray()), actions);
             return;
         }
-        if (tx.timer != null) {
-            tx.timer.cancel(false);
-        }
-        tx.timer = schedule(() -> onTimeout(tx), segmentTimeout);
+        arm(tx, segmentTimeout);
     }
 
     private void overflow(Transaction tx, Actions actions) {
@@ -673,14 +689,12 @@ public final class TransactionManager {
         });
     }
 
-    private void fail(Transaction tx, BACnetException e) {
-        Actions actions = new Actions();
+    /** Fails a transaction whose datagram could not be sent; {@code actions} is the list that is running. */
+    private void sendFailed(Transaction tx, Exception e, Actions actions) {
+        tx.owner.sendFailed(tx.peer.address, e instanceof IOException io ? io : new IOException(e));
         synchronized (lock) {
-            if (!tx.finished) {
-                finish(tx, e, actions);
-            }
+            finish(tx, new BACnetTransportException("send failed", e), actions);
         }
-        actions.run();
     }
 
     /** Under the lock: marks the transaction finished, frees its slot, starts the next queued one, completes it. */
@@ -703,9 +717,7 @@ public final class TransactionManager {
     /** Under the lock: frees the transaction's resources and starts queued transactions. */
     private void release(Transaction tx, Actions actions) {
         tx.finished = true;
-        if (tx.timer != null) {
-            tx.timer.cancel(false);
-        }
+        disarm(tx);
         if (tx.sensitive) {
             // A send already in progress may go out zeroed: an invalid BVLC that the peer drops.
             Arrays.fill(tx.parameters, (byte) 0);
@@ -742,9 +754,28 @@ public final class TransactionManager {
         }
     }
 
+    /**
+     * Under the lock: forgets a peer without requests. A peer whose last requests timed out is kept for its circuit
+     * breaker, but at most {@value #MAX_IDLE_PEERS} of them: over that, the oldest is forgotten.
+     */
     private void removeIfIdle(Peer p) {
         if (p.idle()) {
             peers.remove(p.address);
+        } else if (p.unused() && peers.size() > MAX_IDLE_PEERS) {
+            // The peers passed over have requests, which the total limits bound.
+            for (Iterator<Peer> i = peers.values().iterator(); i.hasNext(); ) {
+                if (i.next().unused()) {
+                    i.remove();
+                    return;
+                }
+            }
+        }
+    }
+
+    /** Test hook: the peers remembered. */
+    int peers() {
+        synchronized (lock) {
+            return peers.size();
         }
     }
 

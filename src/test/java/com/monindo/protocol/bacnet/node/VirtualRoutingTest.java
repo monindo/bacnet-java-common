@@ -331,6 +331,33 @@ class VirtualRoutingTest {
     }
 
     @Test
+    void aGatewayThatCannotStartLeavesTheVirtualNetworkFree() throws Exception {
+        java.util.concurrent.atomic.AtomicBoolean broken = new java.util.concurrent.atomic.AtomicBoolean(true);
+        java.util.concurrent.ScheduledThreadPoolExecutor scheduler =
+                new java.util.concurrent.ScheduledThreadPoolExecutor(1) {
+                    @Override
+                    public java.util.concurrent.ScheduledFuture<?> scheduleAtFixedRate(Runnable task, long delay,
+                            long period, java.util.concurrent.TimeUnit unit) {
+                        if (broken.getAndSet(false)) {
+                            throw new java.util.concurrent.RejectedExecutionException("busy");
+                        }
+                        return super.scheduleAtFixedRate(task, delay, period, unit);
+                    }
+                };
+        try (VirtualNetwork other = VirtualNetwork.builder(2002).build();
+             BACnetNode node = BACnetNode.builder().bindAddress(LOOPBACK).port(0).broadcastAddress(LOOPBACK)
+                     .broadcastPort(wire.getLocalPort()).networkNumber(101).routeTo(other).scheduler(scheduler)
+                     .device(4200, "second gateway").vendor(999, "test").build()) {
+            assertThatThrownBy(node::start).isInstanceOf(BACnetTransportException.class);
+            assertThat(node.isRunning()).isFalse();
+            node.start();
+            assertThat(node.isRunning()).isTrue();
+        } finally {
+            scheduler.shutdownNow();
+        }
+    }
+
+    @Test
     void checksTheBuilderOptions() {
         assertThatThrownBy(() -> BACnetNode.builder().bindAddress(LOOPBACK).routeTo(network).device(1, "x")
                 .vendor(1, "x").build()).isInstanceOf(IllegalStateException.class);

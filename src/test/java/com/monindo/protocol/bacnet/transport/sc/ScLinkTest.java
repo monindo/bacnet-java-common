@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import com.monindo.protocol.bacnet.BACnetAddress;
 import com.monindo.protocol.bacnet.kb.Hex;
 import com.monindo.protocol.bacnet.kb.Requirement;
+import com.monindo.protocol.bacnet.nettest.TestPorts;
 import com.monindo.protocol.bacnet.sctest.TestPki;
 import com.monindo.protocol.bacnet.sctest.TestScHub;
 import com.monindo.protocol.bacnet.transport.Bvlc;
@@ -238,10 +239,7 @@ class ScLinkTest {
     @Test
     @Requirement({"REQ-SC-015", "REQ-SC-016"})
     void theWaitBetweenAttemptsDoublesFromTheMinimumAndStopsAtTheMaximum() throws Exception {
-        int freePort;
-        try (var s = new java.net.ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
-            freePort = s.getLocalPort();
-        }
+        int freePort = TestPorts.tcp();
         Probe a = new Probe();
         node(settings(freePort, null, null, UUID.randomUUID(), 200, 800, 60_000), a);
         await("six attempts", () -> a.failureTimes.size() >= 6, 15_000);
@@ -260,10 +258,7 @@ class ScLinkTest {
     @Test
     @Requirement({"REQ-SC-017", "REQ-SC-018"})
     void theNodeUsesTheFailoverHubAndGoesBackToThePrimaryWhenItReturns() throws Exception {
-        int primaryPort;
-        try (var s = new java.net.ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
-            primaryPort = s.getLocalPort();
-        }
+        int primaryPort = TestPorts.tcp();
         TestScHub failover = track(new TestScHub(hubTls));
         Probe a = new Probe();
         ScLink n = node(settings(primaryPort, failover.port(), null, UUID.randomUUID(), 200, 800, 60_000), a);
@@ -273,12 +268,6 @@ class ScLinkTest {
         await("back on the primary", () -> n.hubStatus() == 1, 15_000);
         assertThat(primary.connected()).hasSize(1);
         await("failover connection closed", () -> failover.connected().isEmpty(), 10_000);
-    }
-
-    private static int freePort() throws IOException {
-        try (var s = new java.net.ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
-            return s.getLocalPort();
-        }
     }
 
     @Test
@@ -301,7 +290,7 @@ class ScLinkTest {
     @Test
     @Requirement("REQ-SC-016")
     void theBackoffIsResetByAConnectionThatLastedLongerThanTheMaximum() throws Exception {
-        int port = freePort();
+        int port = TestPorts.tcp();
         Probe a = new Probe();
         ScLink n = node(settings(port, null, null, UUID.randomUUID(), 200, 800, 60_000), a);
         await("the back-off has reached the cap", () -> a.failureTimes.size() >= 4, 15_000); // 200, 400, 800
@@ -318,8 +307,8 @@ class ScLinkTest {
     @Test
     @Requirement({"REQ-SC-016", "REQ-SC-017"})
     void withBothHubsDownTheNodeAlternatesBacksOffPerHubAndRecovers() throws Exception {
-        int primaryPort = freePort();
-        int failoverPort = freePort();
+        int primaryPort = TestPorts.tcp();
+        int failoverPort = TestPorts.tcp();
         Probe a = new Probe();
         ScLink n = node(settings(primaryPort, failoverPort, null, UUID.randomUUID(), 200, 800, 60_000), a);
         await("both hubs attempted several times", () -> a.failureTimes.size() >= 10, 20_000);

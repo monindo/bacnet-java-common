@@ -1,0 +1,159 @@
+{
+ "implementations": [
+  "bacnet-stack-br"
+ ],
+ "id": "DM-036",
+ "area": "device-management",
+ "title": "Restore after the configuration file object was deleted (bacnet-stack)",
+ "purpose": "Restore after the configuration file object was deleted (bacnet-stack)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "reinit",
+   "state": 2,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,1",
+   "start": 0,
+   "count": 1455
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,1",
+   "start": 1455,
+   "count": 1455
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,1",
+   "start": 2910,
+   "count": 1455
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,1",
+   "start": 4365,
+   "count": 1455
+  },
+  {
+   "op": "reinit",
+   "state": 3,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "delete-object",
+   "object": "file,1"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "configuration-files",
+   "index": 1
+  },
+  {
+   "op": "reinit",
+   "state": 4,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "create-object",
+   "object": "file,1"
+  },
+  {
+   "op": "atomic-write-file",
+   "object": "file,1",
+   "start": 0,
+   "data_hex": "00"
+  },
+  {
+   "op": "reinit",
+   "state": 5,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[6].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-005"
+  },
+  {
+   "path": "steps[7].result.kind",
+   "normative": false,
+   "eq": "simple-ack",
+   "req": "REQ-BR-013"
+  },
+  {
+   "path": "steps[8].result.decoded.value[0].value",
+   "normative": false,
+   "eq": {
+    "type": "file",
+    "instance": 1
+   },
+   "req": "REQ-BR-013"
+  },
+  {
+   "path": "steps[9].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[10].result.kind",
+   "normative": true,
+   "eq": "complex-ack",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[11].result.error_code",
+   "normative": false,
+   "eq": "file-access-denied",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[12].result.kind",
+   "normative": false,
+   "eq": "simple-ack",
+   "req": "REQ-BR-007"
+  },
+  {
+   "path": "steps[14].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 0,
+   "req": "REQ-BR-023"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 3.0
+ },
+ "isolation": "fresh-server"
+}

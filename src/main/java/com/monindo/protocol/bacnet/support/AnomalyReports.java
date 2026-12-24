@@ -445,7 +445,13 @@ public final class AnomalyReports {
         j.field(name, sb.toString());
     }
 
-    static String version(Class<?> c) {
+    /**
+     * The version of the module or of the jar that holds a class.
+     *
+     * @param c a class of the library
+     * @return the version, or {@code unknown} when neither the module nor the jar gives one
+     */
+    public static String version(Class<?> c) {
         ModuleDescriptor d = c.getModule().getDescriptor();
         String v = d != null && d.version().isPresent() ? d.version().get().toString() : null;
         if (v == null) {

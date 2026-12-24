@@ -4,11 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.monindo.protocol.bacnet.ErrorCode;
+import com.monindo.protocol.bacnet.nettest.TestPorts;
 import com.monindo.protocol.bacnet.sctest.TestPki;
 import com.monindo.protocol.bacnet.sctest.TestScHub;
-import java.io.IOException;
 import java.net.InetSocketAddress;
-import java.net.ServerSocket;
 import java.net.URI;
 import java.time.Duration;
 import java.time.Instant;
@@ -63,12 +62,6 @@ class ScConnectionStatusTest {
         return t;
     }
 
-    private static int closedPort() throws IOException {
-        try (ServerSocket s = new ServerSocket(0)) {
-            return s.getLocalPort();
-        }
-    }
-
     private static ScSettings settings(int primary, Integer failover) {
         return new ScSettings(URI.create("wss://127.0.0.1:" + primary),
                 failover == null ? null : URI.create("wss://127.0.0.1:" + failover), UUID.randomUUID(), null, nodeTls,
@@ -117,7 +110,7 @@ class ScConnectionStatusTest {
     @Test
     void anUnreachablePrimaryFailsToConnectWithTheSpecificCodeWhileTheFailoverIsUsed() throws Exception {
         TestScHub failover = track(new TestScHub(hubTls));
-        ScLink link = node(settings(closedPort(), failover.port()));
+        ScLink link = node(settings(TestPorts.tcp(), failover.port()));
         await("failover connected", () -> link.failoverHubStatus().state() == ScConnectionStatus.CONNECTED);
         ScConnectionStatus primary = link.primaryHubStatus();
         assertThat(primary.state()).isEqualTo(ScConnectionStatus.FAILED_TO_CONNECT);

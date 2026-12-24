@@ -1,0 +1,179 @@
+{
+ "implementations": [
+  "bacnet-stack-br"
+ ],
+ "id": "DM-015",
+ "area": "device-management",
+ "title": "Restore of a damaged and of an empty file (bacnet-stack)",
+ "purpose": "Restore of a damaged and of an empty file (bacnet-stack)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "write",
+   "object": "analog-value,1",
+   "property": "present-value",
+   "value": {
+    "type": "real",
+    "value": 55.0
+   }
+  },
+  {
+   "op": "reinit",
+   "state": 4,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "atomic-write-file",
+   "object": "file,1",
+   "start": 0,
+   "data_hex": "00112233445566778899"
+  },
+  {
+   "op": "reinit",
+   "state": 5,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "read",
+   "object": "analog-value,1",
+   "property": "present-value"
+  },
+  {
+   "op": "reinit",
+   "state": 4,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "write",
+   "object": "file,1",
+   "property": "file-size",
+   "value": {
+    "type": "unsigned",
+    "value": 100
+   }
+  },
+  {
+   "op": "write",
+   "object": "file,1",
+   "property": "file-size",
+   "value": {
+    "type": "unsigned",
+    "value": 0
+   }
+  },
+  {
+   "op": "read",
+   "object": "file,1",
+   "property": "file-size"
+  },
+  {
+   "op": "reinit",
+   "state": 5,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "read",
+   "object": "analog-value,1",
+   "property": "present-value"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[1].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[2].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[3].result.kind",
+   "normative": false,
+   "eq": "simple-ack",
+   "req": "REQ-BR-007"
+  },
+  {
+   "path": "steps[5].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 6,
+   "req": "REQ-BR-023"
+  },
+  {
+   "path": "steps[6].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 55.0,
+   "req": "REQ-BR-023"
+  },
+  {
+   "path": "steps[7].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[8].result.error_code",
+   "normative": false,
+   "eq": "write-access-denied",
+   "req": "REQ-BR-018"
+  },
+  {
+   "path": "steps[9].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-018"
+  },
+  {
+   "path": "steps[10].result.decoded.value[0].value",
+   "normative": true,
+   "eq": 0,
+   "req": "REQ-BR-018"
+  },
+  {
+   "path": "steps[11].result.kind",
+   "normative": false,
+   "eq": "simple-ack",
+   "req": "REQ-BR-007"
+  },
+  {
+   "path": "steps[12].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 0,
+   "req": "REQ-BR-023"
+  },
+  {
+   "path": "steps[13].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 55.0,
+   "req": "REQ-BR-023"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 3.0
+ },
+ "isolation": "fresh-server"
+}

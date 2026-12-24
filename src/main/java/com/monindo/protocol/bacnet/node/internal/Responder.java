@@ -56,14 +56,14 @@ final class Responder {
     Responder(NodeSettings settings, DecodeLimits decodeLimits, BooleanSupplier hasClient, Output output) {
         this.identity = settings.identity();
         this.decodeLimits = decodeLimits;
-        this.replies = new RateLimiter(settings.maxRepliesPerSecond());
-        this.iAm = new RateLimiter(settings.maxIAmPerSecond());
+        this.replies = new RateLimiter(settings.rates().maxRepliesPerSecond());
+        this.iAm = new RateLimiter(settings.rates().maxIAmPerSecond());
         this.output = output;
         ObjectIdentifier self = ObjectIdentifier.of(ObjectType.DEVICE, identity.instance());
         boolean[] types = new boolean[(int) ObjectType.DEVICE.value() + 1];
         types[(int) ObjectType.DEVICE.value()] = true;
         this.device = new DeviceModel(new DeviceModel.Settings(identity, DeviceModel.NO_SEGMENTATION, 0,
-                settings.segmentTimeout(), settings.apduTimeout(), settings.retries(),
+                settings.timers().segmentTimeout(), settings.timers().apduTimeout(), settings.timers().retries(),
                 settings.secureConnect() == null ? null : settings.secureConnect().deviceUuid()),
                 () -> List.of(self),
                 () -> DeviceModel.services(hasClient.getAsBoolean(), SERVICES_EXECUTED),

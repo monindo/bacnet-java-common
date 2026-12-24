@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import com.monindo.protocol.bacnet.BACnetAddress;
 import com.monindo.protocol.bacnet.kb.Hex;
 import com.monindo.protocol.bacnet.kb.Requirement;
+import com.monindo.protocol.bacnet.nettest.TestPorts;
 import com.monindo.protocol.bacnet.sctest.TestPki;
 import com.monindo.protocol.bacnet.sctest.TestScHub;
 import com.monindo.protocol.bacnet.transport.Bvlc;
@@ -13,7 +14,6 @@ import com.monindo.protocol.bacnet.transport.BvlcCodec;
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.net.InetAddress;
-import java.net.ServerSocket;
 import java.net.URI;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -359,10 +359,7 @@ class DirectConnectionsTest {
     @Requirement({"REQ-SC-028", "REQ-SC-032", "SEC-ERR-002"})
     void aListenerThatCannotBeReachedLeavesTheHubPathWorking() throws Exception {
         TestScHub hub = track(new TestScHub(hubTls));
-        int dead;
-        try (ServerSocket s = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
-            dead = s.getLocalPort();
-        }
+        int dead = TestPorts.tcp();
         Probe a = new Probe();
         Probe b = new Probe();
         // ws:// is never dialled; the wss:// one is refused: the hub is all that is left

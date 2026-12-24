@@ -15,6 +15,7 @@ import com.monindo.protocol.bacnet.node.internal.DefaultBACnetNode;
 import com.monindo.protocol.bacnet.node.internal.DefaultVirtualNetwork;
 import com.monindo.protocol.bacnet.node.internal.DeviceIdentity;
 import com.monindo.protocol.bacnet.node.internal.NodeSettings;
+import com.monindo.protocol.bacnet.support.AnomalyReports;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.time.Duration;
@@ -179,8 +180,8 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
         private int vendorId = -1;
         private String vendorName = "";
         private String modelName = "bacnet-node";
-        private String firmwareRevision = "0.1.0";
-        private String applicationSoftwareVersion = "0.1.0";
+        private String firmwareRevision = AnomalyReports.version(BACnetNode.class);
+        private String applicationSoftwareVersion = AnomalyReports.version(BACnetNode.class);
         private String description;
         private String location;
         private Duration apduTimeout = Duration.ofSeconds(3);
@@ -451,7 +452,7 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
         }
 
         /**
-         * Sets the Firmware_Revision of the Device object.
+         * Sets the Firmware_Revision of the Device object. By default, the version of this library.
          *
          * @param revision the revision, up to 255 characters
          * @return this builder
@@ -463,7 +464,7 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
         }
 
         /**
-         * Sets the Application_Software_Version of the Device object.
+         * Sets the Application_Software_Version of the Device object. By default, the version of this library.
          *
          * @param version the version, up to 255 characters
          * @return this builder
@@ -667,14 +668,23 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
                 identity = new DeviceIdentity(instance, name, vendorId, vendorName, modelName, firmwareRevision,
                         applicationSoftwareVersion, description, location);
             }
-            return new DefaultBACnetNode(new NodeSettings(NodeSettings.literal(bindAddress), port,
-                    NodeSettings.literal(ipv6 ? multicastGroup : broadcastAddress),
-                    NodeSettings.broadcastPort(broadcastPort, port), secureConnect, identity, apduTimeout, retries,
-                    segmentTimeout != null ? segmentTimeout : apduTimeout, limits.toTsmLimits(),
-                    limits.maxRepliesPerSecond(), limits.maxIAmPerSecond(), limits.maxDiagnosticEventsPerSecond(),
-                    callbackExecutor, scheduler, threadFactory, diagnosticListener, "bacnet-node-", anomalyReports),
+            NodeSettings settings = new NodeSettings(
+                    new NodeSettings.Network(NodeSettings.literal(bindAddress), port,
+                            NodeSettings.literal(broadcastAddress), NodeSettings.broadcastPort(broadcastPort, port),
+                            NodeSettings.literal(multicastGroup)),
+                    new NodeSettings.Timers(apduTimeout, retries,
+                            segmentTimeout != null ? segmentTimeout : apduTimeout),
+                    new NodeSettings.Execution(callbackExecutor, scheduler, threadFactory, diagnosticListener,
+                            anomalyReports),
+                    secureConnect, identity, limits.toTsmLimits(), rates(), "bacnet-node-");
+            return new DefaultBACnetNode(settings,
                     dataLink,
                     foreignDevice, bbmd, networkNumber, routeTo, null, null);
+        }
+
+        private NodeSettings.Rates rates() {
+            return new NodeSettings.Rates(limits.maxRepliesPerSecond(), limits.maxIAmPerSecond(),
+                    limits.maxDiagnosticEventsPerSecond());
         }
 
         private BACnetNode buildVirtual() {
@@ -689,13 +699,16 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
             DeviceIdentity identity = new DeviceIdentity(instance, name, vendorId, vendorName, modelName,
                     firmwareRevision, applicationSoftwareVersion, description, location);
             DefaultVirtualNetwork vn = (DefaultVirtualNetwork) virtualNetwork;
-            return new DefaultBACnetNode(new NodeSettings(null, port, null, NodeSettings.broadcastPort(broadcastPort,
-                    port), null, identity, apduTimeout, retries, segmentTimeout != null ? segmentTimeout : apduTimeout,
-                    limits.toTsmLimits(), limits.maxRepliesPerSecond(), limits.maxIAmPerSecond(),
-                    limits.maxDiagnosticEventsPerSecond(),
-                    callbackExecutor != null ? callbackExecutor : vn.sharedCallbackExecutor(),
-                    scheduler != null ? scheduler : vn.sharedScheduler(), threadFactory, diagnosticListener,
-                    "bacnet-vnode-", anomalyReports), null, null, null, 0, null, virtualNetwork, virtualMac);
+            NodeSettings settings = new NodeSettings(
+                    new NodeSettings.Network(null, port, null, NodeSettings.broadcastPort(broadcastPort, port), null),
+                    new NodeSettings.Timers(apduTimeout, retries,
+                            segmentTimeout != null ? segmentTimeout : apduTimeout),
+                    new NodeSettings.Execution(
+                            callbackExecutor != null ? callbackExecutor : vn.sharedCallbackExecutor(),
+                            scheduler != null ? scheduler : vn.sharedScheduler(), threadFactory, diagnosticListener,
+                            anomalyReports),
+                    null, identity, limits.toTsmLimits(), rates(), "bacnet-vnode-");
+            return new DefaultBACnetNode(settings, null, null, null, 0, null, virtualNetwork, virtualMac);
         }
 
         private static InetAddress ipv4(InetAddress address) {

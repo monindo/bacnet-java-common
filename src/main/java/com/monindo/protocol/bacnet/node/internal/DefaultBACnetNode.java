@@ -13,14 +13,9 @@ import com.monindo.protocol.bacnet.CommunicationState;
 import com.monindo.protocol.bacnet.DeviceIdentifier;
 import com.monindo.protocol.bacnet.Segmentation;
 import com.monindo.protocol.bacnet.apdu.Apdu;
-import com.monindo.protocol.bacnet.apdu.ApduCodec;
-import com.monindo.protocol.bacnet.apdu.ServiceChoice;
-import com.monindo.protocol.bacnet.codec.ByteReader;
 import com.monindo.protocol.bacnet.codec.DecodeException;
 import com.monindo.protocol.bacnet.codec.DecodeLimits;
 import com.monindo.protocol.bacnet.diagnostics.DiagnosticEvent.Kind;
-import com.monindo.protocol.bacnet.network.Npdu;
-import com.monindo.protocol.bacnet.network.NpduCodec;
 import com.monindo.protocol.bacnet.node.BACnetNode;
 import com.monindo.protocol.bacnet.node.BbmdSettings;
 import com.monindo.protocol.bacnet.node.ForeignDevice;
@@ -34,7 +29,6 @@ import com.monindo.protocol.bacnet.transport.BipTables;
 import com.monindo.protocol.bacnet.transport.Bvlc;
 import com.monindo.protocol.bacnet.transport.BvlcCodec;
 import com.monindo.protocol.bacnet.transport.Link;
-import com.monindo.protocol.bacnet.transport.UdpTransport;
 import com.monindo.protocol.bacnet.transport.sc.ScLink;
 import com.monindo.protocol.bacnet.transport.sc.ScSettings;
 import com.monindo.protocol.bacnet.tsm.TransactionManager;
@@ -47,7 +41,6 @@ import java.net.Inet4Address;
 import java.net.Inet6Address;
 import java.net.InetSocketAddress;
 import java.net.UnknownHostException;
-import java.security.GeneralSecurityException;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.ArrayList;
@@ -61,7 +54,6 @@ import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.LongAdder;
 
 /**
@@ -79,6 +71,7 @@ public final class DefaultBACnetNode implements BACnetNode {
     private static final int CALLBACK_THREADS = 4;
 
     private final NodeSettings settings;
+    private final LinkSetup links;
     /** The application's data link, or {@code null}. */
     private final DataLink dataLink;
     private final DecodeLimits decodeLimits;
@@ -108,10 +101,8 @@ public final class DefaultBACnetNode implements BACnetNode {
     private final VirtualNetwork virtualNetwork;
     /** The MAC of a virtual node on its virtual network, or {@code null}. */
     private final byte[] virtualMac;
-    /** {@code null} unless the settings ask for anomaly reports. */
-    private final AnomalyReports anomalies;
-    /** The frame that this receive thread handles, for an anomaly report. */
-    private final ThreadLocal<Received> receiving = new ThreadLocal<>();
+    private final FrameReports reports;
+    private final ReceivePath receivePath;
     /** One event a minute for a peer that keeps being refused or discarded. */
     private final RepeatGate repeats = new RepeatGate();
     /** Guards the link and the roles; never taken on a receive thread. */
@@ -164,10 +155,10 @@ public final class DefaultBACnetNode implements BACnetNode {
         this.dataLink = dataLink;
         this.decodeLimits = new DecodeLimits(settings.tsmLimits().maxNestingDepth(),
                 settings.tsmLimits().maxDecodedValues());
-        this.threadFactory = settings.threadFactory() != null ? settings.threadFactory()
+        this.threadFactory = settings.execution().threadFactory() != null ? settings.execution().threadFactory()
                 : new DaemonThreads(settings.threadPrefix());
-        if (settings.scheduler() != null) {
-            this.scheduler = settings.scheduler();
+        if (settings.execution().scheduler() != null) {
+            this.scheduler = settings.execution().scheduler();
             this.ownedScheduler = null;
         } else {
             ScheduledThreadPoolExecutor s = new ScheduledThreadPoolExecutor(1, threadFactory);
@@ -176,8 +167,8 @@ public final class DefaultBACnetNode implements BACnetNode {
             this.scheduler = s;
             this.ownedScheduler = s;
         }
-        if (settings.callbackExecutor() != null) {
-            this.callbackExecutor = settings.callbackExecutor();
+        if (settings.execution().callbackExecutor() != null) {
+            this.callbackExecutor = settings.execution().callbackExecutor();
             this.ownedCallbackExecutor = null;
         } else {
             ThreadPoolExecutor e = new ThreadPoolExecutor(CALLBACK_THREADS, CALLBACK_THREADS, 0, TimeUnit.MILLISECONDS,
@@ -185,22 +176,24 @@ public final class DefaultBACnetNode implements BACnetNode {
             this.callbackExecutor = e;
             this.ownedCallbackExecutor = e;
         }
-        this.diagnostics = new Diagnostics(settings.diagnosticListener(), callbackExecutor,
+        this.diagnostics = new Diagnostics(settings.execution().diagnosticListener(), callbackExecutor,
                 suppressedEvents::increment, () -> { },
-                settings.maxDiagnosticEventsPerSecond());
-        this.transactions = new TransactionManager(settings.tsmLimits(), settings.apduTimeout(),
-                settings.segmentTimeout(), settings.retries(), scheduler, callbackExecutor, new DefaultEvents());
+                settings.rates().maxDiagnosticEventsPerSecond());
+        this.transactions = new TransactionManager(settings.tsmLimits(), settings.timers().apduTimeout(),
+                settings.timers().segmentTimeout(), settings.timers().retries(), scheduler, callbackExecutor, new DefaultEvents());
         this.responder = settings.identity() == null ? null
                 : new Responder(settings, decodeLimits, () -> client != null, new ResponderOutput());
-        this.foreign = foreignDevice == null ? null : new ForeignRegistration(foreignDevice, settings.apduTimeout(),
-                settings.retries(), scheduler, new RegistrationOutput());
+        this.foreign = foreignDevice == null ? null : new ForeignRegistration(foreignDevice, settings.timers().apduTimeout(),
+                settings.timers().retries(), scheduler, new RegistrationOutput());
         this.bbmd = bbmdSettings == null || settings.ipv6() ? null
                 : new Bbmd(bbmdSettings, new BbmdOutput(), System::nanoTime);
         this.bbmdSettings6 = settings.ipv6() ? bbmdSettings : null;
         this.tables6 = bbmdSettings6 == null ? null : new BbmdTables(bbmdSettings6,
                 (kind, peer, detail) -> primary().drop(kind, Bbmd.peer(peer), detail), System::nanoTime);
+        this.links = new LinkSetup(settings, scheduler, this.threadFactory, foreign, bbmd, bbmdSettings6, tables6,
+                new LinkHost());
         this.distributionTable = bbmdSettings == null ? List.of() : bbmdSettings.distributionTable();
-        this.management = new BvlcRequests(settings.apduTimeout(), settings.retries(), scheduler, callbackExecutor,
+        this.management = new BvlcRequests(settings.timers().apduTimeout(), settings.timers().retries(), scheduler, callbackExecutor,
                 this::sendBip);
         this.virtualNetwork = virtualNetwork;
         if (virtualNetwork != null && settings.identity() == null) {
@@ -214,9 +207,12 @@ public final class DefaultBACnetNode implements BACnetNode {
             throw new IllegalStateException("routeTo(..) needs networkNumber(..)");
         }
         this.router = routeTo == null ? null : new Router(new RouterHost(), (DefaultVirtualNetwork) routeTo);
-        this.anomalies = settings.anomalyReports() ? new AnomalyReports(callbackExecutor,
+        this.reports = new FrameReports(settings.execution().anomalyReports() ? new AnomalyReports(callbackExecutor,
                 AnomalyReports.systemLogger(), Map.of("decodeMaxDepth", decodeLimits.maxDepth(),
-                "decodeMaxValues", decodeLimits.maxValues()), System::nanoTime) : null;
+                "decodeMaxValues", decodeLimits.maxValues()), System::nanoTime) : null);
+        this.receivePath = new ReceivePath(new ReceiveState(), new ReceivePath.Parts(settings, foreign, bbmd, router,
+                dataLink != null, virtualNetwork != null, network, responder, management, transactions, repeats,
+                reports));
         diagnostics.reporter(this::reported);
     }
 
@@ -234,13 +230,15 @@ public final class DefaultBACnetNode implements BACnetNode {
             Link t = opener != null ? opener.open(this)
                     : virtualNetwork != null ? openVirtual()
                     : dataLink != null ? openDataLink()
-                    : settings.secureConnect() != null ? openSecureConnect() : settings.ipv6() ? openIp6() : openUdp();
+                    : settings.secureConnect() != null ? links.openSecureConnect()
+                    : settings.ipv6() ? links.openIp6() : links.openUdp();
             link = t;
             Link app = t;
             if (router != null) {
                 try {
                     router.start();
                 } catch (IOException | RuntimeException e) {
+                    router.stop(); // leaves the virtual network, so that a later start can join it
                     link = null;
                     t.close();
                     primary().openFailed();
@@ -558,7 +556,7 @@ public final class DefaultBACnetNode implements BACnetNode {
         }
         Ipv4Port known = ipv4;
         if (known == null) {
-            known = localAddress().map(a -> Ipv4Port.of(a, settings.broadcastAddress())).orElse(null);
+            known = localAddress().map(a -> Ipv4Port.of(a, settings.network().broadcastAddress())).orElse(null);
             ipv4 = known; // the interfaces are listed once per start
         }
         return Optional.ofNullable(known);
@@ -666,8 +664,7 @@ public final class DefaultBACnetNode implements BACnetNode {
         public void deliverLocal(byte[] npdu, boolean broadcast) {
             byte[] datagram = BvlcCodec.wrap(broadcast ? Bvlc.ORIGINAL_BROADCAST_NPDU : Bvlc.ORIGINAL_UNICAST_NPDU,
                     npdu);
-            handle(datagram, datagram.length, BACnetAddress.link(DefaultVirtualNetwork.ROUTER_ADDRESS), true, false,
-                    true);
+            receivePath.deliverRouted(datagram, BACnetAddress.link(DefaultVirtualNetwork.ROUTER_ADDRESS));
         }
 
         @Override
@@ -800,26 +797,6 @@ public final class DefaultBACnetNode implements BACnetNode {
 
     // ---- links --------------------------------------------------------------------------------------------------
 
-    private Link openUdp() throws BACnetTransportException {
-        try {
-            UdpTransport udp = UdpTransport.open(settings.bind(), settings.port(), this::onDatagram,
-                    new TransportEvents(), threadFactory);
-            try {
-                BipLink bip = new BipLink(udp, new InetSocketAddress(broadcastAddress(), settings.broadcastPort()));
-                if (bbmd != null) {
-                    return new BbmdLink(bip, bbmd);
-                }
-                return foreign == null ? bip : new ForeignDeviceLink(bip, foreign.bbmd());
-            } catch (IOException | RuntimeException e) {
-                udp.close();
-                throw e;
-            }
-        } catch (IOException | RuntimeException e) {
-            primary().openFailed();
-            throw new BACnetTransportException("cannot bind UDP port " + settings.port(), e);
-        }
-    }
-
     /** Family checks that apply to every builder: a node is on BACnet/IP or on BACnet/IPv6, never both. */
     private static void checkFamily(NodeSettings settings, ForeignDevice foreignDevice, BbmdSettings bbmd) {
         boolean ipv6 = settings.ipv6();
@@ -837,122 +814,6 @@ public final class DefaultBACnetNode implements BACnetNode {
         }
     }
 
-    private Link openIp6() throws BACnetTransportException {
-        try {
-            int port = settings.port();
-            InetAddress group = settings.broadcast() != null ? settings.broadcast()
-                    : InetAddress.getByName(NodeSettings.DEFAULT_MULTICAST_GROUP);
-            Ip6Wire wire = new Ip6Wire(group);
-            Bip6Link six = new Bip6Link(wire, new Ip6Host(),
-                    settings.identity() == null ? -1 : settings.identity().instance(),
-                    foreign == null ? null : foreign.bbmd(), scheduler, settings.maxRepliesPerSecond());
-            if (tables6 != null) {
-                six.bbmd(new Bbmd6(bbmdSettings6, tables6, wire,
-                        (kind, peer, detail) -> primary().drop(kind, Bbmd.peer(peer), detail)));
-            }
-            wire.open(six, port);
-            six.announce();
-            return six;
-        } catch (IOException | RuntimeException e) {
-            primary().openFailed();
-            throw new BACnetTransportException("cannot bind UDP port " + settings.port(), e);
-        }
-    }
-
-    /** The sockets of a BACnet/IPv6 node. */
-    private final class Ip6Wire implements Bip6Link.Wire {
-        private final InetAddress group;
-        private volatile UdpTransport udp;
-        private volatile InetSocketAddress groupTarget;
-
-        Ip6Wire(InetAddress group) {
-            this.group = group;
-        }
-
-        void open(Bip6Link six, int port) throws IOException {
-            // A datagram can arrive before openMulticast returns: the link's answers wait for this lock.
-            synchronized (this) {
-                udp = UdpTransport.openMulticast(settings.bind(), port, group,
-                        (data, length, source) -> receive6(six, data, length, source), new TransportEvents(),
-                        threadFactory);
-                int target = NodeSettings.broadcastPort(-1, udp.localAddress().getPort());
-                groupTarget = new InetSocketAddress(group, port == 0 ? BACnetAddress.DEFAULT_PORT : target);
-            }
-        }
-
-        private synchronized UdpTransport udp() {
-            return udp;
-        }
-
-        @Override
-        public void send(byte[] datagram, InetSocketAddress destination) {
-            try {
-                udp().send(datagram, destination);
-            } catch (IOException | RuntimeException e) {
-                primary().networkError(Bbmd.peer(destination), "send failed: " + e.getClass().getSimpleName());
-            }
-        }
-
-        @Override
-        public void multicast(byte[] datagram) {
-            send(datagram, groupTarget);
-        }
-
-        @Override
-        public InetSocketAddress own() {
-            return udp().localAddress();
-        }
-
-        @Override
-        public void close() {
-            UdpTransport u = udp;
-            if (u != null) {
-                u.close();
-            }
-        }
-    }
-
-    private final class Ip6Host implements Bip6Link.Host {
-        @Override
-        public void deliver(byte[] frame, InetSocketAddress source) {
-            onDatagram(frame, frame.length, source);
-        }
-
-        @Override
-        public void report(Kind kind, InetSocketAddress peer, String detail) {
-            primary().drop(kind, Bbmd.peer(peer), detail);
-        }
-
-        @Override
-        public void reportUnexpected(Kind kind, InetSocketAddress peer, String detail, RuntimeException e) {
-            BACnetAddress p = Bbmd.peer(peer);
-            primary().drop(kind, p, reported(kind, p, detail, e));
-        }
-
-        @Override
-        public boolean answers() {
-            return communication != CommunicationState.DISABLED;
-        }
-    }
-
-    private InetAddress broadcastAddress() throws IOException {
-        if (settings.broadcast() != null) {
-            return settings.broadcast();
-        }
-        InetAddress bind = settings.bind();
-        if (bind != null && !bind.isAnyLocalAddress()) {
-            InetAddress b = UdpTransport.broadcastAddressOf(bind);
-            if (b != null) {
-                return b;
-            }
-        }
-        return InetAddress.getByAddress(new byte[] {(byte) 255, (byte) 255, (byte) 255, (byte) 255});
-    }
-
-    /**
-     * BACnet/SC: reads the credentials (fail closed), starts the hub connector and waits for the first hub connection,
-     * so that what follows can send. The connector keeps reconnecting afterwards.
-     */
     private Link openDataLink() throws BACnetTransportException {
         try {
             return DataLinkAdapter.open(dataLink, this);
@@ -972,91 +833,44 @@ public final class DefaultBACnetNode implements BACnetNode {
         primary().drop(Kind.MALFORMED_DATAGRAM, peer, detail);
     }
 
-    private Link openSecureConnect() throws BACnetTransportException {
-        ScSettings sc;
-        try {
-            sc = ScSettings.from(settings.secureConnect());
-        } catch (IOException | GeneralSecurityException e) {
-            primary().openFailed();
-            throw new BACnetTransportException("cannot use the BACnet/SC credentials: " + e.getMessage(), e);
-        }
-        return openSecureLink(sc, link -> { });
-    }
-
     /**
      * Opens a BACnet/SC link with {@code sc}, runs {@code prepare} on it before it connects, and waits for the first
      * hub connection.
      */
     public ScLink openSecureLink(ScSettings sc, LinkOpener.Preparation prepare) throws BACnetTransportException {
-        SecureEvents events = new SecureEvents();
-        ScLink secure = new ScLink(sc, this::onFrame, events, threadFactory, scheduler);
-        try {
-            prepare.accept(secure);
-        } catch (BACnetTransportException | RuntimeException e) {
-            secure.close();
-            throw e;
-        }
-        secure.start();
-        long deadline = System.nanoTime() + sc.connectWait().toNanos() * 2 + TimeUnit.SECONDS.toNanos(2);
-        int attempts = sc.failoverHub() == null ? 1 : 2; // every configured hub has been tried once
-        while (secure.hubStatus() == 0) {
-            if (System.nanoTime() > deadline || events.lastFailure != null && events.failures.get() >= attempts) {
-                String why = events.lastFailure;
-                secure.close();
-                primary().openFailed();
-                throw new BACnetTransportException("no BACnet/SC hub connection"
-                        + (why == null ? "" : ": " + why), null);
-            }
-            try {
-                Thread.sleep(25);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                secure.close();
-                throw new BACnetTransportException("interrupted while connecting to the BACnet/SC hub", e);
-            }
-        }
-        return secure;
+        return links.openSecureLink(sc, prepare);
     }
 
-    /** Link events on BACnet/SC: failures and hub status changes become diagnostics. */
-    private final class SecureEvents implements ScLink.Events {
-        volatile String lastFailure;
-        final AtomicInteger failures = new AtomicInteger();
-
+    /** What the links of the node call. */
+    private final class LinkHost implements LinkSetup.Host {
         @Override
-        public void onFailure(int errorCode, String detail) {
-            lastFailure = detail;
-            failures.incrementAndGet();
-            primary().networkError(null, "BACnet/SC: " + detail
-                    + (errorCode >= 0 ? " (error " + errorCode + ")" : ""));
+        public NodeRole primary() {
+            return DefaultBACnetNode.this.primary();
         }
 
         @Override
-        public void onHubStatus(int status) {
-            primary().stateChanged("BACnet/SC hub connection: "
-                    + (status == 0 ? "none" : status == 1 ? "primary" : "failover"));
+        public boolean answers() {
+            return communication != CommunicationState.DISABLED;
         }
 
         @Override
-        public void onDropped(String why) {
-            primary().datagramDropped();
-        }
-    }
-
-    private final class TransportEvents implements UdpTransport.Events {
-        @Override
-        public void onOwnDatagramDropped() {
-            primary().datagramDropped();
+        public void onDatagram(byte[] data, int length, InetSocketAddress source) {
+            receivePath.onDatagram(data, length, source);
         }
 
         @Override
-        public void onOversizeDatagramDropped(InetSocketAddress source) {
-            primary().drop(Kind.MALFORMED_DATAGRAM, BACnetAddress.ip(source), "oversized datagram");
+        public void receive6(Bip6Link six, byte[] data, int length, InetSocketAddress source) {
+            receivePath.receive6(six, data, length, source);
         }
 
         @Override
-        public void onReceiveError(IOException e) {
-            primary().networkError(null, "receive failed: " + e.getClass().getSimpleName());
+        public void onFrame(byte[] data, int length, BACnetAddress source) {
+            DefaultBACnetNode.this.onFrame(data, length, source);
+        }
+
+        @Override
+        public String reported(Kind kind, BACnetAddress peer, String detail, RuntimeException unexpected) {
+            return DefaultBACnetNode.this.reported(kind, peer, detail, unexpected);
         }
     }
 
@@ -1072,119 +886,6 @@ public final class DefaultBACnetNode implements BACnetNode {
         return c != null ? c : unattached;
     }
 
-    /** Handles one UDP datagram on a receive thread. Never throws. */
-    public void onDatagram(byte[] data, int length, InetSocketAddress udpSource) {
-        ServerRole s = server;
-        // What the BBMD of a foreign device relays or answers is not a request of the BBMD itself: the server's peer
-        // filter applies to the originator of a Forwarded-NPDU, not to the BBMD.
-        int function = length > 1 ? data[1] & 0xFF : -1;
-        boolean relayed = foreign != null && foreign.isBbmd(udpSource)
-                && (function == Bvlc.FORWARDED_NPDU || function == Bvlc.RESULT);
-        boolean served = relayed || s == null || s.peerAllowed(udpSource);
-        if (!served && client == null && bbmd == null && router == null) {
-            s.datagramReceived();
-            // not decoded: only a unicast is reported, a broadcast is counted
-            refusePeer(s, BACnetAddress.ip(udpSource), function == Bvlc.ORIGINAL_UNICAST_NPDU);
-            Arrays.fill(data, (byte) 0);
-            return;
-        }
-        handle(data, length, BACnetAddress.ip(udpSource), served, true);
-    }
-
-    /**
-     * Handles one BACnet/IP-framed datagram from a link that is not UDP, from {@code linkSource} (the BACnet/SC peer
-     * whose NPDU the link re-framed). Never throws.
-     */
-    public void onFrame(byte[] data, int length, BACnetAddress linkSource) {
-        handle(data, length, linkSource, true, false, false);
-    }
-
-    private void handle(byte[] data, int length, BACnetAddress linkSource, boolean served, boolean udp) {
-        handle(data, length, linkSource, served, udp, false);
-    }
-
-    /** {@code routed}: the router delivers an NPDU of its virtual network to the node itself. */
-    private void handle(byte[] data, int length, BACnetAddress linkSource, boolean served, boolean udp,
-                        boolean routed) {
-        NodeRole s = server;
-        NodeRole c = client;
-        if (s != null) {
-            s.datagramReceived();
-        }
-        if (c != null) {
-            c.datagramReceived();
-        }
-        Received previous = anomalies != null ? receiving.get() : null;
-        if (anomalies != null) {
-            receiving.set(new Received(data, length, FrameRedaction.Layer.BVLC,
-                    udp ? (settings.ipv6() ? "bip6" : "bip") : settings.secureConnect() != null ? "sc" : "application"));
-        }
-        try {
-            receive(data, length, linkSource, served, udp, routed);
-        } catch (DecodeException e) {
-            primary().drop(Kind.MALFORMED_DATAGRAM, linkSource, e.getMessage());
-        } catch (RuntimeException e) {
-            // Defensive: a decoder bug must not kill the receive thread. Fuzz tests keep this path unused.
-            primary().drop(Kind.MALFORMED_DATAGRAM, linkSource, reported(Kind.MALFORMED_DATAGRAM, linkSource,
-                    "unexpected " + e.getClass().getSimpleName(), e));
-        } finally {
-            if (anomalies != null) {
-                restore(previous);
-            }
-            // The decoded APDU holds its own copies.
-            Arrays.fill(data, (byte) 0);
-        }
-    }
-
-    /** One BACnet/IPv6 datagram: the context of the link's own reports. */
-    private void receive6(Bip6Link six, byte[] data, int length, InetSocketAddress source) {
-        if (anomalies == null) {
-            six.receive(data, length, source);
-            return;
-        }
-        Received previous = receiving.get();
-        receiving.set(new Received(data, length, FrameRedaction.Layer.BVLC6, "bip6"));
-        try {
-            six.receive(data, length, source);
-        } finally {
-            restore(previous);
-        }
-    }
-
-    private void restore(Received previous) {
-        if (previous == null) {
-            receiving.remove();
-        } else {
-            receiving.set(previous);
-        }
-    }
-
-    /**
-     * The frame a receive thread handles. Holds the receive buffer itself, not a copy: a report copies and redacts it
-     * before the buffer is overwritten.
-     */
-    private static final class Received {
-        private final byte[] data;
-        private final int length;
-        private final FrameRedaction.Layer layer;
-        private final String dataLink;
-        /** Whether an event about this frame already went to the reports: one report per frame. */
-        private boolean done;
-
-        private Received(byte[] data, int length, FrameRedaction.Layer layer, String dataLink) {
-            this.data = data;
-            this.length = length;
-            this.layer = layer;
-            this.dataLink = dataLink;
-        }
-    }
-
-    /** The kinds of diagnostic event that are protocol anomalies of a peer. */
-    private static boolean anomaly(Kind kind) {
-        return kind == Kind.MALFORMED_DATAGRAM || kind == Kind.BVLC_LENGTH_MISMATCH || kind == Kind.SERVICE_MISMATCH
-                || kind == Kind.SEGMENTATION_FAILURE;
-    }
-
     /**
      * The detail of a diagnostic event: with anomaly reports on, an anomaly in the frame that this thread receives is
      * reported, once per frame, and the detail names the report. The {@link Diagnostics.Reporter} of the node's and
@@ -1196,16 +897,7 @@ public final class DefaultBACnetNode implements BACnetNode {
 
     /** As {@link #reported(Kind, BACnetAddress, String)}, for an unchecked exception that escaped a decoder. */
     public String reported(Kind kind, BACnetAddress peer, String detail, RuntimeException unexpected) {
-        AnomalyReports a = anomalies;
-        if (a == null || !anomaly(kind)) {
-            return detail;
-        }
-        Received r = receiving.get();
-        if (r == null || r.done) {
-            return detail;
-        }
-        r.done = true;
-        return a.report(kind, role(), peer, detail, unexpected, r.data, r.length, r.layer, r.dataLink);
+        return reports.reported(kind, role(), peer, detail, unexpected);
     }
 
     /**
@@ -1216,20 +908,12 @@ public final class DefaultBACnetNode implements BACnetNode {
      */
     public String reportedParameters(Kind kind, BACnetAddress peer, String detail, FrameRedaction.ServicePdu pdu,
                                      int service, byte[] parameters) {
-        AnomalyReports a = anomalies;
-        if (a == null || !anomaly(kind)) {
+        if (reports.anomalyReports() == null) {
             return detail;
-        }
-        Received r = receiving.get();
-        if (r != null) {
-            if (r.done) {
-                return detail;
-            }
-            r.done = true;
         }
         String link = dataLink != null ? "application" : settings.secureConnect() != null ? "sc"
                 : settings.ipv6() ? "bip6" : "bip";
-        return a.reportParameters(kind, role(), peer, detail, null, pdu, service, parameters, link);
+        return reports.reportedParameters(kind, role(), peer, detail, pdu, service, parameters, link);
     }
 
     private String role() {
@@ -1237,254 +921,60 @@ public final class DefaultBACnetNode implements BACnetNode {
                 : client != null ? "client" : "node";
     }
 
+    /** Handles one UDP datagram on a receive thread. Never throws. */
+    public void onDatagram(byte[] data, int length, InetSocketAddress udpSource) {
+        receivePath.onDatagram(data, length, udpSource);
+    }
+
+    /**
+     * Handles one BACnet/IP-framed datagram from a link that is not UDP, from {@code linkSource} (the BACnet/SC peer
+     * whose NPDU the link re-framed). Never throws.
+     */
+    public void onFrame(byte[] data, int length, BACnetAddress linkSource) {
+        receivePath.onFrame(data, length, linkSource);
+    }
+
+    /** What the receive path reads of the node. */
+    private final class ReceiveState implements ReceivePath.Node {
+        @Override
+        public ServerRole server() {
+            return server;
+        }
+
+        @Override
+        public NodeRole client() {
+            return client;
+        }
+
+        @Override
+        public NodeRole primary() {
+            return DefaultBACnetNode.this.primary();
+        }
+
+        @Override
+        public boolean disabled() {
+            return communication == CommunicationState.DISABLED;
+        }
+
+        @Override
+        public InetSocketAddress boundAddress() {
+            return DefaultBACnetNode.this.boundAddress();
+        }
+
+        @Override
+        public InetSocketAddress requesterAddress(BACnetAddress peer) {
+            return DefaultBACnetNode.this.requesterAddress(peer);
+        }
+
+        @Override
+        public String reported(Kind kind, BACnetAddress peer, String detail, RuntimeException unexpected) {
+            return DefaultBACnetNode.this.reported(kind, peer, detail, unexpected);
+        }
+    }
+
     /** The anomaly reports of this node, or {@code null} when they are off. */
     public AnomalyReports anomalyReports() {
-        return anomalies;
-    }
-
-    private void receive(byte[] data, int length, BACnetAddress linkSource, boolean served, boolean udp,
-                         boolean routed) throws DecodeException {
-        Bvlc bvlc;
-        try {
-            bvlc = BvlcCodec.decode(data, length);
-        } catch (BvlcCodec.LengthMismatch e) {
-            primary().drop(Kind.BVLC_LENGTH_MISMATCH, linkSource, e.getMessage());
-            return;
-        }
-        if (udp && managementAnswer(bvlc, data, length, linkSource.socketAddress())) {
-            return;
-        }
-        if (udp && bbmd != null) {
-            if (!bbmd.receive(bvlc, data, length, linkSource.socketAddress())) {
-                return; // handled, or not to be processed
-            }
-        } else {
-            int nak = bvlc.nakForNonBbmd();
-            if (nak >= 0) {
-                if (communication == CommunicationState.DISABLED || !served) {
-                    primary().datagramDropped(); // no answer while disabled or to a peer not served
-                } else {
-                    primary().bvlcNak(nak, linkSource);
-                }
-                return;
-            }
-        }
-        if (!bvlc.carriesNpdu()) {
-            return; // nothing left to do with a BVLC message without NPDU
-        }
-        BACnetAddress origin = linkSource;
-        if (bvlc.function() == Bvlc.FORWARDED_NPDU) {
-            if (foreign != null && udp && !foreign.isBbmd(linkSource.socketAddress())) {
-                primary().drop(Kind.UNTRUSTED_FORWARD, linkSource, "Forwarded-NPDU not from the BBMD");
-                return;
-            }
-            InetSocketAddress forwarded = bvlc.originator(); // answers go to the originator
-            origin = BACnetAddress.ip(forwarded);
-            InetSocketAddress local = boundAddress();
-            if (local != null && forwarded.getPort() == local.getPort()
-                    && forwarded.getAddress().equals(local.getAddress())) {
-                primary().datagramDropped(); // our own broadcast, forwarded back by a BBMD
-                return;
-            }
-            ServerRole s = server;
-            if (udp && served && s != null && !s.peerAllowed(forwarded)) {
-                if (client == null) {
-                    primary().datagramDropped(); // a broadcast forwarded by a BBMD: counted, not reported
-                    return;
-                }
-                served = false;
-            }
-        }
-        ByteReader r = new ByteReader(data, bvlc.npduOffset(), bvlc.npduLength());
-        Npdu npdu = NpduCodec.decode(r);
-        if (router != null && !routed) {
-            // A data link does not say whether what it delivers was a broadcast.
-            boolean broadcast = dataLink != null || bvlc.function() != Bvlc.ORIGINAL_UNICAST_NPDU;
-            if (!router.fromReal(npdu, data, origin, broadcast)) {
-                return; // routed or discarded
-            }
-            if (npdu.isNetworkMessage()) {
-                router.networkMessageFromReal(npdu, data, origin, broadcast); // also while communication is disabled
-            }
-        }
-        if (npdu.isNetworkMessage()) {
-            if (communication == CommunicationState.DISABLED) {
-                primary().datagramDropped();
-                return;
-            }
-            // A data link does not say whether what it delivers was a broadcast.
-            boolean broadcast = dataLink != null || bvlc.function() != Bvlc.ORIGINAL_UNICAST_NPDU;
-            network.receive(npdu, data, origin, broadcast, served);
-            return;
-        }
-        if (npdu.hasDestination() && npdu.destinationNet() != Npdu.GLOBAL_BROADCAST) {
-            return; // for a remote network: not ours to route
-        }
-        BACnetAddress source;
-        try {
-            source = npdu.hasSource()
-                    ? BACnetAddress.remote(origin, npdu.sourceNet(), npdu.sourceMac())
-                    : origin;
-        } catch (IllegalArgumentException e) {
-            throw new DecodeException("bad source address");
-        }
-        // a request that the peer filter refuses is reported when it came alone, not in a broadcast
-        boolean unicast = dataLink == null && bvlc.function() == Bvlc.ORIGINAL_UNICAST_NPDU;
-        ServerRole filtered = server;
-        if (served && filtered != null && filtered.filtersPeers() && (source.isRemote() || virtualNetwork != null)) {
-            // the peer filter decides on the original requester; a peer without one is refused
-            InetSocketAddress requester = requesterAddress(source);
-            if (requester == null || !filtered.peerAllowed(requester)) {
-                if (client == null) {
-                    refusePeer(filtered, source, unicast && isRequest(data, npdu));
-                    return;
-                }
-                served = false;
-            }
-        }
-        Apdu apdu = ApduCodec.decode(r);
-        if (communication == CommunicationState.DISABLED && !isDeviceControl(apdu)) {
-            // only DeviceCommunicationControl and ReinitializeDevice are processed.
-            primary().datagramDropped();
-            return;
-        }
-        dispatch(source, apdu, served, unicast);
-    }
-
-    /**
-     * Counts a datagram that the server's peer filter refuses. A request sent to this node alone, not a broadcast, an
-     * announcement or an answer, is also reported: once per peer and minute.
-     */
-    private void refusePeer(NodeRole role, BACnetAddress peer, boolean request) {
-        if (request && repeats.due(Kind.PEER_REFUSED + " " + peer, System.nanoTime())) {
-            role.drop(Kind.PEER_REFUSED, peer, peerRefusal(peer));
-        } else {
-            role.datagramDropped();
-        }
-    }
-
-    /** Why the peer filter refuses {@code peer}: the detail of the event. */
-    private String peerRefusal(BACnetAddress peer) {
-        if (!peer.isRemote() && virtualNetwork == null) {
-            return "address not allowed by the peer filter";
-        }
-        InetSocketAddress requester = requesterAddress(peer);
-        if (requester != null) {
-            return "requester " + requester.getAddress().getHostAddress() + ":" + requester.getPort()
-                    + " not allowed by the peer filter";
-        }
-        return (peer.isRemote() ? "routed from network " + peer.network() + ": " : "")
-                + "no requester address, so the peer filter refuses it";
-    }
-
-    /**
-     * Whether the APDU of {@code npdu} is a request that a server answers or executes: a confirmed request, or an
-     * unconfirmed request other than I-Am, I-Have and the notifications. Not a network message or an answer.
-     */
-    private static boolean isRequest(byte[] data, Npdu npdu) {
-        if (npdu.isNetworkMessage() || npdu.payloadLength() < 2) {
-            return false;
-        }
-        int at = npdu.payloadOffset();
-        int type = (data[at] & 0xF0) >> 4;
-        int service = data[at + 1] & 0xFF;
-        boolean announcement = service == ServiceChoice.I_AM || service == ServiceChoice.I_HAVE
-                || service == ServiceChoice.UNCONFIRMED_COV_NOTIFICATION
-                || service == ServiceChoice.UNCONFIRMED_EVENT_NOTIFICATION;
-        return type == 0 || (type == 1 && !announcement);
-    }
-
-    /** Whether the datagram is the answer to something this node sent to a BBMD. */
-    private boolean managementAnswer(Bvlc bvlc, byte[] data, int length, InetSocketAddress source) {
-        switch (bvlc.function()) {
-            case Bvlc.RESULT -> {
-                boolean registration = foreign != null && foreign.awaiting(source, bvlc.resultCode());
-                if (registration || !management.onResult(source, bvlc.resultCode())) {
-                    if (foreign != null) {
-                        foreign.onResult(source, bvlc.resultCode());
-                    }
-                }
-                return true;
-            }
-            case Bvlc.READ_BDT_ACK, Bvlc.READ_FDT_ACK -> {
-                management.onAck(source, bvlc.function(), data, length);
-                return true;
-            }
-            default -> {
-                return false;
-            }
-        }
-    }
-
-    private static boolean isDeviceControl(Apdu apdu) {
-        return apdu instanceof Apdu.ConfirmedRequest c && !c.segmented()
-                && (c.serviceChoice() == ServiceChoice.DEVICE_COMMUNICATION_CONTROL
-                || c.serviceChoice() == ServiceChoice.REINITIALIZE_DEVICE);
-    }
-
-    /**
-     * Routes one APDU. {@code served} is false when the server's peer filter refused the peer; {@code unicast} says
-     * whether a request that it refuses is reported.
-     */
-    private void dispatch(BACnetAddress source, Apdu apdu, boolean served, boolean unicast) {
-        ServerRole s = server;
-        NodeRole c = client;
-        switch (apdu) {
-            case Apdu.ConfirmedRequest r -> {
-                boolean notification = r.serviceChoice() == ServiceChoice.CONFIRMED_COV_NOTIFICATION
-                        || r.serviceChoice() == ServiceChoice.CONFIRMED_EVENT_NOTIFICATION;
-                if (c != null && notification) {
-                    c.confirmedRequest(source, r);
-                } else if (s != null) {
-                    if (served) {
-                        s.confirmedRequest(source, r);
-                    } else {
-                        refusePeer(s, source, unicast);
-                    }
-                } else if (responder != null && (c == null || Responder.executes(r))) {
-                    responder.confirmed(source, r);
-                } else if (c != null) {
-                    c.confirmedRequest(source, r);
-                }
-            }
-            case Apdu.UnconfirmedRequest r -> {
-                boolean forClient = r.serviceChoice() == ServiceChoice.I_AM
-                        || r.serviceChoice() == ServiceChoice.I_HAVE
-                        || r.serviceChoice() == ServiceChoice.UNCONFIRMED_COV_NOTIFICATION
-                        || r.serviceChoice() == ServiceChoice.UNCONFIRMED_EVENT_NOTIFICATION;
-                boolean discovery = r.serviceChoice() == ServiceChoice.WHO_IS
-                        || r.serviceChoice() == ServiceChoice.WHO_HAS;
-                if (c != null && forClient) {
-                    c.unconfirmedRequest(source, r);
-                } else if (s != null) {
-                    if (served) {
-                        s.unconfirmedRequest(source, r);
-                    } else {
-                        refusePeer(s, source, unicast && !forClient);
-                    }
-                } else if (responder != null && discovery) {
-                    responder.unconfirmed(source, r);
-                } else if (c != null) {
-                    c.unconfirmedRequest(source, r);
-                }
-            }
-            case Apdu.SegmentAck a when !a.fromServer() && s != null -> {
-                if (served) {
-                    s.segmentAck(source, a);
-                }
-            }
-            case Apdu.Abort a when !a.fromServer() && s != null -> {
-                if (served) {
-                    s.requesterAbort(source, a.invokeId());
-                }
-            }
-            default -> {
-                // An answer to a request of ours. Without a client only served peers get through (above).
-                if (served || c != null) {
-                    transactions.onResponse(source, apdu);
-                }
-            }
-        }
+        return reports.anomalyReports();
     }
 
     // ---- a node with no role ------------------------------------------------------------------------------------
@@ -1584,7 +1074,7 @@ public final class DefaultBACnetNode implements BACnetNode {
         @Override
         public InetSocketAddress own() {
             InetSocketAddress local = boundAddress();
-            return local != null ? local : new InetSocketAddress(settings.bind(), settings.port());
+            return local != null ? local : new InetSocketAddress(settings.bind(), settings.network().port());
         }
 
         @Override

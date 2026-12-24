@@ -3,6 +3,31 @@
 The changes in each released version of this library, the most recent first. Each version also has a release page on
 GitHub, with how to get the files and how to verify them.
 
+## 0.2.0 - 2026-12-24
+
+- Security: on BACnet/SC, a peer that does not read no longer blocks the callers or the timers of the node. Its
+  connection ends after the connect wait.
+- On BACnet/SC, a send now only queues the message, at most 2048 for each connection. The send fails when the queue is
+  full.
+- A BACnet/SC connection that cannot start is closed and reported. A listener that throws no longer stops the
+  connections to the hub.
+- Security: BACnet/SC messages that were not sent are overwritten in memory when the connection ends.
+- Security: the node remembers at most 4096 peers that did not answer and have no open request. Before, this number had
+  no limit.
+- A send from an interrupted thread no longer closes the UDP socket of the node. The thread keeps its interrupt status.
+- When a UDP socket keeps failing to receive, the node waits up to 1 second between two tries. Before, it kept a
+  processor busy.
+- A send that fails while many requests wait no longer causes a `StackOverflowError`.
+- A timer that fires late no longer acts on a newer state of a request.
+- Callbacks continue after the executor of the application fails once.
+- A gateway node can start again after a start that failed.
+- Firmware_Revision and Application_Software_Version of a node are now the library version by default. Before, they were
+  always `0.1.0`.
+- `PropertyDatatypes` now gives an unsigned number for the Present_Value of a Timer object.
+- New tutorial `docs/tutorials/first-values.md`: make a schedule, convert it to JSON, and see a refused value.
+- The pages of `docs/bacnet/` are now in `docs/how-to/`, `docs/reference/` and `docs/explanation/`. Links to the old
+  paths no longer work.
+
 ## 0.1.4 - 2026-12-21
 
 - The `ede` package now follows layout 2.3 of the EDE files that the BACnet Interest Group Europe publishes. It reads

@@ -26,6 +26,7 @@ import com.monindo.protocol.bacnet.network.NpduCodec;
 import com.monindo.protocol.bacnet.node.internal.DefaultBACnetNode;
 import com.monindo.protocol.bacnet.node.internal.NodeRole;
 import com.monindo.protocol.bacnet.node.internal.ServerRole;
+import com.monindo.protocol.bacnet.support.AnomalyReports;
 import com.monindo.protocol.bacnet.transport.Bvlc;
 import com.monindo.protocol.bacnet.transport.BvlcCodec;
 import com.monindo.protocol.bacnet.tsm.Frames;
@@ -214,6 +215,11 @@ class NodeTest {
                 PropertyIdentifier.DATABASE_REVISION)) {
             assertThat(value(p)).as(p.toString()).isNotNull();
         }
+        String version = AnomalyReports.version(BACnetNode.class);
+        assertThat(value(PropertyIdentifier.FIRMWARE_REVISION))
+                .containsExactly(BACnetValue.CharacterString.of(version));
+        assertThat(value(PropertyIdentifier.APPLICATION_SOFTWARE_VERSION))
+                .containsExactly(BACnetValue.CharacterString.of(version));
         // Wildcard instance: answered with the node's own identifier.
         Apdu.ComplexAck wildcard = (Apdu.ComplexAck) read(2,
                 ObjectIdentifier.of(ObjectType.DEVICE, ObjectIdentifier.WILDCARD_INSTANCE),

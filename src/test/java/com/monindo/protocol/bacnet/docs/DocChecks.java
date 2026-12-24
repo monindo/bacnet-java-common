@@ -177,9 +177,9 @@ public final class DocChecks {
     private static final Pattern REGION_START = Pattern.compile("//\\s*@start\\s+region=([\\w-]+)");
     private static final Pattern EXPORT = Pattern.compile("(?m)^\\s*exports\\s+([\\w.]+)\\s*;");
     private static final Pattern DOCLINT_PACKAGES = Pattern.compile("<arg>-Xdoclint/package:([^<]+)</arg>");
-    /** Words of the provenance records, which are internal: how sure a value is, and where it was read. */
-    private static final Pattern PROVENANCE = Pattern.compile(
-            "(?i)\\bsource-read\\b|\\bconfidence[ :]+(high|medium|low)\\b|\\bcross-check");
+    /** Words of the internal records. */
+    private static final Pattern INTERNAL_WORDS = Pattern.compile(
+            "(?i)\\bsource[-]read\\b|\\bconfidence[ :]+(high|medium|low)\\b|\\bcross-check");
 
     /**
      * The code examples of the Javadoc are tests. The pom gives javadoc a {@code --snippet-path}; each external
@@ -250,7 +250,7 @@ public final class DocChecks {
 
     /**
      * The Javadoc is public: no source file of src/main mentions the knowledge base, a requirement identifier, a path
-     * under internal/, AGENTS.md or the words of the provenance records.
+     * under internal/, AGENTS.md or the words of the internal records.
      */
     public static void javadocStaysPublic() throws IOException {
         Path base = Kb.basedir();
@@ -258,7 +258,7 @@ public final class DocChecks {
         for (Path source : mainSources(base)) {
             String text = Files.readString(source, StandardCharsets.UTF_8);
             String name = base.relativize(source).toString();
-            for (Pattern p : List.of(KB_MENTION, PROVENANCE)) {
+            for (Pattern p : List.of(KB_MENTION, INTERNAL_WORDS)) {
                 Matcher m = p.matcher(text);
                 if (m.find()) {
                     problems.add(name + " mentions internal records: " + m.group());

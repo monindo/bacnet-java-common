@@ -169,12 +169,6 @@ final class ScDial {
     }
 
     static void closeQuietly(Socket s) {
-        if (s != null) {
-            try {
-                s.close();
-            } catch (IOException e) {
-                // already closed
-            }
-        }
+        ScSockets.closeQuietly(s);
     }
 }

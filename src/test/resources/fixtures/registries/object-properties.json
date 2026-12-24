@@ -2383,6 +2383,5532 @@
      "condition": "the port supports the BACnet/SC hub function or accepting direct connections; at least one entry; entries matching a peer IP are overwritten"
     }
    ]
+  },
+  "loop": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "R",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "R",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "output-units",
+     "conformance": "R",
+     "datatype": "BACnetEngineeringUnits",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "manipulated-variable-reference",
+     "conformance": "R",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "controlled-variable-reference",
+     "conformance": "R",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "controlled-variable-value",
+     "conformance": "R",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "controlled-variable-units",
+     "conformance": "R",
+     "datatype": "BACnetEngineeringUnits",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "setpoint-reference",
+     "conformance": "R",
+     "datatype": "BACnetSetpointReference",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "setpoint",
+     "conformance": "R",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "action",
+     "conformance": "R",
+     "datatype": "BACnetAction",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "priority-for-writing",
+     "conformance": "R",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "update-interval",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "proportional-constant",
+     "conformance": "O",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "proportional-constant-units",
+     "conformance": "O",
+     "datatype": "BACnetEngineeringUnits",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "integral-constant",
+     "conformance": "O",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "integral-constant-units",
+     "conformance": "O",
+     "datatype": "BACnetEngineeringUnits",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "derivative-constant",
+     "conformance": "O",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "derivative-constant-units",
+     "conformance": "O",
+     "datatype": "BACnetEngineeringUnits",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "bias",
+     "conformance": "O",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "maximum-output",
+     "conformance": "O",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "minimum-output",
+     "conformance": "O",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "cov-increment",
+     "conformance": "O",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "time-delay",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "error-limit",
+     "conformance": "C",
+     "datatype": "REAL",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "deadband",
+     "conformance": "C",
+     "datatype": "REAL",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit-ref",
+     "conformance": "C",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay-normal",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "low-diff-limit",
+     "conformance": "C",
+     "datatype": "BACnetOptionalReal",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    }
+   ]
+  },
+  "program": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "program-state",
+     "conformance": "R",
+     "datatype": "BACnetProgramState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "program-change",
+     "conformance": "W",
+     "datatype": "BACnetProgramRequest",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "R",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reason-for-halt",
+     "conformance": "O",
+     "datatype": "BACnetProgramError",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description-of-halt",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "program-location",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "instance-of",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    }
+   ]
+  },
+  "command": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "W",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "in-process",
+     "conformance": "R",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "all-writes-successful",
+     "conformance": "R",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "action",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetActionList",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "action-text",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "O",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    }
+   ]
+  },
+  "group": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "list-of-group-members",
+     "conformance": "R",
+     "datatype": "BACnetLIST of BACnetReadAccessSpecification",
+     "array": false,
+     "list": true
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "BACnetLIST of BACnetReadAccessResult",
+     "array": false,
+     "list": true
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    }
+   ]
+  },
+  "global-group": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "group-members",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetDeviceObjectPropertyReference",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyAccessResult",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "R",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "member-status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "R",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "group-member-names",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "update-interval",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "requested-update-interval",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "cov-resubscription-interval",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "client-cov-increment",
+     "conformance": "O",
+     "datatype": "BACnetClientCOV",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "time-delay",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit-ref",
+     "conformance": "C",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay-normal",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "covu-period",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "covu-recipients",
+     "conformance": "O",
+     "datatype": "BACnetLIST of BACnetRecipient",
+     "array": false,
+     "list": true
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    }
+   ]
+  },
+  "structured-view": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "node-type",
+     "conformance": "R",
+     "datatype": "BACnetNodeType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "subordinate-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetDeviceObjectReference",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "node-subtype",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "subordinate-annotations",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "subordinate-tags",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetNameValueCollection",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "subordinate-node-types",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetNodeType",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "subordinate-relationships",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetRelationship",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "default-subordinate-relationship",
+     "conformance": "O",
+     "datatype": "BACnetRelationship",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "represents",
+     "conformance": "O",
+     "datatype": "BACnetDeviceObjectReference",
+     "array": false,
+     "list": false
+    }
+   ]
+  },
+  "averaging": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "minimum-value",
+     "conformance": "R",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "average-value",
+     "conformance": "R",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "maximum-value",
+     "conformance": "R",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "attempted-samples",
+     "conformance": "W",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "valid-samples",
+     "conformance": "R",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-property-reference",
+     "conformance": "R",
+     "datatype": "BACnetDeviceObjectPropertyReference",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "window-interval",
+     "conformance": "W",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "window-samples",
+     "conformance": "W",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "minimum-value-timestamp",
+     "conformance": "O",
+     "datatype": "BACnetDateTime",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "variance-value",
+     "conformance": "O",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "maximum-value-timestamp",
+     "conformance": "O",
+     "datatype": "BACnetDateTime",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    }
+   ]
+  },
+  "accumulator": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "R",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "R",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "scale",
+     "conformance": "R",
+     "datatype": "BACnetScale",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "units",
+     "conformance": "R",
+     "datatype": "BACnetEngineeringUnits",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "max-pres-value",
+     "conformance": "R",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "device-type",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "prescale",
+     "conformance": "O",
+     "datatype": "BACnetPrescale",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-change-time",
+     "conformance": "O",
+     "datatype": "BACnetDateTime",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-before-change",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-set",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "logging-record",
+     "conformance": "O",
+     "datatype": "BACnetAccumulatorRecord",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "logging-object",
+     "conformance": "O",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "pulse-rate",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "high-limit",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "low-limit",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "limit-monitoring-interval",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "limit-enable",
+     "conformance": "C",
+     "datatype": "BACnetLimitEnable",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit-ref",
+     "conformance": "C",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay-normal",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "fault-high-limit",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "fault-low-limit",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    }
+   ]
+  },
+  "pulse-converter": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "R",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "R",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "units",
+     "conformance": "R",
+     "datatype": "BACnetEngineeringUnits",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "scale-factor",
+     "conformance": "R",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "adjust-value",
+     "conformance": "R",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "count",
+     "conformance": "R",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "update-time",
+     "conformance": "R",
+     "datatype": "BACnetDateTime",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "count-change-time",
+     "conformance": "R",
+     "datatype": "BACnetDateTime",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "count-before-change",
+     "conformance": "R",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "input-reference",
+     "conformance": "O",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "cov-increment",
+     "conformance": "O",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "cov-period",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "high-limit",
+     "conformance": "C",
+     "datatype": "REAL",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "low-limit",
+     "conformance": "C",
+     "datatype": "REAL",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "deadband",
+     "conformance": "C",
+     "datatype": "REAL",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "limit-enable",
+     "conformance": "C",
+     "datatype": "BACnetLimitEnable",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit-ref",
+     "conformance": "C",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay-normal",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    }
+   ]
+  },
+  "event-log": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "R",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "enable",
+     "conformance": "W",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "stop-when-full",
+     "conformance": "R",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "buffer-size",
+     "conformance": "R",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "log-buffer",
+     "conformance": "R",
+     "datatype": "BACnetLIST of BACnetEventLogRecord",
+     "array": false,
+     "list": true
+    },
+    {
+     "property": "record-count",
+     "conformance": "W",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "total-record-count",
+     "conformance": "R",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "start-time",
+     "conformance": "O",
+     "datatype": "BACnetDateTime",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "stop-time",
+     "conformance": "O",
+     "datatype": "BACnetDateTime",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "notification-threshold",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "records-since-notification",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "last-notify-record",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit-ref",
+     "conformance": "C",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    }
+   ]
+  },
+  "load-control": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "BACnetShedState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "R",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "requested-shed-level",
+     "conformance": "W",
+     "datatype": "BACnetShedLevel",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "start-time",
+     "conformance": "W",
+     "datatype": "BACnetDateTime",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "shed-duration",
+     "conformance": "W",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "duty-window",
+     "conformance": "W",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "enable",
+     "conformance": "W",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "expected-shed-level",
+     "conformance": "R",
+     "datatype": "BACnetShedLevel",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "actual-shed-level",
+     "conformance": "R",
+     "datatype": "BACnetShedLevel",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "shed-levels",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of Unsigned",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "shed-level-descriptions",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "state-description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "full-duty-baseline",
+     "conformance": "O",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit-ref",
+     "conformance": "C",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay-normal",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    }
+   ]
+  },
+  "timer": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "timer-state",
+     "conformance": "R",
+     "datatype": "BACnetTimerState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "timer-running",
+     "conformance": "R",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "update-time",
+     "conformance": "O",
+     "datatype": "BACnetDateTime",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "last-state-change",
+     "conformance": "O",
+     "datatype": "BACnetTimerTransition",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "expiration-time",
+     "conformance": "O",
+     "datatype": "BACnetDateTime",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "initial-timeout",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "default-timeout",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "min-pres-value",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "max-pres-value",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "resolution",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "state-change-values",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetTimerStateChangeValue",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "list-of-object-property-references",
+     "conformance": "O",
+     "datatype": "BACnetLIST of BACnetDeviceObjectPropertyReference",
+     "array": false,
+     "list": true
+    },
+    {
+     "property": "priority-for-writing",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay-normal",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "alarm-values",
+     "conformance": "C",
+     "datatype": "BACnetLIST of BACnetTimerState",
+     "array": false,
+     "list": true,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit-ref",
+     "conformance": "C",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    }
+   ]
+  },
+  "staging": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "W",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "present-stage",
+     "conformance": "R",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "stages",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetStageLimitValue",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "R",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "R",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "R",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "units",
+     "conformance": "R",
+     "datatype": "BACnetEngineeringUnits",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "target-references",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetDeviceObjectReference",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "priority-for-writing",
+     "conformance": "R",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "min-pres-value",
+     "conformance": "R",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "max-pres-value",
+     "conformance": "R",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "stage-names",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "default-present-value",
+     "conformance": "O",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "cov-increment",
+     "conformance": "O",
+     "datatype": "REAL",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    }
+   ]
+  },
+  "bitstring-value": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "BIT STRING",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "bit-text",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "priority-array",
+     "conformance": "C",
+     "datatype": "BACnetPriorityArray",
+     "array": true,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "relinquish-default",
+     "conformance": "C",
+     "datatype": "BIT STRING",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "time-delay",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "alarm-values",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BIT STRING",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "bit-mask",
+     "conformance": "C",
+     "datatype": "BIT STRING",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit-ref",
+     "conformance": "C",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay-normal",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "current-command-priority",
+     "conformance": "C",
+     "datatype": "BACnetOptionalUnsigned",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetValueSource",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "last-command-time",
+     "conformance": "O",
+     "datatype": "BACnetTimeStamp",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "command-time-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false
+    }
+   ]
+  },
+  "characterstring-value": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "priority-array",
+     "conformance": "C",
+     "datatype": "BACnetPriorityArray",
+     "array": true,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "relinquish-default",
+     "conformance": "C",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "time-delay",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "alarm-values",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetOptionalCharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "fault-values",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetOptionalCharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit-ref",
+     "conformance": "C",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay-normal",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "current-command-priority",
+     "conformance": "C",
+     "datatype": "BACnetOptionalUnsigned",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetValueSource",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "last-command-time",
+     "conformance": "O",
+     "datatype": "BACnetTimeStamp",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "command-time-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false
+    }
+   ]
+  },
+  "integer-value": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "INTEGER",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "units",
+     "conformance": "R",
+     "datatype": "BACnetEngineeringUnits",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "priority-array",
+     "conformance": "C",
+     "datatype": "BACnetPriorityArray",
+     "array": true,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "relinquish-default",
+     "conformance": "C",
+     "datatype": "INTEGER",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "cov-increment",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "time-delay",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "high-limit",
+     "conformance": "C",
+     "datatype": "INTEGER",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "low-limit",
+     "conformance": "C",
+     "datatype": "INTEGER",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "deadband",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "limit-enable",
+     "conformance": "C",
+     "datatype": "BACnetLimitEnable",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit-ref",
+     "conformance": "C",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay-normal",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "min-pres-value",
+     "conformance": "O",
+     "datatype": "INTEGER",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "max-pres-value",
+     "conformance": "O",
+     "datatype": "INTEGER",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "resolution",
+     "conformance": "O",
+     "datatype": "INTEGER",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "fault-high-limit",
+     "conformance": "C",
+     "datatype": "INTEGER",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "fault-low-limit",
+     "conformance": "C",
+     "datatype": "INTEGER",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "current-command-priority",
+     "conformance": "C",
+     "datatype": "BACnetOptionalUnsigned",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetValueSource",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "last-command-time",
+     "conformance": "O",
+     "datatype": "BACnetTimeStamp",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "command-time-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false
+    }
+   ]
+  },
+  "positive-integer-value": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "units",
+     "conformance": "R",
+     "datatype": "BACnetEngineeringUnits",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "priority-array",
+     "conformance": "C",
+     "datatype": "BACnetPriorityArray",
+     "array": true,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "relinquish-default",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "cov-increment",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "time-delay",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "high-limit",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "low-limit",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "deadband",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "limit-enable",
+     "conformance": "C",
+     "datatype": "BACnetLimitEnable",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit-ref",
+     "conformance": "C",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay-normal",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "min-pres-value",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "max-pres-value",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "resolution",
+     "conformance": "O",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "fault-high-limit",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "fault-low-limit",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "current-command-priority",
+     "conformance": "C",
+     "datatype": "BACnetOptionalUnsigned",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetValueSource",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "last-command-time",
+     "conformance": "O",
+     "datatype": "BACnetTimeStamp",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "command-time-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false
+    }
+   ]
+  },
+  "large-analog-value": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "Double",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "units",
+     "conformance": "R",
+     "datatype": "BACnetEngineeringUnits",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "priority-array",
+     "conformance": "C",
+     "datatype": "BACnetPriorityArray",
+     "array": true,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "relinquish-default",
+     "conformance": "C",
+     "datatype": "Double",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "cov-increment",
+     "conformance": "O",
+     "datatype": "Double",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "time-delay",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "high-limit",
+     "conformance": "C",
+     "datatype": "Double",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "low-limit",
+     "conformance": "C",
+     "datatype": "Double",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "deadband",
+     "conformance": "C",
+     "datatype": "Double",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "limit-enable",
+     "conformance": "C",
+     "datatype": "BACnetLimitEnable",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit-ref",
+     "conformance": "C",
+     "datatype": "BACnetObjectPropertyReference",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-algorithm-inhibit",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "time-delay-normal",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "min-pres-value",
+     "conformance": "O",
+     "datatype": "Double",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "max-pres-value",
+     "conformance": "O",
+     "datatype": "Double",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "resolution",
+     "conformance": "O",
+     "datatype": "Double",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "fault-high-limit",
+     "conformance": "C",
+     "datatype": "Double",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "fault-low-limit",
+     "conformance": "C",
+     "datatype": "Double",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "current-command-priority",
+     "conformance": "C",
+     "datatype": "BACnetOptionalUnsigned",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetValueSource",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "last-command-time",
+     "conformance": "O",
+     "datatype": "BACnetTimeStamp",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "command-time-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false
+    }
+   ]
+  },
+  "octetstring-value": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "OCTET STRING",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "priority-array",
+     "conformance": "C",
+     "datatype": "BACnetPriorityArray",
+     "array": true,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "relinquish-default",
+     "conformance": "C",
+     "datatype": "OCTET STRING",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "current-command-priority",
+     "conformance": "C",
+     "datatype": "BACnetOptionalUnsigned",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetValueSource",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "last-command-time",
+     "conformance": "O",
+     "datatype": "BACnetTimeStamp",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "command-time-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false
+    }
+   ]
+  },
+  "date-value": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "Date",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "priority-array",
+     "conformance": "C",
+     "datatype": "BACnetPriorityArray",
+     "array": true,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "relinquish-default",
+     "conformance": "C",
+     "datatype": "Date",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "current-command-priority",
+     "conformance": "C",
+     "datatype": "BACnetOptionalUnsigned",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetValueSource",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "last-command-time",
+     "conformance": "O",
+     "datatype": "BACnetTimeStamp",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "command-time-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false
+    }
+   ]
+  },
+  "datepattern-value": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "Date",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "priority-array",
+     "conformance": "C",
+     "datatype": "BACnetPriorityArray",
+     "array": true,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "relinquish-default",
+     "conformance": "C",
+     "datatype": "Date",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "current-command-priority",
+     "conformance": "C",
+     "datatype": "BACnetOptionalUnsigned",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetValueSource",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "last-command-time",
+     "conformance": "O",
+     "datatype": "BACnetTimeStamp",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "command-time-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false
+    }
+   ]
+  },
+  "datetime-value": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "BACnetDateTime",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "priority-array",
+     "conformance": "C",
+     "datatype": "BACnetPriorityArray",
+     "array": true,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "relinquish-default",
+     "conformance": "C",
+     "datatype": "BACnetDateTime",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "is-utc",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "current-command-priority",
+     "conformance": "C",
+     "datatype": "BACnetOptionalUnsigned",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetValueSource",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "last-command-time",
+     "conformance": "O",
+     "datatype": "BACnetTimeStamp",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "command-time-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false
+    }
+   ]
+  },
+  "datetimepattern-value": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "BACnetDateTime",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "is-utc",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "priority-array",
+     "conformance": "C",
+     "datatype": "BACnetPriorityArray",
+     "array": true,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "relinquish-default",
+     "conformance": "C",
+     "datatype": "BACnetDateTime",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "current-command-priority",
+     "conformance": "C",
+     "datatype": "BACnetOptionalUnsigned",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetValueSource",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "last-command-time",
+     "conformance": "O",
+     "datatype": "BACnetTimeStamp",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "command-time-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false
+    }
+   ]
+  },
+  "time-value": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "Time",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "priority-array",
+     "conformance": "C",
+     "datatype": "BACnetPriorityArray",
+     "array": true,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "relinquish-default",
+     "conformance": "C",
+     "datatype": "Time",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "current-command-priority",
+     "conformance": "C",
+     "datatype": "BACnetOptionalUnsigned",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetValueSource",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "last-command-time",
+     "conformance": "O",
+     "datatype": "BACnetTimeStamp",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "command-time-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false
+    }
+   ]
+  },
+  "timepattern-value": {
+   "properties": [
+    {
+     "property": "object-identifier",
+     "conformance": "R",
+     "datatype": "BACnetObjectIdentifier",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-name",
+     "conformance": "R",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "object-type",
+     "conformance": "R",
+     "datatype": "BACnetObjectType",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "property-list",
+     "conformance": "R",
+     "datatype": "BACnetARRAY[N] of BACnetPropertyIdentifier",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "present-value",
+     "conformance": "R",
+     "datatype": "Time",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "status-flags",
+     "conformance": "R",
+     "datatype": "BACnetStatusFlags",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "description",
+     "conformance": "O",
+     "datatype": "CharacterString",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-state",
+     "conformance": "O",
+     "datatype": "BACnetEventState",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "reliability",
+     "conformance": "O",
+     "datatype": "BACnetReliability",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "out-of-service",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "priority-array",
+     "conformance": "C",
+     "datatype": "BACnetPriorityArray",
+     "array": true,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "relinquish-default",
+     "conformance": "C",
+     "datatype": "Time",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "reliability-evaluation-inhibit",
+     "conformance": "O",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "event-detection-enable",
+     "conformance": "C",
+     "datatype": "BOOLEAN",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notification-class",
+     "conformance": "C",
+     "datatype": "Unsigned",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-enable",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "acked-transitions",
+     "conformance": "C",
+     "datatype": "BACnetEventTransitionBits",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "notify-type",
+     "conformance": "C",
+     "datatype": "BACnetNotifyType",
+     "array": false,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-time-stamps",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "event-message-texts-config",
+     "conformance": "C",
+     "datatype": "BACnetARRAY[N] of CharacterString",
+     "array": true,
+     "list": false,
+     "condition": "object reports events (intrinsic reporting)"
+    },
+    {
+     "property": "current-command-priority",
+     "conformance": "C",
+     "datatype": "BACnetOptionalUnsigned",
+     "array": false,
+     "list": false,
+     "condition": "object is commandable"
+    },
+    {
+     "property": "value-source",
+     "conformance": "O",
+     "datatype": "BACnetValueSource",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "value-source-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetValueSource",
+     "array": true,
+     "list": false
+    },
+    {
+     "property": "last-command-time",
+     "conformance": "O",
+     "datatype": "BACnetTimeStamp",
+     "array": false,
+     "list": false
+    },
+    {
+     "property": "command-time-array",
+     "conformance": "O",
+     "datatype": "BACnetARRAY[N] of BACnetTimeStamp",
+     "array": true,
+     "list": false
+    }
+   ]
   }
  },
  "network_port_variants": {

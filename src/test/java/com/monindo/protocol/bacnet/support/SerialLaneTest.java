@@ -66,4 +66,31 @@ class SerialLaneTest {
         assertThatThrownBy(() -> refused.execute(() -> { })).isInstanceOf(RejectedExecutionException.class);
         assertThatThrownBy(() -> refused.execute(() -> { })).isInstanceOf(RejectedExecutionException.class);
     }
+
+    @Test
+    void anExecutorThatFailsOnceDoesNotStopTheLane() {
+        java.util.concurrent.atomic.AtomicBoolean broken = new java.util.concurrent.atomic.AtomicBoolean(true);
+        SerialLane lane = new SerialLane(r -> {
+            if (broken.getAndSet(false)) {
+                throw new IllegalStateException("no thread");
+            }
+            submitted.add(r);
+        });
+        assertThatThrownBy(() -> lane.execute(() -> ran.add(1))).isInstanceOf(RejectedExecutionException.class)
+                .hasCauseInstanceOf(IllegalStateException.class);
+        lane.execute(() -> ran.add(2));
+        submitted.remove().run();
+        assertThat(ran).containsExactly(2);
+    }
+
+    @Test
+    void aTaskThatThrowsOnAnInlineExecutorKeepsTheOthers() {
+        SerialLane lane = new SerialLane(Runnable::run);
+        assertThatThrownBy(() -> lane.execute(() -> {
+            lane.execute(() -> ran.add(1));
+            throw new IllegalStateException("boom");
+        })).isInstanceOf(IllegalStateException.class);
+        lane.execute(() -> ran.add(2));
+        assertThat(ran).containsExactly(1, 2);
+    }
 }

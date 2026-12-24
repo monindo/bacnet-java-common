@@ -1,0 +1,131 @@
+{
+ "implementations": [
+  "bacnet-stack-br"
+ ],
+ "id": "DM-012",
+ "area": "device-management",
+ "title": "end and abort requests outside their state (bacnet-stack)",
+ "purpose": "end and abort requests outside their state (bacnet-stack)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "reinit",
+   "state": 3,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "reinit",
+   "state": 6,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "reinit",
+   "state": 5,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "reinit",
+   "state": 2,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "reinit",
+   "state": 4,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "reinit",
+   "state": 5,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "reinit",
+   "state": 6,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": false,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[1].result.kind",
+   "normative": false,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[2].result.error_class",
+   "normative": false,
+   "eq": "device",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[2].result.error_code",
+   "normative": false,
+   "eq": "configuration-in-progress",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[3].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[4].result.error_class",
+   "normative": true,
+   "eq": "device",
+   "req": "REQ-BR-011"
+  },
+  {
+   "path": "steps[4].result.error_code",
+   "normative": true,
+   "eq": "configuration-in-progress",
+   "req": "REQ-BR-011"
+  },
+  {
+   "path": "steps[5].result.error_class",
+   "normative": false,
+   "eq": "device",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[5].result.error_code",
+   "normative": false,
+   "eq": "configuration-in-progress",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[6].result.kind",
+   "normative": false,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[7].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 0,
+   "req": "REQ-BR-012"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 3.0
+ },
+ "isolation": "fresh-server"
+}

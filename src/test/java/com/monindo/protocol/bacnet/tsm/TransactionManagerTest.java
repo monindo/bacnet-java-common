@@ -39,6 +39,8 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BooleanSupplier;
 import org.junit.jupiter.api.AfterEach;
@@ -278,6 +280,37 @@ class TransactionManagerTest {
                 .isInstanceOf(BACnetTransportException.class);
         assertThat(events).containsExactly("sendFailed", "sendFailed");
         assertThat(tm.inFlight()).isZero();
+    }
+
+    @Test
+    void aLinkThatFailsUnderAFullQueueFailsEveryRequestWithoutDeepRecursion() {
+        int queued = 4_000;
+        TransactionManager tm = manager(limits(64, 1476, 16, 1, queued, 512, 0, LONG), LONG, 0);
+        List<CompletableFuture<TransactionManager.Ack>> fs = new ArrayList<>();
+        for (int i = 0; i <= queued; i++) {
+            fs.add(tm.submit(peer, READ_PROPERTY, new byte[0], 1476));
+        }
+        List<Integer> depths = new ArrayList<>();
+        tm.setSender((d, a) -> {
+            depths.add(Thread.currentThread().getStackTrace().length);
+            throw new IOException("network is down");
+        });
+        // The first answer frees the slot: every queued request is then started and fails to send.
+        tm.onResponse(peer, new Apdu.SimpleAck(invokeIdOfFirstRequest(), READ_PROPERTY));
+
+        assertThat(fs).allMatch(CompletableFuture::isDone);
+        assertThat(tm.queued()).isZero();
+        assertThat(tm.inFlight()).isZero();
+        assertThat(depths).hasSize(queued);
+        assertThat(depths.getLast()).isLessThanOrEqualTo(depths.getFirst());
+    }
+
+    private int invokeIdOfFirstRequest() {
+        try {
+            return request(0).invokeId();
+        } catch (DecodeException e) {
+            throw new AssertionError(e);
+        }
     }
 
     @Test
@@ -899,5 +932,92 @@ class TransactionManagerTest {
         assertThat(mine).isNotDone();
         tm.failAll(new BACnetClosedException("all"));
         assertThat(mine).isCompletedExceptionally();
+    }
+
+    /** Records each timer; the test fires it, also when it was cancelled, as a timer that already waits for the lock. */
+    private static final class Timers extends ScheduledThreadPoolExecutor {
+        final List<Runnable> tasks = new ArrayList<>();
+        final List<ScheduledFuture<?>> futures = new ArrayList<>();
+
+        Timers() {
+            super(1);
+        }
+
+        @Override
+        public ScheduledFuture<?> schedule(Runnable command, long delay, TimeUnit unit) {
+            tasks.add(command);
+            ScheduledFuture<?> f = super.schedule(() -> { }, 1, TimeUnit.DAYS);
+            futures.add(f);
+            return f;
+        }
+
+        long armed() {
+            return futures.stream().filter(f -> !f.isDone()).count();
+        }
+    }
+
+    @Test
+    void aTimerThatWasReplacedDoesNotEndASegmentedAnswer() throws Exception {
+        Timers timers = new Timers();
+        try {
+            TransactionManager tm = new TransactionManager(TsmLimits.defaults(), LONG, LONG, 0, timers, Runnable::run,
+                    recorder);
+            tm.setSender((datagram, destination) -> sent.add(datagram));
+            CompletableFuture<TransactionManager.Ack> f = tm.submit(peer, READ_PROPERTY, new byte[0], 1476);
+            int id = request(0).invokeId();
+            tm.onResponse(peer, segment(id, 0, true, 4, new byte[] {1}));
+            timers.tasks.get(0).run(); // the APDU timer had fired just before the segment came
+            assertThat(f).isNotDone();
+            tm.onResponse(peer, segment(id, 1, false, 4, new byte[] {2}));
+            assertThat(f.get().parameters()).containsExactly(1, 2);
+            assertThat(timers.armed()).isZero();
+        } finally {
+            timers.shutdownNow();
+        }
+    }
+
+    @Test
+    void anAnswerThatBeginsDuringARetryStopsTheRetryAndKeepsOneTimer() throws Exception {
+        Timers timers = new Timers();
+        try {
+            TransactionManager[] tm = new TransactionManager[1];
+            TsmEvents answersOnRetry = (TsmEvents) java.lang.reflect.Proxy.newProxyInstance(
+                    TsmEvents.class.getClassLoader(), new Class<?>[] {TsmEvents.class}, (proxy, method, args) -> {
+                        if (method.getName().equals("retry")) {
+                            tm[0].onResponse(peer, segment(request(0).invokeId(), 0, true, 4, new byte[] {1}));
+                        }
+                        return null;
+                    });
+            tm[0] = new TransactionManager(TsmLimits.defaults(), LONG, LONG, 1, timers, Runnable::run, answersOnRetry);
+            tm[0].setSender((datagram, destination) -> sent.add(datagram));
+            CompletableFuture<TransactionManager.Ack> f = tm[0].submit(peer, READ_PROPERTY, new byte[0], 1476);
+            int id = request(0).invokeId();
+            timers.tasks.get(0).run();
+            assertThat(sent).as("the request and the Segment-ACK, no second request").hasSize(2);
+            assertThat(timers.futures.subList(1, timers.futures.size())).filteredOn(t -> !t.isDone()).hasSize(1);
+            tm[0].onResponse(peer, segment(id, 1, false, 4, new byte[] {2}));
+            assertThat(f.get().parameters()).containsExactly(1, 2);
+        } finally {
+            timers.shutdownNow();
+        }
+    }
+
+    @Test
+    void theFailuresOfDevicesThatNeverAnswerAreRememberedUpToALimit() {
+        Timers timers = new Timers();
+        try {
+            TransactionManager tm = new TransactionManager(TsmLimits.defaults(), LONG, LONG, 0, timers, Runnable::run,
+                    recorder);
+            tm.setSender((datagram, destination) -> { });
+            for (int i = 0; i < TransactionManager.MAX_IDLE_PEERS + 10; i++) {
+                CompletableFuture<TransactionManager.Ack> f = tm.submit(address(1 + i), READ_PROPERTY, new byte[0],
+                        1476);
+                timers.tasks.remove(0).run();
+                assertThat(f).isCompletedExceptionally();
+            }
+            assertThat(tm.peers()).isEqualTo(TransactionManager.MAX_IDLE_PEERS);
+        } finally {
+            timers.shutdownNow();
+        }
     }
 }

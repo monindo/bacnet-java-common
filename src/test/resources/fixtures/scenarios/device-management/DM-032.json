@@ -1,0 +1,105 @@
+{
+ "implementations": [
+  "bacnet4j-br-nopw"
+ ],
+ "id": "DM-032",
+ "area": "device-management",
+ "title": "A password sent to a device that requires none (BACnet4J)",
+ "purpose": "A password sent to a device that requires none (BACnet4J)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "reinit",
+   "state": 2,
+   "password": "anything"
+  },
+  {
+   "op": "reinit",
+   "state": 2
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "reinit",
+   "state": 3,
+   "password": "anything"
+  },
+  {
+   "op": "reinit",
+   "state": 3
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.error_class",
+   "normative": false,
+   "eq": "security",
+   "req": "REQ-BR-010"
+  },
+  {
+   "path": "steps[0].result.error_code",
+   "normative": false,
+   "eq": "password-failure",
+   "req": "REQ-BR-010"
+  },
+  {
+   "path": "steps[1].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-010"
+  },
+  {
+   "path": "steps[3].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 3,
+   "req": "REQ-BR-010"
+  },
+  {
+   "path": "steps[4].result.error_class",
+   "normative": false,
+   "eq": "security",
+   "req": "REQ-BR-010"
+  },
+  {
+   "path": "steps[4].result.error_code",
+   "normative": false,
+   "eq": "password-failure",
+   "req": "REQ-BR-010"
+  },
+  {
+   "path": "steps[5].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-010"
+  },
+  {
+   "path": "steps[6].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 0,
+   "req": "REQ-BR-010"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 3.0
+ },
+ "isolation": "fresh-server"
+}

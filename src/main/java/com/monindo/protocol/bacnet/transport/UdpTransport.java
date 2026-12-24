@@ -21,7 +21,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Predicate;
 
@@ -92,6 +94,8 @@ public final class UdpTransport implements AutoCloseable {
         /** Used by the reader thread only. */
         final ByteBuffer buffer = ByteBuffer.allocateDirect(maxDatagram + 1);
         Thread thread;
+        /** Receive failures in a row; used by the reader thread only. */
+        int failures;
 
         Reader(DatagramChannel socket, Predicate<InetAddress> sources) {
             this.socket = socket;
@@ -111,6 +115,8 @@ public final class UdpTransport implements AutoCloseable {
     private final ReentrantLock deliveryLock = new ReentrantLock();
     private static final byte[] ZEROS = new byte[Math.max(MAX_DATAGRAM, Bvlc6.MAX_DATAGRAM) + 1];
     private volatile boolean closed;
+    /** Counted down by {@link #close()}: ends the wait of a reader that backs off. */
+    private final CountDownLatch closing = new CountDownLatch(1);
 
     private UdpTransport(DatagramChannel channel, InetSocketAddress localAddress, Set<InetAddress> localAddresses,
                          int maxDatagram) {
@@ -323,22 +329,30 @@ public final class UdpTransport implements AutoCloseable {
         return localAddress;
     }
 
-    /** Sends one datagram. */
+    /**
+     * Sends one datagram. An interrupted thread can send too, and keeps its interrupt status: the channel would
+     * otherwise close, for every user of the socket, because one application task was cancelled.
+     */
     public void send(byte[] datagram, InetSocketAddress destination) throws IOException {
         if (datagram.length > maxDatagram) {
             throw new IOException("datagram of " + datagram.length + " octets exceeds " + maxDatagram);
         }
+        boolean interrupted = false;
         sendLock.lock();
         try {
             try {
                 sendBuffer.clear();
                 sendBuffer.put(datagram).flip();
+                interrupted = Thread.interrupted(); // last, to leave the shortest time for another interrupt
                 channel.send(sendBuffer, destination);
             } finally {
                 sendBuffer.put(0, ZEROS, 0, datagram.length);
             }
         } finally {
             sendLock.unlock();
+            if (interrupted) {
+                Thread.currentThread().interrupt();
+            }
         }
     }
 
@@ -367,6 +381,7 @@ public final class UdpTransport implements AutoCloseable {
             try {
                 buffer.clear();
                 InetSocketAddress source = (InetSocketAddress) reader.socket.receive(buffer);
+                reader.failures = 0;
                 if (source == null) {
                     continue;
                 }
@@ -382,16 +397,41 @@ public final class UdpTransport implements AutoCloseable {
                     deliver(source, copy, receiver, events);
                 }
             } catch (ClosedChannelException e) {
+                if (!closed) {
+                    report(events, e); // not by close(): the application must know that nothing is received any more
+                }
                 return;
             } catch (IOException e) {
                 if (closed) {
                     return;
                 }
                 report(events, e);
+                if (closedDuring(retryDelayMillis(++reader.failures))) {
+                    return;
+                }
             } catch (RuntimeException e) {
                 // The receiver isolates its own failures; this is a last guard so the loop never dies silently.
                 report(events, new IOException("receive handler failed", e));
             }
+        }
+    }
+
+    /**
+     * The wait before the next receive, after {@code failures} failures in a row: none after the first, then from
+     * 10 ms, doubled each time, to 1 s. A socket that keeps failing, on a broken interface for example, would
+     * otherwise keep one processor busy.
+     */
+    static long retryDelayMillis(int failures) {
+        return failures < 2 ? 0 : Math.min(1_000, 10L << Math.min(failures - 2, 7));
+    }
+
+    /** Waits {@code millis}, or less if the transport closes: returns whether it did. */
+    private boolean closedDuring(long millis) {
+        try {
+            return closing.await(millis, TimeUnit.MILLISECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt(); // the next receive closes the channel and ends the loop
+            return false;
         }
     }
 
@@ -425,6 +465,7 @@ public final class UdpTransport implements AutoCloseable {
     @Override
     public void close() {
         closed = true;
+        closing.countDown();
         for (Reader r : readers) {
             try {
                 r.socket.close();

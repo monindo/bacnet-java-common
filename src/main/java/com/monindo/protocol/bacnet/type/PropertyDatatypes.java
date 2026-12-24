@@ -668,6 +668,11 @@ public final class PropertyDatatypes {
         put(m, 7, 2L, Codecs.ACTION_LIST, Shape.ARRAY);
         put(m, 7, 3L, Datatypes.CHARACTER_STRING, Shape.ARRAY);
         put(m, 28, 85L, Datatypes.ENUMERATED, Shape.SINGLE);
+        put(m, 31, 85L, Datatypes.UNSIGNED, Shape.SINGLE);
+        put(m, 31, 7L, Datatypes.ENUMERATED, Shape.LIST);
+        put(m, 31, 69L, Datatypes.UNSIGNED, Shape.SINGLE);
+        put(m, 31, 65L, Datatypes.UNSIGNED, Shape.SINGLE);
+        put(m, 31, 106L, Datatypes.UNSIGNED, Shape.SINGLE);
         put(m, 30, 85L, Datatypes.ENUMERATED, Shape.SINGLE);
         put(m, 30, 104L, Datatypes.ENUMERATED, Shape.SINGLE);
         put(m, 30, 7L, Datatypes.ENUMERATED, Shape.LIST);
@@ -690,10 +695,6 @@ public final class PropertyDatatypes {
         put(m, 26, 345L, Codecs.DEVICE_OBJECT_PROPERTY_REFERENCE, Shape.ARRAY);
         put(m, 57, 345L, Datatypes.OBJECT_IDENTIFIER, Shape.ARRAY);
         put(m, 17, 85L, Datatypes.ANY, Shape.SINGLE);
-        put(m, 31, 7L, Datatypes.ENUMERATED, Shape.LIST);
-        put(m, 31, 69L, Datatypes.UNSIGNED, Shape.SINGLE);
-        put(m, 31, 65L, Datatypes.UNSIGNED, Shape.SINGLE);
-        put(m, 31, 106L, Datatypes.UNSIGNED, Shape.SINGLE);
         put(m, 63, 85L, Codecs.XY_COLOR, Shape.SINGLE);
         put(m, 63, 164L, Codecs.XY_COLOR, Shape.SINGLE);
         put(m, 63, 385L, Datatypes.ENUMERATED, Shape.SINGLE);
@@ -703,10 +704,10 @@ public final class PropertyDatatypes {
         put(m, 64, 69L, Datatypes.UNSIGNED, Shape.SINGLE);
         put(m, 64, 65L, Datatypes.UNSIGNED, Shape.SINGLE);
         put(m, 64, 375L, Datatypes.UNSIGNED, Shape.SINGLE);
-        put(m, 64, 376L, Datatypes.UNSIGNED, Shape.SINGLE);
     }
 
     private static void fill6(Map<Long, Entry> m) {
+        put(m, 64, 376L, Datatypes.UNSIGNED, Shape.SINGLE);
         put(m, 64, 385L, Datatypes.ENUMERATED, Shape.SINGLE);
         put(m, 64, 378L, Datatypes.ENUMERATED, Shape.SINGLE);
         put(m, 39, 85L, Datatypes.BIT_STRING, Shape.SINGLE);

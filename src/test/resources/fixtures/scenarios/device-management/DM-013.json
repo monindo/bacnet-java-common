@@ -1,0 +1,127 @@
+{
+ "implementations": [
+  "bacnet-stack-br"
+ ],
+ "id": "DM-013",
+ "area": "device-management",
+ "title": "Restore of a file cut between two records reports success with objects missing (bacnet-stack)",
+ "purpose": "Restore of a file cut between two records reports success with objects missing (bacnet-stack)",
+ "topology": "single-net",
+ "preconditions": [
+  "single-net topology with profile br",
+  "lab/topologies/single-net/targets-br.json"
+ ],
+ "steps": [
+  {
+   "op": "reinit",
+   "state": 2,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "atomic-read-file",
+   "object": "file,1",
+   "start": 0,
+   "count": 974
+  },
+  {
+   "op": "reinit",
+   "state": 3,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "write",
+   "object": "analog-value,1",
+   "property": "present-value",
+   "value": {
+    "type": "real",
+    "value": 55.0
+   }
+  },
+  {
+   "op": "reinit",
+   "state": 4,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "atomic-write-file",
+   "object": "file,1",
+   "start": 0,
+   "data_hex": "${read:steps[2].result.decoded.data_hex}"
+  },
+  {
+   "op": "reinit",
+   "state": 5,
+   "password": "${dcc_password}"
+  },
+  {
+   "op": "sleep",
+   "seconds": 1
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "backup-and-restore-state"
+  },
+  {
+   "op": "read",
+   "object": "device,${device}",
+   "property": "object-list",
+   "index": 0
+  }
+ ],
+ "checks": [
+  {
+   "path": "steps[0].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[3].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-005"
+  },
+  {
+   "path": "steps[5].result.kind",
+   "normative": true,
+   "eq": "simple-ack",
+   "req": "REQ-BR-012"
+  },
+  {
+   "path": "steps[6].result.kind",
+   "normative": false,
+   "eq": "complex-ack",
+   "req": "REQ-BR-006"
+  },
+  {
+   "path": "steps[7].result.kind",
+   "normative": false,
+   "eq": "simple-ack",
+   "req": "REQ-BR-007"
+  },
+  {
+   "path": "steps[9].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 0,
+   "req": "REQ-BR-023"
+  },
+  {
+   "path": "steps[10].result.decoded.value[0].value",
+   "normative": false,
+   "eq": 45,
+   "req": "REQ-BR-023"
+  }
+ ],
+ "cleanup": [],
+ "capture": true,
+ "expected_error_behavior": null,
+ "config": {
+  "timeout": 3.0
+ },
+ "isolation": "fresh-server"
+}
