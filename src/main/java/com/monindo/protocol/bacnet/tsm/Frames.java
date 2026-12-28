@@ -12,16 +12,29 @@ import com.monindo.protocol.bacnet.transport.UdpTransport;
 /** Builds whole BACnet/IP datagrams (BVLC + NPDU + APDU). */
 public final class Frames {
 
+    /** The network priority of every message that does not ask for another one. */
+    public static final int NORMAL_PRIORITY = 0;
+
     private Frames() {
     }
 
     /** A unicast datagram to {@code peer} (through its router when the peer is remote). */
     public static byte[] unicast(BACnetAddress peer, boolean expectingReply, Apdu apdu) {
+        return unicast(peer, expectingReply, NORMAL_PRIORITY, apdu);
+    }
+
+    /**
+     * A unicast datagram to {@code peer} with a network priority: 0 normal, 1 urgent, 2 critical equipment, 3 life
+     * safety.
+     *
+     * @throws IllegalArgumentException for a priority outside 0..3
+     */
+    public static byte[] unicast(BACnetAddress peer, boolean expectingReply, int networkPriority, Apdu apdu) {
         ByteWriter w = new ByteWriter(UdpTransport.MAX_DATAGRAM);
         if (peer.isRemote()) {
-            NpduCodec.encodeApduHeader(w, expectingReply, peer.network(), peer.mac());
+            NpduCodec.encodeApduHeader(w, expectingReply, networkPriority, peer.network(), peer.mac());
         } else {
-            NpduCodec.encodeApduHeader(w, expectingReply, -1, null);
+            NpduCodec.encodeApduHeader(w, expectingReply, networkPriority, -1, null);
         }
         ApduCodec.encode(w, apdu);
         // Intermediate copies are overwritten: the APDU may carry a password.
@@ -45,6 +58,19 @@ public final class Frames {
     public static byte[] broadcast(int network, Apdu apdu) {
         ByteWriter w = new ByteWriter(UdpTransport.MAX_DATAGRAM);
         NpduCodec.encodeApduHeader(w, false, network, new byte[0]);
+        ApduCodec.encode(w, apdu);
+        return BvlcCodec.wrap(Bvlc.ORIGINAL_BROADCAST_NPDU, w.toByteArray());
+    }
+
+    /**
+     * A local broadcast with a network priority (0 normal to 3 life safety): for the local network when
+     * {@code network} is -1, else for that remote network, or for every network (0xFFFF).
+     *
+     * @throws IllegalArgumentException for a priority outside 0..3
+     */
+    public static byte[] broadcast(int network, int networkPriority, Apdu apdu) {
+        ByteWriter w = new ByteWriter(UdpTransport.MAX_DATAGRAM);
+        NpduCodec.encodeApduHeader(w, false, networkPriority, network, new byte[0]);
         ApduCodec.encode(w, apdu);
         return BvlcCodec.wrap(Bvlc.ORIGINAL_BROADCAST_NPDU, w.toByteArray());
     }

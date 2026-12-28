@@ -266,7 +266,15 @@ final class ReceivePath {
             node.primary().datagramDropped();
             return;
         }
-        dispatch(source, apdu, served, unicast);
+        // A link of the application does not say whether what it delivers was a broadcast.
+        boolean broadcast = npdu.hasDestination() || !applicationLink && !unicast;
+        if (broadcast && apdu instanceof Apdu.ConfirmedRequest) {
+            // A confirmed request is for one device: one that arrives in a broadcast gets no answer.
+            node.primary().datagramDropped();
+            return;
+        }
+        Reach reach = npdu.hasDestination() ? Reach.GLOBAL_BROADCAST : unicast ? Reach.UNICAST : Reach.BROADCAST;
+        dispatch(source, apdu, served, unicast, reach);
     }
 
     /**
@@ -344,14 +352,21 @@ final class ReceivePath {
      * Routes one APDU. {@code served} is false when the server's peer filter refused the peer; {@code unicast} says
      * whether a request that it refuses is reported.
      */
-    private void dispatch(BACnetAddress source, Apdu apdu, boolean served, boolean unicast) {
+    private void dispatch(BACnetAddress source, Apdu apdu, boolean served, boolean unicast, Reach reach) {
         ServerRole s = node.server();
         NodeRole c = node.client();
         switch (apdu) {
             case Apdu.ConfirmedRequest r -> {
                 boolean notification = r.serviceChoice() == ServiceChoice.CONFIRMED_COV_NOTIFICATION
                         || r.serviceChoice() == ServiceChoice.CONFIRMED_EVENT_NOTIFICATION;
-                if (c != null && notification) {
+                if (c != null && r.serviceChoice() == ServiceChoice.CONFIRMED_EVENT_NOTIFICATION
+                        && s != null && served && s.takesEventNotifications()) {
+                    s.confirmedRequest(source, r); // the server answers, also a segmented one
+                    if (!r.segmented()) {
+                        c.unconfirmedRequest(source, new Apdu.UnconfirmedRequest(
+                                ServiceChoice.UNCONFIRMED_EVENT_NOTIFICATION, r.parameters()));
+                    }
+                } else if (c != null && notification) {
                     c.confirmedRequest(source, r);
                 } else if (s != null) {
                     if (served) {
@@ -373,10 +388,16 @@ final class ReceivePath {
                 boolean discovery = r.serviceChoice() == ServiceChoice.WHO_IS
                         || r.serviceChoice() == ServiceChoice.WHO_HAS;
                 if (c != null && forClient) {
+                    if (s != null && served && (r.serviceChoice() == ServiceChoice.I_AM
+                            || r.serviceChoice() == ServiceChoice.UNCONFIRMED_EVENT_NOTIFICATION
+                            && s.takesEventNotifications())) {
+                        // both roles look for the addresses of devices, and both can receive events
+                        s.unconfirmedRequest(source, r, reach);
+                    }
                     c.unconfirmedRequest(source, r);
                 } else if (s != null) {
                     if (served) {
-                        s.unconfirmedRequest(source, r);
+                        s.unconfirmedRequest(source, r, reach);
                     } else {
                         refusePeer(s, source, unicast && !forClient);
                     }

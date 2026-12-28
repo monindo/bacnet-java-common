@@ -608,6 +608,7 @@ public final class PropertyDatatypes {
         put(m, -1, 4194330L, Codecs.XY_COLOR, Shape.SINGLE);
         put(m, -1, 4194331L, Datatypes.UNSIGNED, Shape.SINGLE);
         put(m, -1, 4194332L, Datatypes.OBJECT_IDENTIFIER, Shape.SINGLE);
+        put(m, -1, 4194333L, Datatypes.BOOLEAN, Shape.SINGLE);
         put(m, -1, 4194334L, Codecs.COLOR_COMMAND, Shape.SINGLE);
         put(m, -1, 4194335L, Datatypes.REAL, Shape.SINGLE);
         put(m, -1, 4194336L, Datatypes.REAL, Shape.SINGLE);
@@ -703,10 +704,10 @@ public final class PropertyDatatypes {
         put(m, 64, 164L, Datatypes.UNSIGNED, Shape.SINGLE);
         put(m, 64, 69L, Datatypes.UNSIGNED, Shape.SINGLE);
         put(m, 64, 65L, Datatypes.UNSIGNED, Shape.SINGLE);
-        put(m, 64, 375L, Datatypes.UNSIGNED, Shape.SINGLE);
     }
 
     private static void fill6(Map<Long, Entry> m) {
+        put(m, 64, 375L, Datatypes.UNSIGNED, Shape.SINGLE);
         put(m, 64, 376L, Datatypes.UNSIGNED, Shape.SINGLE);
         put(m, 64, 385L, Datatypes.ENUMERATED, Shape.SINGLE);
         put(m, 64, 378L, Datatypes.ENUMERATED, Shape.SINGLE);

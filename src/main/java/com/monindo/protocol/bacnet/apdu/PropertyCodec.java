@@ -66,7 +66,10 @@ public final class PropertyCodec {
         return w.toByteArray();
     }
 
-    /** Flattens the ACK into results in the order the device sent them. */
+    /**
+     * Flattens the ACK into results in the order the device sent them. The list of results of an object is optional:
+     * an object without it gives no result.
+     */
     public static List<PropertyResult> decodeReadPropertyMultipleAck(byte[] params, DecodeLimits limits)
             throws DecodeException {
         ParamReader p = new ParamReader(params, limits);
@@ -76,6 +79,9 @@ public final class PropertyCodec {
         }
         while (!p.atEnd()) {
             ObjectIdentifier object = p.contextObjectId(0, "object-identifier");
+            if (!p.nextIsOpening(1)) {
+                continue;
+            }
             p.opening(1, "list-of-results");
             while (!p.nextIsClosing(1)) {
                 PropertyIdentifier property = ApduParams.property(p.contextEnumerated(2, "property-identifier"));

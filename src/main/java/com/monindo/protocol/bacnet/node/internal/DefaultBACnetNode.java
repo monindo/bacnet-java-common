@@ -452,6 +452,14 @@ public final class DefaultBACnetNode implements BACnetNode {
         return transactions.submit(peer, serviceChoice, parameters, peerMaxApdu, peerSegmentation, sensitive, owner);
     }
 
+    /** Sends one confirmed request of a role with a network priority, 0 (normal) to 3 (life safety). */
+    public CompletableFuture<TransactionManager.Ack> submit(BACnetAddress peer, int serviceChoice, byte[] parameters,
+                                                            int peerMaxApdu, Segmentation peerSegmentation,
+                                                            boolean sensitive, TsmEvents owner, int networkPriority) {
+        return transactions.submit(peer, serviceChoice, parameters, peerMaxApdu, peerSegmentation, sensitive, owner,
+                networkPriority);
+    }
+
     /** Fails the requests of one role, queued or in flight. */
     public void failAll(BACnetException reason, TsmEvents owner) {
         transactions.failAll(reason, owner);
@@ -1102,6 +1110,10 @@ public final class DefaultBACnetNode implements BACnetNode {
             NodeRole c = client;
             if (c != null) {
                 c.routerAnnounced(router, networks);
+            }
+            ServerRole s = server;
+            if (s != null) {
+                s.routerAnnounced(router, networks);
             }
         }
 

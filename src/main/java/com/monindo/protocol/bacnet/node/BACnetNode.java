@@ -528,7 +528,8 @@ public sealed interface BACnetNode extends AutoCloseable permits DefaultBACnetNo
         }
 
         /**
-         * Sets how long the node waits for the next segment of a segmented message. Default: the
+         * Sets the segment time-out. A sender of segments waits this time for a Segment-ACK before it sends a window
+         * again. A receiver waits four times this time for the next segment. Default: the
          * {@linkplain #apduTimeout(Duration) APDU time-out}.
          *
          * @param timeout 100 ms to 60 s

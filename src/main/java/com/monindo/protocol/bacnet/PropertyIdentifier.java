@@ -1077,6 +1077,8 @@ public final class PropertyIdentifier extends OpenEnumeration {
     public static final PropertyIdentifier DEFAULT_COLOR_TEMPERATURE = new PropertyIdentifier(4194331L, "default-color-temperature");
     /** The property {@code override-color-reference} (4194332). */
     public static final PropertyIdentifier OVERRIDE_COLOR_REFERENCE = new PropertyIdentifier(4194332L, "override-color-reference");
+    /** The property {@code write-every-scheduled-action} (4194333). */
+    public static final PropertyIdentifier WRITE_EVERY_SCHEDULED_ACTION = new PropertyIdentifier(4194333L, "write-every-scheduled-action");
     /** The property {@code color-command} (4194334). */
     public static final PropertyIdentifier COLOR_COMMAND = new PropertyIdentifier(4194334L, "color-command");
     /** The property {@code high-end-trim} (4194335). */
@@ -1635,6 +1637,7 @@ public final class PropertyIdentifier extends OpenEnumeration {
             DEFAULT_COLOR,
             DEFAULT_COLOR_TEMPERATURE,
             OVERRIDE_COLOR_REFERENCE,
+            WRITE_EVERY_SCHEDULED_ACTION,
             COLOR_COMMAND,
             HIGH_END_TRIM,
             LOW_END_TRIM,

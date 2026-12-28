@@ -15,6 +15,19 @@ public interface ServerRole extends NodeRole {
         return false;
     }
 
+    /** An unconfirmed request, with how far it was sent. */
+    default void unconfirmedRequest(BACnetAddress source, Apdu.UnconfirmedRequest request, Reach reach) {
+        unconfirmedRequest(source, request);
+    }
+
+    /**
+     * Whether the server takes the event notifications of other devices. It then answers the confirmed ones, and a
+     * client on the same node also receives each notification.
+     */
+    default boolean takesEventNotifications() {
+        return false;
+    }
+
     /** A Segment-ACK of a requester, for a segmented answer being sent. */
     void segmentAck(BACnetAddress source, Apdu.SegmentAck ack);
 

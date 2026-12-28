@@ -129,6 +129,20 @@ class ServiceRoundTripTest {
     }
 
     @Test
+    void aReadAccessResultWithoutItsListOfResultsIsRead() throws DecodeException {
+        // The list of results of an object is optional: a device can answer an object with its identifier alone.
+        PropertyResult pv = PropertyResult.success(AV1, PV, new BACnetValue.Real(1.5f));
+        ByteWriter w = new ByteWriter(64);
+        ValueCodec.writeContextObjectId(w, 0, ObjectIdentifier.of(ObjectType.BINARY_INPUT, 7));
+        w.bytes(PropertyCodec.encodeReadPropertyMultipleAck(List.of(
+                new PropertyCodec.ObjectResults(AV1, List.of(pv))), 1476));
+        ValueCodec.writeContextObjectId(w, 0, ObjectIdentifier.of(ObjectType.BINARY_INPUT, 8));
+        byte[] ack = w.toByteArray();
+        assertThat(PropertyCodec.decodeReadPropertyMultipleAck(ack, LIMITS)).containsExactly(pv);
+        truncations(ack, b -> PropertyCodec.decodeReadPropertyMultipleAck(b, LIMITS));
+    }
+
+    @Test
     void writePropertyAndWritePropertyMultiple() throws DecodeException {
         byte[] wp = PropertyCodec.encodeWriteProperty(AV1, PV, new BACnetValue.Real(3f), Priority.of(8), 1476);
         PropertyCodec.WriteRequest w = PropertyCodec.decodeWriteProperty(wp, LIMITS);

@@ -39,7 +39,7 @@ own.
 | `description(String)`, `location(String)` | none | optional Device properties |
 | `apduTimeout(Duration)` | 3 s | wait for an answer |
 | `retries(int)` | 3 | retransmissions |
-| `segmentTimeout(Duration)` | `apduTimeout` | wait for a segment |
+| `segmentTimeout(Duration)` | `apduTimeout` | wait for a Segment-ACK; the wait for the next segment is four times this time |
 | `limits(NodeLimits)` | `NodeLimits.defaults()` | bounds of transactions, decoders and replies |
 | `dataLink(DataLink)` | none | runs the node on [a data link of your application](../how-to/add-a-data-link.md); replaces the bind address and `secureConnect` |
 | `routeTo(VirtualNetwork)` | none | makes the node the gateway of [a virtual network](virtual-network.md); needs `networkNumber(..)`; not on BACnet/IPv6 |
@@ -81,6 +81,9 @@ A node with `device(..)` and no server answers:
 - Who-Is and Who-Has.
 
 It rejects other confirmed requests with `unrecognized-service`. A node without `device(..)` answers none of these.
+
+A node, with or without a server, gives no answer to a confirmed request that it receives in a broadcast, local or
+global. It counts the request as a dropped datagram.
 
 ## Communication control
 

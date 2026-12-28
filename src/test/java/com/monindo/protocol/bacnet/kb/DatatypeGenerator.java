@@ -233,15 +233,20 @@ public final class DatatypeGenerator {
             String alternative = name + ".Of" + pascal;
             String datatype = (String) f.get("datatype");
             boolean unit = datatype.equals("Null");
+            boolean repeated = flag(f, "repeated");
             String form = form(datatype);
             write.append("            case ").append(alternative).append(" a -> JsonForms.members(\"of").append(pascal)
-                    .append("\",\n                    ").append(form).append(".write(")
-                    .append(unit ? "com.monindo.protocol.bacnet.BACnetValue.Null.INSTANCE" : "a.value()")
+                    .append("\",\n                    ").append(repeated ? "JsonForms.array(a.values(), " + form
+                            : form + ".write(" + (unit ? "com.monindo.protocol.bacnet.BACnetValue.Null.INSTANCE"
+                                    : "a.value()"))
                     .append("));\n");
             read.append("            case \"of").append(pascal).append("\" -> ");
             if (unit) {
                 read.append("{\n                ").append(form).append(".read(member.getValue(), r);\n")
                         .append("                yield new ").append(alternative).append("();\n            }\n");
+            } else if (repeated) {
+                read.append("new ").append(alternative).append("(\n                    JsonReading.list(member.getValue(), ")
+                        .append(form).append(", r));\n");
             } else {
                 read.append("new ").append(alternative).append("(\n                    ").append(form)
                         .append(".read(member.getValue(), r));\n");
@@ -447,6 +452,7 @@ public final class DatatypeGenerator {
                 .append(name).append(" {\n\n").append(typeConstant(name).replace("public static final ", ""));
         StringBuilder tagged = new StringBuilder();
         StringBuilder untagged = new StringBuilder();
+        boolean lists = false;
         StringBuilder write = new StringBuilder();
         for (Map<String, Object> f : fields(type)) {
             String alternative = "Of" + pascal((String) f.get("name"));
@@ -454,6 +460,26 @@ public final class DatatypeGenerator {
             Long tag = tag(f);
             String c = codec(datatype);
             boolean unit = datatype.equals("Null");
+            boolean repeated = flag(f, "repeated");
+            if (repeated) {
+                if (tag == null) {
+                    throw new IllegalStateException("a repeated alternative without a tag: " + name);
+                }
+                lists = true;
+                body.append("\n    /**\n     * The alternative {@code ").append(f.get("name"))
+                        .append("}.\n     *\n     * @param values the values, in their order\n     */\n    record ")
+                        .append(alternative).append("(List<").append(java(datatype, true)).append("> values) implements ")
+                        .append(name).append(" {\n\n        /**\n         * Copies the list.\n         *\n")
+                        .append("         * @throws NullPointerException if the list or an element of it is {@code null}\n")
+                        .append("         */\n        public ").append(alternative)
+                        .append(" {\n            values = List.copyOf(values);\n        }\n    }\n");
+                tagged.append("        if (f.isTag(").append(tag).append(")) {\n            return new ").append(name)
+                        .append('.').append(alternative).append('(').append(c).append(".readList(f, ").append(tag)
+                        .append("));\n        }\n");
+                write.append("            case ").append(name).append('.').append(alternative).append(" a -> ")
+                        .append(c).append(".writeList(a.values(), ").append(tag).append(", out);\n");
+                continue;
+            }
             body.append("\n    /**\n     * The alternative {@code ").append(f.get("name")).append('}')
                     .append(unit ? ", which has no value.\n" : ".\n     *\n     * @param value the value"
                             + (valueDoc(datatype, false).isEmpty() ? "" : ": " + valueDoc(datatype, false)) + "\n")
@@ -488,7 +514,7 @@ public final class DatatypeGenerator {
                 .append(name).append(" v, List<BACnetValue> out) {\n        switch (v) {\n").append(write)
                 .append("            case ").append(name)
                 .append(".Unknown u -> out.addAll(Fields.elements(u.value()));\n        }\n    }\n");
-        return file(name, "", body.toString());
+        return file(name, lists ? "java.util.List" : "", body.toString());
     }
 
     private String bits(String name, Map<String, Object> type, StringBuilder methods) {

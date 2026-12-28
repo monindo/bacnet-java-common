@@ -9,8 +9,8 @@ import java.util.Optional;
  *
  * @param reference the property, with an array index if any
  * @param value     the value
- * @param priority  the priority of a write, or {@code null} for none: a write then uses the default priority of
- *                  the sender. A notification holds a priority only if the device sent one.
+ * @param priority  the priority of a write, or {@code null} for none: a device then writes a commandable property
+ *                  at priority 16. A notification holds a priority only if the device sent one.
  */
 public record PropertyValue(PropertyReference reference, BACnetValue value, Priority priority) {
 

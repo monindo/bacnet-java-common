@@ -3141,7 +3141,7 @@ final class JsonCodecs {
             case LogData.OfLogStatus a -> JsonForms.members("ofLogStatus",
                     LOG_STATUS.write(a.value()));
             case LogData.OfLogData a -> JsonForms.members("ofLogData",
-                    LOG_MULTIPLE_DATUM.write(a.value()));
+                    JsonForms.array(a.values(), LOG_MULTIPLE_DATUM));
             case LogData.OfTimeChange a -> JsonForms.members("ofTimeChange",
                     JsonForms.REAL.write(a.value()));
             case LogData.Unknown u -> JsonForms.members("unknown", JsonForms.ANY.write(u.value()));
@@ -3154,7 +3154,7 @@ final class JsonCodecs {
             case "ofLogStatus" -> new LogData.OfLogStatus(
                     LOG_STATUS.read(member.getValue(), r));
             case "ofLogData" -> new LogData.OfLogData(
-                    LOG_MULTIPLE_DATUM.read(member.getValue(), r));
+                    JsonReading.list(member.getValue(), LOG_MULTIPLE_DATUM, r));
             case "ofTimeChange" -> new LogData.OfTimeChange(
                     JsonForms.REAL.read(member.getValue(), r));
             case "unknown" -> new LogData.Unknown(

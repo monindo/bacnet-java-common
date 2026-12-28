@@ -2531,7 +2531,7 @@ final class Codecs {
             return new LogData.OfLogStatus(Codecs.LOG_STATUS.readTagged(f, 0));
         }
         if (f.isTag(1)) {
-            return new LogData.OfLogData(Codecs.LOG_MULTIPLE_DATUM.readTagged(f, 1));
+            return new LogData.OfLogData(Codecs.LOG_MULTIPLE_DATUM.readList(f, 1));
         }
         if (f.isTag(2)) {
             return new LogData.OfTimeChange(Datatypes.codec(Datatypes.REAL).readTagged(f, 2));
@@ -2542,7 +2542,7 @@ final class Codecs {
     private static void writeLogData(LogData v, List<BACnetValue> out) {
         switch (v) {
             case LogData.OfLogStatus a -> Codecs.LOG_STATUS.writeTagged(a.value(), 0, out);
-            case LogData.OfLogData a -> Codecs.LOG_MULTIPLE_DATUM.writeTagged(a.value(), 1, out);
+            case LogData.OfLogData a -> Codecs.LOG_MULTIPLE_DATUM.writeList(a.values(), 1, out);
             case LogData.OfTimeChange a -> Datatypes.codec(Datatypes.REAL).writeTagged(a.value(), 2, out);
             case LogData.Unknown u -> out.addAll(Fields.elements(u.value()));
         }

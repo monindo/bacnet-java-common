@@ -23,6 +23,7 @@ import com.monindo.protocol.bacnet.apdu.Apdu;
 import com.monindo.protocol.bacnet.apdu.ApduCodec;
 import com.monindo.protocol.bacnet.codec.ByteReader;
 import com.monindo.protocol.bacnet.codec.DecodeException;
+import com.monindo.protocol.bacnet.kb.Requirement;
 import com.monindo.protocol.bacnet.network.Npdu;
 import com.monindo.protocol.bacnet.network.NpduCodec;
 import com.monindo.protocol.bacnet.transport.Bvlc;
@@ -191,6 +192,25 @@ class TransactionManagerTest {
         tm.onResponse(peer, new Apdu.SimpleAck(rb.invokeId(), 15));
         tm.onResponse(address(1), new Apdu.SimpleAck(rb.invokeId(), 15));
         assertThat(events).filteredOn(e -> e.startsWith("unsolicited")).hasSize(2);
+    }
+
+    @Test
+    void aRequestCarriesTheNetworkPriorityOfItsCaller() throws Exception {
+        TransactionManager tm = manager();
+        tm.submit(peer, READ_PROPERTY, new byte[0], 1476);
+        tm.submit(peer, READ_PROPERTY, new byte[0], 1476, Segmentation.UNKNOWN, false, recorder, 3);
+        assertThat(networkPriority(0)).isZero();
+        assertThat(networkPriority(1)).isEqualTo(3);
+        assertThatThrownBy(() -> tm.submit(peer, READ_PROPERTY, new byte[0], 1476, Segmentation.UNKNOWN, false,
+                recorder, 4)).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> Frames.unicast(peer, false, -1, new Apdu.SimpleAck(1, 15)))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    private int networkPriority(int index) throws DecodeException {
+        byte[] datagram = sent.get(index);
+        Bvlc bvlc = BvlcCodec.decode(datagram, datagram.length);
+        return NpduCodec.decode(new ByteReader(datagram, bvlc.npduOffset(), bvlc.npduLength())).priority();
     }
 
     @Test
@@ -441,6 +461,65 @@ class TransactionManagerTest {
     }
 
     @Test
+    @Requirement("REQ-SEG-010")
+    void duplicateSegmentsOfTheWindowAreDiscardedWithoutAnAnswer() throws Exception {
+        TransactionManager tm = manager(limits(64, 1476, 4, 8, 64, 512, 5, LONG), LONG, 0);
+        CompletableFuture<TransactionManager.Ack> f = tm.submit(peer, READ_PROPERTY, new byte[0], 1476);
+        int id = request(0).invokeId();
+        for (int seq = 0; seq <= 3; seq++) {
+            tm.onResponse(peer, segment(id, seq, true, 4, new byte[] {(byte) seq}));
+        }
+        assertThat(sent).hasSize(2); // the request and the ACK of segment 0
+
+        // Segment 4, the last one of the window, did not arrive, and the server sends the window again.
+        // Segments 1, 2 and 3 are duplicates: no answer. Then segment 4 completes the window.
+        for (int seq = 1; seq <= 3; seq++) {
+            tm.onResponse(peer, segment(id, seq, true, 4, new byte[] {99}));
+        }
+        assertThat(sent).hasSize(2);
+        tm.onResponse(peer, segment(id, 4, true, 4, new byte[] {4}));
+        assertThat(segmentAck(2).negative()).isFalse();
+        assertThat(segmentAck(2).sequenceNumber()).isEqualTo(4);
+
+        // A segment of a window that is already acknowledged: the server did not get the ACK. A negative ACK says
+        // where the answer is.
+        tm.onResponse(peer, segment(id, 1, true, 4, new byte[] {99}));
+        assertThat(segmentAck(3).negative()).isTrue();
+        assertThat(segmentAck(3).sequenceNumber()).isEqualTo(4);
+
+        // As many duplicates as the window size get no answer; the next one gets one negative ACK.
+        tm.onResponse(peer, segment(id, 5, true, 4, new byte[] {5}));
+        tm.onResponse(peer, segment(id, 6, true, 4, new byte[] {6}));
+        for (int i = 0; i < 4; i++) {
+            tm.onResponse(peer, segment(id, 5 + i % 2, true, 4, new byte[] {99}));
+        }
+        assertThat(sent).hasSize(4);
+        tm.onResponse(peer, segment(id, 5, true, 4, new byte[] {99}));
+        assertThat(segmentAck(4).negative()).isTrue();
+        assertThat(segmentAck(4).sequenceNumber()).isEqualTo(6);
+
+        // A gap gets a negative ACK at once.
+        tm.onResponse(peer, segment(id, 8, true, 4, new byte[] {99}));
+        assertThat(segmentAck(5).negative()).isTrue();
+        assertThat(segmentAck(5).sequenceNumber()).isEqualTo(6);
+
+        // After a negative ACK the server starts a new window after segment 6: the next ACK is due at segment 10.
+        for (int seq = 7; seq <= 9; seq++) {
+            tm.onResponse(peer, segment(id, seq, true, 4, new byte[] {(byte) seq}));
+        }
+        assertThat(sent).hasSize(6);
+        tm.onResponse(peer, segment(id, 10, true, 4, new byte[] {10}));
+        assertThat(segmentAck(6).negative()).isFalse();
+        assertThat(segmentAck(6).sequenceNumber()).isEqualTo(10);
+        tm.onResponse(peer, segment(id, 11, false, 4, new byte[] {11}));
+        assertThat(f.get().parameters()).containsExactly(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11);
+    }
+
+    private Apdu.SegmentAck segmentAck(int index) throws DecodeException {
+        return (Apdu.SegmentAck) apdu(sent.get(index));
+    }
+
+    @Test
     void segmentationErrorsAbortToThePeer() throws Exception {
         TransactionManager tm = manager(limits(2, 50, 16, 8, 64, 512, 5, LONG), LONG, 0);
         List<CompletableFuture<TransactionManager.Ack>> fs = new ArrayList<>();
@@ -480,6 +559,39 @@ class TransactionManagerTest {
                 AbortReason.WINDOW_SIZE_OUT_OF_RANGE.value(), AbortReason.BUFFER_OVERFLOW.value(),
                 AbortReason.BUFFER_OVERFLOW.value());
         assertThat(events).filteredOn(e -> e.startsWith("segmentation")).hasSize(4);
+    }
+
+    @Test
+    @Requirement("REQ-SEG-009")
+    void theNextSegmentOfAnAnswerIsAwaitedForFourSegmentTimeouts() throws Exception {
+        List<Long> delays = Collections.synchronizedList(new ArrayList<>());
+        ScheduledThreadPoolExecutor recording = new ScheduledThreadPoolExecutor(1) {
+            @Override
+            public ScheduledFuture<?> schedule(Runnable command, long delay, TimeUnit unit) {
+                delays.add(unit.toMillis(delay));
+                return super.schedule(command, delay, unit);
+            }
+        };
+        try {
+            TransactionManager tm = new TransactionManager(TsmLimits.defaults(), Duration.ofSeconds(7),
+                    Duration.ofSeconds(2), 0, recording, Runnable::run, recorder);
+            tm.setSender((datagram, destination) -> sent.add(datagram));
+            CompletableFuture<TransactionManager.Ack> read = tm.submit(peer, READ_PROPERTY, new byte[0], 1476);
+            assertThat(delays).containsExactly(7000L); // the answer is awaited for the APDU timeout
+            int invokeId = request(0).invokeId();
+            tm.onResponse(peer, segment(invokeId, 0, true, 4, new byte[] {1}));
+            tm.onResponse(peer, segment(invokeId, 1, true, 4, new byte[] {2}));
+            // The segment timeout is 2 s. Each segment in order starts the wait again.
+            assertThat(delays).containsExactly(7000L, 8000L, 8000L);
+            // A segment that is discarded does not: a gap, then a segment that the answer already has.
+            tm.onResponse(peer, segment(invokeId, 3, true, 4, new byte[] {4}));
+            tm.onResponse(peer, segment(invokeId, 1, true, 4, new byte[] {2}));
+            assertThat(delays).hasSize(3);
+            tm.onResponse(peer, segment(invokeId, 2, false, 4, new byte[] {3}));
+            assertThat(read.get(1, TimeUnit.SECONDS).parameters()).containsExactly(1, 2, 3);
+        } finally {
+            recording.shutdownNow();
+        }
     }
 
     @Test
@@ -704,7 +816,8 @@ class TransactionManagerTest {
     }
 
     @Test
-    void negativeAndDuplicateSegmentAcksResendThenAbort() throws Exception {
+    @Requirement("REQ-SEG-011")
+    void aSegmentAckThatAcknowledgesNothingNewSendsNothing() throws Exception {
         TransactionManager tm = manager(limits(64, 1476, 4, 8, 64, 512, 5, LONG), LONG, 1);
         CompletableFuture<TransactionManager.Ack> f = tm.submit(peer, WRITE_PROPERTY_MULTIPLE, pattern(200), 50,
                 Segmentation.RECEIVE, false);
@@ -712,21 +825,49 @@ class TransactionManagerTest {
         tm.onResponse(peer, serverAck(id, 0, 4));
         assertThat(segmentsFrom(1)).extracting(Apdu.ConfirmedRequest::sequenceNumber).containsExactly(1, 2, 3, 4);
 
-        // A negative ACK naming segment 2: segments 3 and 4 again.
+        // The same positive ACK again, then the negative ACKs of a server that did not get segment 1 and answers
+        // segments 2, 3 and 4. Each one names segment 0 and acknowledges nothing new: nothing is sent.
         int mark = sent.size();
+        tm.onResponse(peer, serverAck(id, 0, 4));
+        for (int i = 0; i < 3; i++) {
+            tm.onResponse(peer, new Apdu.SegmentAck(true, true, id, 0, 4));
+        }
+        assertThat(sent).hasSize(mark);
+        assertThat(events).noneMatch(e -> e.startsWith("retry"));
+        assertThat(f).isNotDone();
+
+        // Segment 3 did not arrive: a negative ACK that names segment 2 resends segments 3 and 4, and is no retry.
+        // The negative ACK that the server sent for segment 4 follows: it sends nothing.
+        tm.onResponse(peer, new Apdu.SegmentAck(true, true, id, 2, 4));
         tm.onResponse(peer, new Apdu.SegmentAck(true, true, id, 2, 4));
         assertThat(segmentsFrom(mark)).extracting(Apdu.ConfirmedRequest::sequenceNumber).containsExactly(3, 4);
         assertThat(events).noneMatch(e -> e.startsWith("retry"));
+        assertThat(f).isNotDone();
 
-        // A duplicate positive ACK of segment 2 makes no progress: the window again, counted as a retry.
-        mark = sent.size();
-        tm.onResponse(peer, serverAck(id, 2, 4));
-        assertThat(segmentsFrom(mark)).extracting(Apdu.ConfirmedRequest::sequenceNumber).containsExactly(3, 4);
-        assertThat(events).contains("retry 2");
+        tm.onResponse(peer, serverAck(id, 4, 4));
+        tm.onResponse(peer, new Apdu.SimpleAck(id, WRITE_PROPERTY_MULTIPLE));
+        assertThat(f.get().parameters()).isNull();
+        assertThat(events).noneMatch(e -> e.startsWith("segmentation"));
+    }
 
-        // Retries spent: the transaction is aborted toward the server.
-        tm.onResponse(peer, serverAck(id, 2, 4));
+    @Test
+    @Requirement("REQ-SEG-011")
+    void duplicateSegmentAcksGiveNoRetryAndTheSegmentTimeoutResendsThenAborts() throws Exception {
+        TransactionManager tm = manager(limits(64, 1476, 4, 8, 64, 512, 5, LONG), Duration.ofMillis(300), 1);
+        CompletableFuture<TransactionManager.Ack> f = tm.submit(peer, WRITE_PROPERTY_MULTIPLE, pattern(200), 50,
+                Segmentation.RECEIVE, false);
+        int id = request(0).invokeId();
+        tm.onResponse(peer, serverAck(id, 0, 4));
+        for (int i = 0; i < 6; i++) {
+            tm.onResponse(peer, new Apdu.SegmentAck(true, true, id, 0, 4));
+        }
+        assertThat(segmentsFrom(0)).extracting(Apdu.ConfirmedRequest::sequenceNumber).containsExactly(0, 1, 2, 3, 4);
+        assertThat(f).isNotDone();
+        // The segment timer sends the window again, which is the one retry, then ends the request.
+        await(f::isDone);
         assertThat(cause(f)).isInstanceOf(BACnetTimeoutException.class);
+        assertThat(segmentsFrom(0)).extracting(Apdu.ConfirmedRequest::sequenceNumber)
+                .containsExactly(0, 1, 2, 3, 4, 1, 2, 3, 4);
         assertThat(apdu(sent.get(sent.size() - 1))).isInstanceOfSatisfying(Apdu.Abort.class, a -> {
             assertThat(a.fromServer()).isFalse();
             assertThat((long) a.reason()).isEqualTo(AbortReason.TSM_TIMEOUT.value());

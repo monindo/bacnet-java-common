@@ -136,7 +136,26 @@ public record DiagnosticEvent(Instant time, Kind kind, BACnetAddress peer, Strin
          * no such device, a full queue. The detail says why. One event per peer and reason and minute; the messages
          * are counted.
          */
-        ROUTING_DISCARD(Severity.WARNING, true);
+        ROUTING_DISCARD(Severity.WARNING, true),
+        /**
+         * Server: an event notification, such as an alarm, did not reach a recipient. The detail names the recipient
+         * and the event object, and says why: not acknowledged, no address found, communication disabled, too many
+         * notifications wait. The server does not send this notification again.
+         */
+        NOTIFICATION_UNDELIVERED(Severity.WARNING, true),
+        /**
+         * Server: a Schedule object could not write its value to one of its members. The detail names the schedule and
+         * the member, and says why. The server reports a failure of the same member again only after a write that
+         * succeeded, or when the reason changes.
+         */
+        SCHEDULED_WRITE_FAILED(Severity.WARNING, true),
+        /**
+         * Server: a time synchronization of the time master did not go to a recipient. The detail names the recipient and
+         * says why: no address found, an address of the server itself, communication disabled. The server reports the same
+         * recipient again only after a time synchronization that it sent, or when the reason changes. A recipient never
+         * answers, so an event is not possible when a time synchronization is lost on the network.
+         */
+        TIME_SYNCHRONIZATION_UNDELIVERED(Severity.WARNING, true);
 
         private final Severity severity;
         private final boolean securityRelevant;

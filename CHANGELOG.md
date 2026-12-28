@@ -3,6 +3,28 @@
 The changes in each released version of this library, the most recent first. Each version also has a release page on
 GitHub, with how to get the files and how to verify them.
 
+## 0.2.1 - 2026-12-28
+
+- Breaking: `LogData.OfLogData` now has `values()`, a list with one entry for each member of a Trend Log Multiple.
+  Before, it had `value()`, with one entry only.
+- Breaking: the JSON form of `ofLogData` is now an array, for the same reason.
+- Security: the node now drops a confirmed request that arrives in a broadcast, and counts it as a dropped datagram.
+  Before, each device that got the broadcast executed the request and answered it.
+- Security: a Segment-ACK that acknowledges no new segment no longer makes the node send segments again.
+- A burst of negative Segment-ACKs no longer ends a segmented request.
+- The node now waits four segment timeouts for the next segment of a message: 12 seconds by default, before 3 seconds.
+  `segmentTimeout` keeps its default, and is the wait for a Segment-ACK.
+- The node discards a segment that it already has in the current window. Before, it answered each one with a negative
+  Segment-ACK.
+- A ReadPropertyMultiple answer is now read when an object in it has no list of results. Before, the whole answer was
+  refused.
+- When a client and a server share a node, both now get each I-Am. Both also get the event notifications, when the server
+  takes them.
+- `DiagnosticEvent.Kind` has three new constants, which the server raises: `NOTIFICATION_UNDELIVERED`,
+  `SCHEDULED_WRITE_FAILED` and `TIME_SYNCHRONIZATION_UNDELIVERED`. A `switch` without a `default` needs them.
+- New constants `PropertyIdentifier.WRITE_EVERY_SCHEDULED_ACTION` and `RejectReason.INVALID_DATA_ENCODING`.
+- The issue form now takes anomaly reports only. Send a report of `bacnet probe` by e-mail to dev@monindo.com.
+
 ## 0.2.0 - 2026-12-24
 
 - Security: on BACnet/SC, a peer that does not read no longer blocks the callers or the timers of the node. Its

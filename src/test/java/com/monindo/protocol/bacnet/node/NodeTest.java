@@ -25,6 +25,7 @@ import com.monindo.protocol.bacnet.network.Npdu;
 import com.monindo.protocol.bacnet.network.NpduCodec;
 import com.monindo.protocol.bacnet.node.internal.DefaultBACnetNode;
 import com.monindo.protocol.bacnet.node.internal.NodeRole;
+import com.monindo.protocol.bacnet.node.internal.Reach;
 import com.monindo.protocol.bacnet.node.internal.ServerRole;
 import com.monindo.protocol.bacnet.support.AnomalyReports;
 import com.monindo.protocol.bacnet.transport.Bvlc;
@@ -54,6 +55,7 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.net.URI;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -297,13 +299,14 @@ class NodeTest {
         send(Frames.unicast(nodeAddress(), false, new Apdu.Abort(false, 4, 0)));
         send(Frames.unicast(nodeAddress(), false, new Apdu.SimpleAck(5, 15)));
         await(client, 3);
-        await(server, 4);
+        await(server, 5);
         await(client.events, 1);
         assertThat(client.seen).containsExactly("unconfirmed " + ServiceChoice.I_AM,
                 "unconfirmed " + ServiceChoice.UNCONFIRMED_COV_NOTIFICATION,
                 "confirmed " + ServiceChoice.CONFIRMED_COV_NOTIFICATION);
-        assertThat(server.seen).containsExactly("unconfirmed " + ServiceChoice.WHO_IS,
-                "confirmed " + ServiceChoice.READ_PROPERTY, "segment-ack 3", "abort 4");
+        assertThat(server.seen).containsExactly("unconfirmed " + ServiceChoice.I_AM,
+                "unconfirmed " + ServiceChoice.WHO_IS, "confirmed " + ServiceChoice.READ_PROPERTY, "segment-ack 3",
+                "abort 4");
 
         // A peer the server does not serve still reaches the client, and its own answers still count.
         server.served = false;
@@ -311,13 +314,94 @@ class NodeTest {
         request(6, ServiceChoice.READ_PROPERTY, new byte[0]);
         announce(ServiceChoice.I_AM, new byte[0]);
         await(client, 4);
-        assertThat(server.seen).hasSize(4);
+        assertThat(server.seen).hasSize(5);
         node.detach(client);
         announce(ServiceChoice.I_AM, new byte[0]);
         server.served = true;
         announce(ServiceChoice.WHO_IS, new byte[0]);
-        await(server, 6);
+        await(server, 7);
         assertThat(client.seen).hasSize(4);
+    }
+
+    /** A server that takes event notifications answers the confirmed ones; the client receives every one. */
+    @Test
+    void bothRolesReceiveEventNotifications() throws Exception {
+        start(identified());
+        Recorder client = new Recorder();
+        Recorder server = new Recorder();
+        node.attachClient(client);
+        node.attachServer(server);
+        request(1, ServiceChoice.CONFIRMED_EVENT_NOTIFICATION, new byte[0]);
+        announce(ServiceChoice.UNCONFIRMED_EVENT_NOTIFICATION, new byte[0]);
+        await(client, 2);
+        assertThat(client.seen).containsExactly("confirmed " + ServiceChoice.CONFIRMED_EVENT_NOTIFICATION,
+                "unconfirmed " + ServiceChoice.UNCONFIRMED_EVENT_NOTIFICATION);
+        assertThat(server.seen).isEmpty();
+
+        server.takesEvents = true;
+        request(2, ServiceChoice.CONFIRMED_EVENT_NOTIFICATION, new byte[0]);
+        announce(ServiceChoice.UNCONFIRMED_EVENT_NOTIFICATION, new byte[0]);
+        await(client, 4);
+        await(server, 2);
+        assertThat(client.seen.subList(2, 4)).containsOnly(
+                "unconfirmed " + ServiceChoice.UNCONFIRMED_EVENT_NOTIFICATION);
+        assertThat(server.seen).containsExactly("confirmed " + ServiceChoice.CONFIRMED_EVENT_NOTIFICATION,
+                "unconfirmed " + ServiceChoice.UNCONFIRMED_EVENT_NOTIFICATION);
+
+        server.served = false;
+        request(3, ServiceChoice.CONFIRMED_EVENT_NOTIFICATION, new byte[0]);
+        await(client, 5);
+        assertThat(client.seen.get(4)).startsWith("confirmed");
+        assertThat(server.seen).hasSize(2);
+    }
+
+    @Test
+    void theServerLearnsHowFarARequestWasSent() throws Exception {
+        start(identified());
+        Recorder server = new Recorder();
+        node.attachServer(server);
+        Apdu apdu = new Apdu.UnconfirmedRequest(ServiceChoice.WHO_IS, new byte[0]);
+        send(Frames.unicast(nodeAddress(), false, apdu));
+        send(Frames.broadcast(false, apdu));
+        send(Frames.broadcast(true, apdu));
+        await(server.reached, 3);
+        assertThat(server.reached).containsExactly("UNICAST", "BROADCAST", "GLOBAL_BROADCAST");
+    }
+
+    /** A confirmed request is for one device: one that arrives in a broadcast goes to no role and gets no answer. */
+    @Test
+    @Requirement("REQ-TSM-005")
+    void aConfirmedRequestInABroadcastGetsNoAnswer() throws Exception {
+        start(identified());
+        byte[] read = PropertyCodec.encodeReadProperty(SELF, PropertyReference.of(PropertyIdentifier.OBJECT_NAME), 100);
+        // Without a role the node answers a read of its Device object, but not one that came in a broadcast.
+        send(Frames.broadcast(false, confirmed(1, ServiceChoice.READ_PROPERTY, read)));
+        send(Frames.broadcast(true, confirmed(2, ServiceChoice.READ_PROPERTY, read)));
+        request(3, ServiceChoice.READ_PROPERTY, read);
+        assertThat(receive().invokeId()).isEqualTo(3);
+
+        Recorder client = new Recorder();
+        Recorder server = new Recorder();
+        node.attachClient(client);
+        node.attachServer(server);
+        for (boolean global : new boolean[] {false, true}) {
+            send(Frames.broadcast(global, confirmed(4, ServiceChoice.READ_PROPERTY, read)));
+            send(Frames.broadcast(global, confirmed(5, ServiceChoice.CONFIRMED_COV_NOTIFICATION, new byte[0])));
+            // the first segment of a segmented request
+            send(Frames.broadcast(global, new Apdu.ConfirmedRequest(true, true, false, 0, 5, 6, 0, 4,
+                    ServiceChoice.WRITE_PROPERTY_MULTIPLE, new byte[10])));
+        }
+        request(7, ServiceChoice.READ_PROPERTY, read);
+        request(8, ServiceChoice.CONFIRMED_COV_NOTIFICATION, new byte[0]);
+        await(server, 1);
+        await(client, 1);
+        assertThat(server.seen).containsExactly("confirmed " + ServiceChoice.READ_PROPERTY);
+        assertThat(client.seen).containsExactly("confirmed " + ServiceChoice.CONFIRMED_COV_NOTIFICATION);
+        assertThat(server.droppedDatagrams.get() + client.droppedDatagrams.get()).isEqualTo(6);
+    }
+
+    private static Apdu confirmed(int invokeId, int service, byte[] parameters) {
+        return new Apdu.ConfirmedRequest(false, false, false, 0, 5, invokeId, 0, 0, service, parameters);
     }
 
     @Test
@@ -424,7 +508,21 @@ class NodeTest {
         final List<String> seen = new CopyOnWriteArrayList<>();
         final List<String> events = new CopyOnWriteArrayList<>();
         final List<String> dropped = new ArrayList<>();
+        final List<String> reached = new CopyOnWriteArrayList<>();
+        final AtomicInteger droppedDatagrams = new AtomicInteger();
         volatile boolean served = true;
+        volatile boolean takesEvents;
+
+        @Override
+        public boolean takesEventNotifications() {
+            return takesEvents;
+        }
+
+        @Override
+        public void unconfirmedRequest(BACnetAddress source, Apdu.UnconfirmedRequest r, Reach reach) {
+            reached.add(reach.name());
+            unconfirmedRequest(source, r);
+        }
 
         @Override
         public void datagramReceived() {
@@ -432,6 +530,7 @@ class NodeTest {
 
         @Override
         public void datagramDropped() {
+            droppedDatagrams.incrementAndGet();
         }
 
         @Override

@@ -3,6 +3,7 @@
 package com.monindo.protocol.bacnet.type;
 
 import com.monindo.protocol.bacnet.BACnetValue;
+import java.util.List;
 
 /**
  * The BACnet datatype {@code BACnetLogData}, a CHOICE: one record for each alternative, and
@@ -25,9 +26,18 @@ public sealed interface LogData {
     /**
      * The alternative {@code log-data}.
      *
-     * @param value the value
+     * @param values the values, in their order
      */
-    record OfLogData(LogMultipleDatum value) implements LogData {
+    record OfLogData(List<LogMultipleDatum> values) implements LogData {
+
+        /**
+         * Copies the list.
+         *
+         * @throws NullPointerException if the list or an element of it is {@code null}
+         */
+        public OfLogData {
+            values = List.copyOf(values);
+        }
     }
 
     /**

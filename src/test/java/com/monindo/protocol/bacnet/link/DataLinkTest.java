@@ -229,6 +229,25 @@ class DataLinkTest {
         assertThat(apdu(answer.npdu())).isInstanceOf(Apdu.ComplexAck.class);
     }
 
+    /** A data link does not say what was a broadcast: the node knows only the global broadcast of the NPDU. */
+    @Test
+    @Requirement("REQ-TSM-005")
+    void aConfirmedRequestToTheGlobalBroadcastGetsNoAnswerOnADataLink() throws Exception {
+        DataLink mine = network.link(new byte[] {2});
+        BlockingQueue<Received> in = listen(mine);
+        started(network.link(new byte[] {1}));
+        Apdu read = new Apdu.ConfirmedRequest(false, false, false, 0, 5, 7, 0, 0, ServiceChoice.READ_PROPERTY,
+                PropertyCodec.encodeReadProperty(ObjectIdentifier.of(ObjectType.DEVICE, INSTANCE),
+                        PropertyReference.of(PropertyIdentifier.OBJECT_NAME), 480));
+        byte[] global = Frames.broadcast(true, read); // DNET 65535
+        byte[] local = Frames.broadcast(false, read);
+
+        mine.broadcast(Arrays.copyOfRange(global, 4, global.length));
+        assertThat(in.poll(300, TimeUnit.MILLISECONDS)).isNull();
+        mine.broadcast(Arrays.copyOfRange(local, 4, local.length)); // the node cannot know that this was a broadcast
+        assertThat(apdu(in.poll(2, TimeUnit.SECONDS).npdu())).isInstanceOf(Apdu.ComplexAck.class);
+    }
+
     @Test
     @Requirement("REQ-LINK-002")
     void whatIsNotAnNpduOfALocalDataLinkDeviceIsDropped() throws Exception {

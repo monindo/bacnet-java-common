@@ -128,7 +128,21 @@ public final class NpduCodec {
      */
     public static void encodeApduHeader(ByteWriter w, boolean expectingReply, int destinationNet,
                                         byte[] destinationMac) {
-        int control = expectingReply ? 0x04 : 0;
+        encodeApduHeader(w, expectingReply, 0, destinationNet, destinationMac);
+    }
+
+    /**
+     * Same as {@link #encodeApduHeader(ByteWriter, boolean, int, byte[])} with a network priority, 0 (normal) to 3
+     * (life safety).
+     *
+     * @throws IllegalArgumentException for a priority outside 0..3 or a MAC longer than {@value #MAX_MAC}
+     */
+    public static void encodeApduHeader(ByteWriter w, boolean expectingReply, int priority, int destinationNet,
+                                        byte[] destinationMac) {
+        if (priority < 0 || priority > 3) {
+            throw new IllegalArgumentException("network priority out of range 0..3: " + priority);
+        }
+        int control = priority | (expectingReply ? 0x04 : 0);
         if (destinationNet >= 0) {
             control |= 0x20;
         }

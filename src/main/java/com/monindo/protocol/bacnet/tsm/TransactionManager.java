@@ -46,11 +46,15 @@ import java.util.concurrent.TimeUnit;
  *   <li>Each attempt waits the APDU timeout; the identical request is retransmitted {@code retries} times before the
  *       transaction fails with a timeout.</li>
  *   <li>Segmented ComplexACKs are reassembled within a bounded buffer and a bounded number of segments, segment 0 is
- *       acknowledged at once, out-of-order segments get a negative Segment-ACK.</li>
+ *       acknowledged at once, out-of-order segments get a negative Segment-ACK. A segment that the transaction
+ *       already has from the current window is a duplicate: it is discarded without an answer, and only as many
+ *       duplicates as the window size bring one negative Segment-ACK. The next segment is awaited for four segment
+ *       timeouts, then the transaction is aborted. Only a segment in order restarts this wait.</li>
  *   <li>A request too large for one APDU is sent segmented when the peer announces it receives segments
  *       (clause 5.4): segment 0 alone, then windows of the size the peer's Segment-ACK grants; a
- *       negative Segment-ACK resends from the segment after the one it names; a duplicate Segment-ACK or a segment
- *       timeout resends the window, up to {@code retries} times without progress, then the transaction is aborted.
+ *       negative Segment-ACK resends from the segment after the one it names. A Segment-ACK that acknowledges no
+ *       new segment is a duplicate: it sends nothing, and the timer and the retries stay as they are. A segment
+ *       timeout resends the window, up to {@code retries} times without progress; then the transaction is aborted.
  *       Once every segment is acknowledged the answer is awaited for one APDU timeout, without retransmission.</li>
  *   <li>Per-device and global bounds on outstanding requests, wait queues bounded per device and in total, and a
  *       circuit breaker after repeated timeouts.</li>
@@ -80,6 +84,8 @@ public final class TransactionManager {
 
     /** The peers without requests that are remembered because they did not answer. */
     static final int MAX_IDLE_PEERS = 4096;
+    /** A receiver of segments waits this number of segment timeouts for the next segment. */
+    static final int SEGMENT_WAIT_FACTOR = 4;
 
     private final Object lock = new Object();
     /** In the order of the first request, so that the oldest is found first. */
@@ -88,6 +94,8 @@ public final class TransactionManager {
     private final DecodeLimits decodeLimits;
     private final Duration apduTimeout;
     private final Duration segmentTimeout;
+    /** The wait for the next segment of an answer: four segment timeouts (clause 5.4.1). */
+    private final Duration segmentWait;
     private final int retries;
     private final ScheduledExecutorService scheduler;
     private final Executor callbackExecutor;
@@ -110,6 +118,7 @@ public final class TransactionManager {
         this.decodeLimits = new DecodeLimits(limits.maxNestingDepth(), limits.maxDecodedValues());
         this.apduTimeout = apduTimeout;
         this.segmentTimeout = segmentTimeout;
+        this.segmentWait = segmentTimeout.multipliedBy(SEGMENT_WAIT_FACTOR);
         this.retries = retries;
         this.scheduler = scheduler;
         this.callbackExecutor = callbackExecutor;
@@ -163,6 +172,7 @@ public final class TransactionManager {
         final byte[] parameters;
         final boolean sensitive;
         final TsmEvents owner;
+        final int networkPriority;
         final CompletableFuture<Ack> future = new CompletableFuture<>();
         int invokeId = -1;
         byte[] datagram;
@@ -176,6 +186,8 @@ public final class TransactionManager {
         int expectedSequence;
         int actualWindow;
         int sinceAck;
+        /** The duplicates discarded without an answer since the last Segment-ACK. */
+        int duplicates;
         int segments;
         // Segmented request sending: segmentCount > 1 when the request is sent in segments.
         int segmentSize;
@@ -185,8 +197,10 @@ public final class TransactionManager {
         int windowEnd;
         int sendWindow = 1;
 
-        Transaction(Peer peer, int serviceChoice, byte[] parameters, boolean sensitive, TsmEvents owner) {
+        Transaction(Peer peer, int serviceChoice, byte[] parameters, boolean sensitive, TsmEvents owner,
+                    int networkPriority) {
             this.owner = owner;
+            this.networkPriority = networkPriority;
             this.peer = peer;
             this.serviceChoice = serviceChoice;
             this.parameters = parameters;
@@ -252,6 +266,22 @@ public final class TransactionManager {
      */
     public CompletableFuture<Ack> submit(BACnetAddress peer, int serviceChoice, byte[] parameters, int peerMaxApdu,
                                          Segmentation peerSegmentation, boolean sensitive, TsmEvents owner) {
+        return submit(peer, serviceChoice, parameters, peerMaxApdu, peerSegmentation, sensitive, owner,
+                Frames.NORMAL_PRIORITY);
+    }
+
+    /**
+     * Same as {@link #submit(BACnetAddress, int, byte[], int, Segmentation, boolean, TsmEvents)}; every message of the
+     * transaction has the network priority {@code networkPriority}, 0 (normal) to 3 (life safety).
+     *
+     * @throws IllegalArgumentException for a priority outside 0..3
+     */
+    public CompletableFuture<Ack> submit(BACnetAddress peer, int serviceChoice, byte[] parameters, int peerMaxApdu,
+                                         Segmentation peerSegmentation, boolean sensitive, TsmEvents owner,
+                                         int networkPriority) {
+        if (networkPriority < 0 || networkPriority > 3) {
+            throw new IllegalArgumentException("network priority out of range 0..3: " + networkPriority);
+        }
         int maxRequest = Math.min(peerMaxApdu, 1476);
         int segmentSize = 0;
         int segmentCount = 0;
@@ -276,7 +306,7 @@ public final class TransactionManager {
                 return CompletableFuture.failedFuture(new BACnetClosedException("client not connected"));
             }
             Peer p = peers.computeIfAbsent(peer, Peer::new);
-            tx = new Transaction(p, serviceChoice, parameters, sensitive, owner);
+            tx = new Transaction(p, serviceChoice, parameters, sensitive, owner, networkPriority);
             tx.segmentSize = segmentSize;
             tx.segmentCount = segmentCount;
             if (p.open) {
@@ -349,7 +379,7 @@ public final class TransactionManager {
         Apdu.ConfirmedRequest request = new Apdu.ConfirmedRequest(false, false, true,
                 ApduCodec.maxSegmentsCode(limits.maxSegmentsAccepted()),
                 ApduCodec.maxApduCode(limits.maxApduLengthAccepted()), id, 0, 0, tx.serviceChoice, tx.parameters);
-        tx.datagram = Frames.unicast(p.address, true, request);
+        tx.datagram = Frames.unicast(p.address, true, tx.networkPriority, request);
         Sender s = sender;
         actions.add(() -> send(tx, s, actions));
     }
@@ -395,7 +425,7 @@ public final class TransactionManager {
                 ApduCodec.maxSegmentsCode(limits.maxSegmentsAccepted()),
                 ApduCodec.maxApduCode(limits.maxApduLengthAccepted()), tx.invokeId, index & 0xFF, limits.windowSize(),
                 tx.serviceChoice, chunk);
-        byte[] datagram = Frames.unicast(tx.peer.address, true, request);
+        byte[] datagram = Frames.unicast(tx.peer.address, true, tx.networkPriority, request);
         if (tx.sensitive) {
             Arrays.fill(chunk, (byte) 0);
         }
@@ -440,22 +470,21 @@ public final class TransactionManager {
             finish(tx, new BACnetProtocolException("actual window size out of range"), actions);
             return;
         }
-        tx.sendWindow = Math.min(window, limits.windowSize());
-        int acknowledged = tx.base - 1 + delta;
-        boolean progress = acknowledged >= tx.base;
-        tx.base = acknowledged + 1;
-        if (progress) {
-            tx.attempts = 1;
+        if (delta == 0) {
+            // A duplicate, positive or negative: it acknowledges no new segment, so nothing is sent. The retries
+            // and the timer stay as they are: the segment timeout sends the window again.
+            return;
         }
-        if (progress && tx.base >= tx.segmentCount) {
+        tx.sendWindow = Math.min(window, limits.windowSize());
+        tx.base += delta;
+        tx.attempts = 1;
+        if (tx.base >= tx.segmentCount) {
             // Every segment acknowledged: wait for the answer.
             tx.sending = false;
             arm(tx, apduTimeout);
-        } else if (progress) {
+        } else {
             // Positive: the next window; negative: resend from the segment after the one acknowledged.
             sendWindow(tx, actions);
-        } else {
-            resendWindow(tx, ack.negative() ? "negative Segment-ACK" : "duplicate Segment-ACK", actions);
         }
     }
 
@@ -624,9 +653,20 @@ public final class TransactionManager {
             tx.expectedSequence = 0;
         }
         if (seq != tx.expectedSequence) {
-            // Duplicate or gap: negative ACK with the last segment received in order; the timer is not reset.
+            // Not the next segment: discarded, and the timer is not reset.
             int last = (tx.expectedSequence - 1) & 0xFF;
+            int first = (last - tx.sinceAck + 1) & 0xFF; // the first segment received since the last Segment-ACK
+            boolean duplicate = ((seq - first) & 0xFF) < tx.sinceAck;
+            if (duplicate && tx.duplicates < tx.actualWindow) {
+                // The server sent again a segment of this window: no answer, or it sends each next segment twice.
+                tx.duplicates++;
+                return;
+            }
+            // A gap, a segment of an earlier window, or too many duplicates: negative ACK with the last segment
+            // received in order. The server starts a new window after that segment.
             sendSegmentAck(tx, true, last, actions);
+            tx.sinceAck = 0;
+            tx.duplicates = 0;
             return;
         }
         tx.segments++;
@@ -647,12 +687,13 @@ public final class TransactionManager {
             // Segment 0 is acknowledged at once: the sender waits for it (clause 5.4).
             sendSegmentAck(tx, false, seq, actions);
             tx.sinceAck = 0;
+            tx.duplicates = 0;
         }
         if (last) {
             finish(tx, new Ack(tx.reassembly.toByteArray()), actions);
             return;
         }
-        arm(tx, segmentTimeout);
+        arm(tx, segmentWait);
     }
 
     private void overflow(Transaction tx, Actions actions) {
@@ -662,13 +703,13 @@ public final class TransactionManager {
     }
 
     private void sendSegmentAck(Transaction tx, boolean negative, int seq, Actions actions) {
-        byte[] datagram = Frames.unicast(tx.peer.address, false,
+        byte[] datagram = Frames.unicast(tx.peer.address, false, tx.networkPriority,
                 new Apdu.SegmentAck(negative, false, tx.invokeId, seq, tx.actualWindow));
         sendRaw(tx, datagram, actions);
     }
 
     private void abortToPeer(Transaction tx, AbortReason reason, Actions actions) {
-        byte[] datagram = Frames.unicast(tx.peer.address, false,
+        byte[] datagram = Frames.unicast(tx.peer.address, false, tx.networkPriority,
                 new Apdu.Abort(false, tx.invokeId, (int) reason.value()));
         sendRaw(tx, datagram, actions);
     }

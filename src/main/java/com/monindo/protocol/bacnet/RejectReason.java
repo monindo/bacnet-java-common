@@ -49,6 +49,8 @@ public final class RejectReason extends OpenEnumeration {
     public static final RejectReason UNDEFINED_ENUMERATION = new RejectReason(8L, "undefined-enumeration");
     /** The reject reason {@code unrecognized-service} (9). */
     public static final RejectReason UNRECOGNIZED_SERVICE = new RejectReason(9L, "unrecognized-service");
+    /** The reject reason {@code invalid-data-encoding} (10). */
+    public static final RejectReason INVALID_DATA_ENCODING = new RejectReason(10L, "invalid-data-encoding");
     /** The reject reason {@code vendor-proprietary-value} (255). */
     public static final RejectReason VENDOR_PROPRIETARY_VALUE = new RejectReason(255L, "vendor-proprietary-value");
 
@@ -63,6 +65,7 @@ public final class RejectReason extends OpenEnumeration {
             TOO_MANY_ARGUMENTS,
             UNDEFINED_ENUMERATION,
             UNRECOGNIZED_SERVICE,
+            INVALID_DATA_ENCODING,
             VENDOR_PROPRIETARY_VALUE);
 
     private static final Map<Long, RejectReason> BY_VALUE = KNOWN.stream()
